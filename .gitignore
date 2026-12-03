@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.private/
+.vercel/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+brag-output*/
