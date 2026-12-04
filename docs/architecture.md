@@ -1,6 +1,6 @@
 # How a recovery is verified
 
-AFTERSHIFT runs as one Next.js application. The browser sends typed commands to a session-scoped route. PostgreSQL holds a versioned JSON checkpoint, normalized graph, monetary inventory, rehearsal assertions, approval seals, operation keys and an append-oriented audit history. Relations and constraints are in the numbered SQL migrations. Imports and notices retain their provenance in the checkpoint. UTC timestamps identify when observations were made.
+AFTERSHIFT runs as one Next.js application. The browser sends typed commands to a session-scoped route. PostgreSQL holds a versioned JSON checkpoint, normalized graph, monetary inventory, rehearsal assertions, approval seals, operation keys and an append-oriented audit history. Relations and constraints are in the numbered SQL migrations. Each successful action stores its measured workflow checkpoints. Notices, evaluated alternatives, constraint reasons, model provenance, evaluated budgets and approved pre-change evidence remain queryable by workspace and version. Imports and notices retain their provenance in the checkpoint. UTC timestamps identify when observations were made.
 
 ```mermaid
 flowchart LR

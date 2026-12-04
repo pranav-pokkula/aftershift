@@ -60,9 +60,28 @@ export function identify(source: string, graph: Graph): Facts {
   const dates = [...new Set(source.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [])];
   const versions = [...new Set(source.match(/\bv\d+(?:\.\d+)*\b/gi) ?? [])];
   const limits = [
-    ...new Set([...source.matchAll(/\b(\d+) requests\b/gi)].map((m) => m[1])),
+    ...new Set(
+      [
+        ...source.matchAll(
+          /(?<![\d.,-])\b(\d{1,3}(?:,\d{3})+|\d+) requests\b/gi,
+        ),
+      ].map((m) => m[1]),
+    ),
   ];
   const ambiguities = [];
+  if (types[0]?.[0] === "quota" && !limits.length)
+    ambiguities.push("Confirm an exact request limit and unit.");
+  const excerpt = source.slice(0, 1000);
+  if (
+    matches.length === 1 &&
+    (![matches[0].name, ...dates, ...versions, ...limits].every((f) =>
+      excerpt.toLowerCase().includes(f.toLowerCase()),
+    ) ||
+      (types.length === 1 && !types[0][1].test(excerpt)))
+  )
+    ambiguities.push(
+      "Supply a shorter excerpt containing the provider and each critical value.",
+    );
   if (matches.length !== 1) ambiguities.push("Identify one affected provider.");
   if (types.length !== 1)
     ambiguities.push("Split the notice into one recognized change.");
@@ -91,7 +110,7 @@ export function identify(source: string, graph: Graph): Facts {
     date,
     version: versions.length === 1 ? versions[0] : null,
     limit: limits.length === 1 ? limits[0] : null,
-    excerpt: source.slice(0, 1000),
+    excerpt,
     ambiguities,
   };
 }

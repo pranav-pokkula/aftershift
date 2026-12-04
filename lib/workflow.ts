@@ -200,6 +200,9 @@ export async function advance(
   let detail = "";
   let mode = "deterministic";
   const clock = () => new Date().toISOString();
+  const steps: { phase: string; observedAt: string }[] = [];
+  const checkpoint = (phase: string) =>
+    steps.push({ phase, observedAt: clock() });
   switch (cmd.type) {
     case "reset":
       s = fresh(s.kind);
@@ -323,6 +326,7 @@ export async function advance(
       break;
     case "notice": {
       const source = redact(cmd.text);
+      checkpoint("Interpreting");
       const result = await interpret(source, s.graph, cmd.live);
       s.facts = result.facts;
       s.source = source;
@@ -354,6 +358,7 @@ export async function advance(
         "Interpret a new change before planning.",
       );
       const paths = trace(s.graph, s.facts.providerId).map((p) => p.path);
+      checkpoint("Planning");
       const result = await propose(
         {
           facts: s.facts,
@@ -368,6 +373,7 @@ export async function advance(
       );
       s.telemetry = [...s.telemetry, result.telemetry].slice(-10);
       s.assumptions = result.assumptions;
+      checkpoint("Validating");
       s.plans = candidates(s.graph, s.facts.providerId, s.budget).filter((p) =>
         result.ids.some((id) => id === p.id),
       );
@@ -395,6 +401,7 @@ export async function advance(
         provider && choice && !choice.reasons.length,
         "Candidate violates a hard constraint.",
       );
+      checkpoint("Rehearsing");
       const run = execute(provider, cmd.inject);
       s.runs.push(run);
       s.phase = run.passed ? "Awaiting approval" : "Failed";
@@ -430,6 +437,7 @@ export async function advance(
         applicable && !applicable.reasons.length,
         "Constraints changed. Replan.",
       );
+      checkpoint("Applying");
       s.prior = structuredClone(s.graph);
       if (!s.graph.nodes.some((n) => n.id === provider.id))
         s.graph.nodes.push({
@@ -499,5 +507,6 @@ export async function advance(
     s.seal = null;
     s.phase = "Planning";
   }
-  return { state: s, detail, mode };
+  checkpoint(s.phase);
+  return { state: s, detail, mode, steps };
 }

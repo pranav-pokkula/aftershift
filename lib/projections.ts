@@ -28,6 +28,43 @@ export async function project(
       [id, JSON.stringify(s.bills.map((b) => ({ ...b, id: billKey(b) })))],
     );
   }
+  const decision =
+    event === "notice"
+      ? { source: s.source }
+      : event === "plan"
+        ? { assumptions: s.assumptions }
+        : event === "approve"
+          ? {
+              seal: s.receipt,
+              plan: s.plans,
+              prior: s.prior,
+              run: s.runs.at(-1),
+            }
+          : event === "evaluation"
+            ? s.evaluation
+            : ["github", "manifest", "csv"].includes(event)
+              ? { import: s.imports.at(-1), preview: !!s.csvPreview }
+              : null;
+  if (decision) {
+    await c.query(
+      "INSERT INTO aftershift_decisions(workspace_id,version,action,source_hash,facts,budget_usd_cents,telemetry,details) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",
+      [
+        id,
+        version,
+        event,
+        s.source ? digest(s.source) : null,
+        s.facts,
+        s.budget,
+        JSON.stringify(s.telemetry),
+        decision,
+      ],
+    );
+    if (event === "plan")
+      await c.query(
+        `INSERT INTO aftershift_alternatives SELECT $1,$2,p.id,p.cents,p.volume,p.reasons FROM jsonb_to_recordset($3) p(id text,cents bigint,volume bigint,reasons jsonb)`,
+        [id, version, JSON.stringify(s.plans)],
+      );
+  }
   if (event === "run") {
     const r = s.runs.at(-1)!;
     await c.query(

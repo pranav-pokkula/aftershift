@@ -4,7 +4,7 @@
 
 AFTERSHIFT traces a vendor change through a software portfolio and runs a proposed replacement against the application's behavioral contract. The judge workspace uses a fictional studio, real graph traversal, executable provider simulators and an isolated PostgreSQL session.
 
-[Explore the live demo](https://aftershift-nine.vercel.app/workspace?start=demo) · [Create a workspace](https://aftershift-nine.vercel.app/workspace?start=customer) · [Owner verification guide](docs/review.md)
+[Explore the live demo](https://aftershift-nine.vercel.app/workspace?start=demo) · [Create a workspace](https://aftershift-nine.vercel.app/workspace?start=customer) · [Owner verification guide](docs/review.md) · [Editable demo film](media/README.md)
 
 ![Ternworks software portfolio and dependency atlas](media/gallery/atlas.jpg)
 

@@ -1,0 +1,95 @@
+1
+00:00:00,420 --> 00:00:07,887
+Aster Route is retiring. One provider notice lands, but the breakage is hiding in two entirely different applications.
+
+2
+00:00:08,107 --> 00:00:13,888
+The first question is which paths depend on it. The harder question is what will still work after the switch.
+
+3
+00:00:15,108 --> 00:00:21,252
+In a fresh customer workspace, we import a manifest from Ternworks Studio, our fictional software company.
+
+4
+00:00:21,472 --> 00:00:25,995
+It names the applications, their capabilities, and the evidence for each connection.
+
+5
+00:00:27,215 --> 00:00:34,425
+Follow Folio Desk through ticket triage. Follow Postbox through inbox routing. Both paths arrive at Aster Route.
+
+6
+00:00:34,645 --> 00:00:39,744
+Ledger Lane ends at a different provider. That distinction matters when a change arrives.
+
+7
+00:00:40,964 --> 00:00:47,023
+In the judge session we introduce the retirement notice. It names the model, version, and effective date.
+
+8
+00:00:47,243 --> 00:00:54,560
+This recording uses deterministic interpretation. The application also has a configurable Gemini adapter.
+
+9
+00:00:55,780 --> 00:01:03,119
+Aftershift keeps the sentence that supports the event, then traverses the graph back to the affected capabilities and applications.
+
+10
+00:01:03,339 --> 00:01:07,563
+A judge can inspect each dependency path and see how the system reached it.
+
+11
+00:01:08,783 --> 00:01:18,319
+Two routing capabilities need eighty thousand monthly requests. The catalog compares alternatives against demand, the spending limit, and the routing contract.
+
+12
+00:01:18,539 --> 00:01:24,405
+Bloom Text is rejected. It lacks structured output and the required European processing region.
+
+13
+00:01:25,625 --> 00:01:33,113
+Meridian Bridge clears those catalog checks. When its adapter runs, however, the route is nested inside a result envelope.
+
+14
+00:01:33,333 --> 00:01:41,141
+The application expects a route at the top level. The observed response fails its predefined assertion. Approval stays closed.
+
+15
+00:01:42,361 --> 00:01:48,548
+Now we inject a malformed login response into Relay Standard. Its other behavior can still pass.
+
+16
+00:01:48,768 --> 00:01:55,040
+The credential recovery test catches the missing route. One failed required check blocks the migration.
+
+17
+00:01:56,260 --> 00:02:04,068
+We remove the injected fault and rehearse again. The adapter handles invoice routing, account access, and general correspondence.
+
+18
+00:02:04,288 --> 00:02:12,437
+The harness also tests invalid input, a bounded retry, and a simulated timeout. Each assertion records its own observation.
+
+19
+00:02:13,657 --> 00:02:21,828
+After all required checks pass, the operator can approve the exact rehearsal. A verification receipt records the resulting state.
+
+20
+00:02:22,048 --> 00:02:29,280
+The change applies inside this workspace. The production provider and the customer's software remain under the owner's control.
+
+21
+00:02:30,500 --> 00:02:38,073
+The evaluation lab runs labeled reference cases against the engine. The result on screen comes from this captured session.
+
+22
+00:02:38,293 --> 00:02:44,437
+You can inspect the underlying cases, reproduce the deterministic run, and review the operation history.
+
+23
+00:02:45,657 --> 00:02:50,159
+Explore the live demo, change a constraint, or introduce a failure of your own.
+
+24
+00:02:50,379 --> 00:02:54,069
+Aftershift. Change is inevitable. Failure doesn't have to be.

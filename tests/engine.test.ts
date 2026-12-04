@@ -183,3 +183,23 @@ test("recorded inference binds exact inputs and rejects unsupported claims", asy
   assert.equal(state.phase, "Blocked");
   assert.equal(state.telemetry[0].validation, "critical facts rejected");
 });
+
+test("formatted quotas and bounded excerpts preserve critical facts", async () => {
+  const { identify } = await import("../lib/intelligence");
+  const g = fresh("demo").graph;
+  assert.equal(
+    identify("Aster Route v1 changes its monthly quota to 40,000 requests.", g)
+      .limit,
+    "40,000",
+  );
+  assert.ok(
+    identify("Aster Route v1 changes its monthly quota to 10.5 requests.", g)
+      .ambiguities.length,
+  );
+  assert.ok(
+    identify(
+      "Aster Route v1 will retire. " + "x".repeat(1100) + " 2027-01-01",
+      g,
+    ).ambiguities.length,
+  );
+});

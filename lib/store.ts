@@ -40,6 +40,7 @@ export type View = {
     mode: string;
     version: number;
     observed_at: string;
+    checkpoints: { phase: string; at: string }[];
   }[];
   live: boolean;
   modelLabel: string;
@@ -60,7 +61,7 @@ async function transaction<T>(work: (db: PoolClient) => Promise<T>) {
 }
 async function view(c: PoolClient, row: RecordRow): Promise<View> {
   const trail = await c.query(
-    "SELECT version,event,detail,mode,observed_at FROM aftershift_audit WHERE workspace_id=$1 ORDER BY version DESC LIMIT 60",
+    `SELECT a.version,a.event,a.detail,a.mode,a.observed_at,COALESCE((SELECT jsonb_agg(jsonb_build_object('phase',c.phase,'at',c.observed_at) ORDER BY c.step) FROM aftershift_checkpoints c WHERE c.workspace_id=a.workspace_id AND c.version=a.version),'[]'::jsonb) AS checkpoints FROM aftershift_audit a WHERE a.workspace_id=$1 ORDER BY a.version DESC LIMIT 60`,
     [row.id],
   );
   return {
@@ -173,6 +174,10 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
       [row.id, version, out.state],
     );
     await project(c, row.id, row.state, out.state, input.command.type, version);
+    await c.query(
+      `INSERT INTO aftershift_checkpoints SELECT $1,$2,x.ordinality-1,x.step->>'phase',(x.step->>'observedAt')::timestamptz FROM jsonb_array_elements($3) WITH ORDINALITY AS x(step,ordinality)`,
+      [row.id, version, JSON.stringify(out.steps)],
+    );
     await c.query("INSERT INTO aftershift_operations VALUES($1,$2,$3,$4)", [
       row.id,
       input.operation,

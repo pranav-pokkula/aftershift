@@ -178,6 +178,16 @@ export default function Console({ kind }: { kind: State["kind"] }) {
               {new Date(a.observed_at).toISOString()} · {a.mode}
             </small>
           </span>
+          {a.checkpoints?.length > 1 && (
+            <details>
+              <summary>Workflow checkpoints</summary>
+              {a.checkpoints.map((c, i) => (
+                <small key={i}>
+                  {c.phase} · {new Date(c.at).toISOString()}
+                </small>
+              ))}
+            </details>
+          )}
           <code>v{a.version}</code>
         </div>
       ))}
