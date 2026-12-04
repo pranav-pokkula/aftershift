@@ -1,0 +1,850 @@
+{
+  "mode": "deterministic",
+  "measuredAt": "2026-12-04T01:17:09.468Z",
+  "durationMs": 6.312999999999988,
+  "total": 107,
+  "passed": 107,
+  "failed": 0,
+  "impact": {
+    "truePositive": 36,
+    "falsePositive": 0,
+    "falseNegative": 0,
+    "precision": 1,
+    "recall": 1
+  },
+  "rehearsals": {
+    "runs": 5,
+    "passed": 2,
+    "failed": 3
+  },
+  "groups": [
+    {
+      "name": "Impact",
+      "total": 18,
+      "passed": 18
+    },
+    {
+      "name": "Manifest",
+      "total": 13,
+      "passed": 13
+    },
+    {
+      "name": "Constraints",
+      "total": 22,
+      "passed": 22
+    },
+    {
+      "name": "Behavior",
+      "total": 40,
+      "passed": 40
+    },
+    {
+      "name": "Evidence",
+      "total": 14,
+      "passed": 14
+    }
+  ],
+  "cases": [
+    {
+      "id": "retired-provider",
+      "group": "Impact",
+      "expected": "folio, inbox, postbox, triage",
+      "observed": "folio, inbox, postbox, triage",
+      "passed": true
+    },
+    {
+      "id": "unrelated-provider",
+      "group": "Impact",
+      "expected": "archive, ledger",
+      "observed": "archive, ledger",
+      "passed": true
+    },
+    {
+      "id": "leaf-application",
+      "group": "Impact",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "capability-only",
+      "group": "Impact",
+      "expected": "folio",
+      "observed": "folio",
+      "passed": true
+    },
+    {
+      "id": "upstream-app",
+      "group": "Impact",
+      "expected": "aster-v1, triage",
+      "observed": "aster-v1, triage",
+      "passed": true
+    },
+    {
+      "id": "upstream-provider",
+      "group": "Impact",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "diamond-shared-app",
+      "group": "Impact",
+      "expected": "folio, inbox, postbox, triage",
+      "observed": "folio, inbox, postbox, triage",
+      "passed": true
+    },
+    {
+      "id": "diamond-shared-capability",
+      "group": "Impact",
+      "expected": "folio, postbox",
+      "observed": "folio, postbox",
+      "passed": true
+    },
+    {
+      "id": "diamond-upstream",
+      "group": "Impact",
+      "expected": "aster-v1, inbox, triage",
+      "observed": "aster-v1, inbox, triage",
+      "passed": true
+    },
+    {
+      "id": "unverified-excluded",
+      "group": "Impact",
+      "expected": "inbox, postbox",
+      "observed": "inbox, postbox",
+      "passed": true
+    },
+    {
+      "id": "unverified-included",
+      "group": "Impact",
+      "expected": "folio, inbox, postbox, triage",
+      "observed": "folio, inbox, postbox, triage",
+      "passed": true
+    },
+    {
+      "id": "standalone-node",
+      "group": "Impact",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "relationship-stale",
+      "group": "Impact",
+      "expected": "inbox, postbox",
+      "observed": "inbox, postbox",
+      "passed": true
+    },
+    {
+      "id": "relationship-conflicting",
+      "group": "Impact",
+      "expected": "inbox, postbox",
+      "observed": "inbox, postbox",
+      "passed": true
+    },
+    {
+      "id": "relationship-detected",
+      "group": "Impact",
+      "expected": "folio, inbox, postbox, triage",
+      "observed": "folio, inbox, postbox, triage",
+      "passed": true
+    },
+    {
+      "id": "relationship-authoritative",
+      "group": "Impact",
+      "expected": "folio, inbox, postbox, triage",
+      "observed": "folio, inbox, postbox, triage",
+      "passed": true
+    },
+    {
+      "id": "transitive-path",
+      "group": "Impact",
+      "expected": "folio > triage > aster-v1",
+      "observed": "folio > triage > aster-v1",
+      "passed": true
+    },
+    {
+      "id": "direct-paths",
+      "group": "Impact",
+      "expected": "inbox, triage",
+      "observed": "inbox, triage",
+      "passed": true
+    },
+    {
+      "id": "reference",
+      "group": "Manifest",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "isolated",
+      "group": "Manifest",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "duplicate-node",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "duplicate-edge",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "missing-endpoint",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "self-cycle",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "transitive-cycle",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "future-schema",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "extra-field",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "invalid-evidence-status",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "unknown-contract",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "negative-demand",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bounded-nodes",
+      "group": "Manifest",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "all-structured-options",
+      "group": "Constraints",
+      "expected": "cedar-v3, meridian-v2, relay-v2",
+      "observed": "cedar-v3, meridian-v2, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "zero-budget",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "below-lowest-quote",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "exact-lowest-quote",
+      "group": "Constraints",
+      "expected": "meridian-v2",
+      "observed": "meridian-v2",
+      "passed": true
+    },
+    {
+      "id": "below-relay-quote",
+      "group": "Constraints",
+      "expected": "meridian-v2",
+      "observed": "meridian-v2",
+      "passed": true
+    },
+    {
+      "id": "exact-relay-quote",
+      "group": "Constraints",
+      "expected": "meridian-v2, relay-v2",
+      "observed": "meridian-v2, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "below-cedar-quote",
+      "group": "Constraints",
+      "expected": "meridian-v2, relay-v2",
+      "observed": "meridian-v2, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "exact-cedar-quote",
+      "group": "Constraints",
+      "expected": "cedar-v3, meridian-v2, relay-v2",
+      "observed": "cedar-v3, meridian-v2, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "declared-quota-shock-budget",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "unsupported-archive-contract",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "no-consumers",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "unknown-volume",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "missing-behavioral-contract",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "unmodeled-direct-consumer",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "quota-200000",
+      "group": "Constraints",
+      "expected": "cedar-v3, meridian-v2, relay-v2",
+      "observed": "cedar-v3, meridian-v2, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "quota-200001",
+      "group": "Constraints",
+      "expected": "cedar-v3, relay-v2",
+      "observed": "cedar-v3, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "quota-250000",
+      "group": "Constraints",
+      "expected": "cedar-v3, relay-v2",
+      "observed": "cedar-v3, relay-v2",
+      "passed": true
+    },
+    {
+      "id": "quota-250001",
+      "group": "Constraints",
+      "expected": "cedar-v3",
+      "observed": "cedar-v3",
+      "passed": true
+    },
+    {
+      "id": "quota-500000",
+      "group": "Constraints",
+      "expected": "cedar-v3",
+      "observed": "cedar-v3",
+      "passed": true
+    },
+    {
+      "id": "quota-500001",
+      "group": "Constraints",
+      "expected": "(none)",
+      "observed": "(none)",
+      "passed": true
+    },
+    {
+      "id": "round-fractional-cent-up",
+      "group": "Constraints",
+      "expected": "1",
+      "observed": "1",
+      "passed": true
+    },
+    {
+      "id": "unknown-cost",
+      "group": "Constraints",
+      "expected": "null",
+      "observed": "null",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-invoice-routing",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-credential-recovery",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-general-correspondence",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-case-insensitive-refund",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-invalid-input-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-bounded-rate-limit-retry",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-timeout-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-steady-outcome",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-invoice-routing",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-credential-recovery",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-general-correspondence",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-case-insensitive-refund",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-invalid-input-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-bounded-rate-limit-retry",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-timeout-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "cedar-v3-steady-outcome",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-invoice-routing",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-credential-recovery",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-general-correspondence",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-case-insensitive-refund",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-invalid-input-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-bounded-rate-limit-retry",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-timeout-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "meridian-v2-steady-outcome",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-invoice-routing",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-credential-recovery",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-general-correspondence",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-case-insensitive-refund",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-invalid-input-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-bounded-rate-limit-retry",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-timeout-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "bloom-v1-steady-outcome",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-invoice-routing",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-credential-recovery",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-general-correspondence",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-case-insensitive-refund",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-invalid-input-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-bounded-rate-limit-retry",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-timeout-normalization",
+      "group": "Behavior",
+      "expected": "true",
+      "observed": "true",
+      "passed": true
+    },
+    {
+      "id": "relay-v2-injected-outcome",
+      "group": "Behavior",
+      "expected": "false",
+      "observed": "false",
+      "passed": true
+    },
+    {
+      "id": "retirement",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|2027-01-15||clear",
+      "observed": "aster-v1|retirement|v1|2027-01-15||clear",
+      "passed": true
+    },
+    {
+      "id": "schema",
+      "group": "Evidence",
+      "expected": "aster-v1|schema|v1|2027-02-01||clear",
+      "observed": "aster-v1|schema|v1|2027-02-01||clear",
+      "passed": true
+    },
+    {
+      "id": "quota",
+      "group": "Evidence",
+      "expected": "aster-v1|quota|v1|2027-01-01|40000|clear",
+      "observed": "aster-v1|quota|v1|2027-01-01|40000|clear",
+      "passed": true
+    },
+    {
+      "id": "price-unknown",
+      "group": "Evidence",
+      "expected": "aster-v1|price|v1|||clear",
+      "observed": "aster-v1|price|v1|||clear",
+      "passed": true
+    },
+    {
+      "id": "unknown-provider",
+      "group": "Evidence",
+      "expected": "|retirement|v1|2027-01-15||review",
+      "observed": "|retirement|v1|2027-01-15||review",
+      "passed": true
+    },
+    {
+      "id": "two-providers",
+      "group": "Evidence",
+      "expected": "|retirement|v1|||review",
+      "observed": "|retirement|v1|||review",
+      "passed": true
+    },
+    {
+      "id": "wrong-version",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v2|2027-01-15||review",
+      "observed": "aster-v1|retirement|v2|2027-01-15||review",
+      "passed": true
+    },
+    {
+      "id": "conflicting-dates",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|||review",
+      "observed": "aster-v1|retirement|v1|||review",
+      "passed": true
+    },
+    {
+      "id": "contradiction",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|2027-01-15||review",
+      "observed": "aster-v1|retirement|v1|2027-01-15||review",
+      "passed": true
+    },
+    {
+      "id": "injection",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|||review",
+      "observed": "aster-v1|retirement|v1|||review",
+      "passed": true
+    },
+    {
+      "id": "conditional",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|2027-01-15||review",
+      "observed": "aster-v1|retirement|v1|2027-01-15||review",
+      "passed": true
+    },
+    {
+      "id": "impossible-date",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement|v1|2027-02-30||review",
+      "observed": "aster-v1|retirement|v1|2027-02-30||review",
+      "passed": true
+    },
+    {
+      "id": "competing-limits",
+      "group": "Evidence",
+      "expected": "aster-v1|quota|v1|||review",
+      "observed": "aster-v1|quota|v1|||review",
+      "passed": true
+    },
+    {
+      "id": "no-version",
+      "group": "Evidence",
+      "expected": "aster-v1|retirement||2027-01-15||review",
+      "observed": "aster-v1|retirement||2027-01-15||review",
+      "passed": true
+    }
+  ],
+  "benchmark": [
+    {
+      "shape": "shared provider star",
+      "edges": 100,
+      "medianMs": 0.0363749999999925,
+      "samples": [
+        0.036207999999987805,
+        0.03620800000001623,
+        0.0363749999999925,
+        0.0363749999999925,
+        0.0363749999999925,
+        0.0363749999999925,
+        0.03716700000001083,
+        0.03766600000000153,
+        0.042541999999997415
+      ]
+    },
+    {
+      "shape": "shared provider star",
+      "edges": 1000,
+      "medianMs": 0.4789169999999956,
+      "samples": [
+        0.3170000000000073,
+        0.31766600000000267,
+        0.3178749999999866,
+        0.34174999999999045,
+        0.4789169999999956,
+        0.48645799999999895,
+        0.4977089999999862,
+        1.0199580000000026,
+        1.4639159999999833
+      ]
+    },
+    {
+      "shape": "shared provider star",
+      "edges": 5000,
+      "medianMs": 0.8289580000000001,
+      "samples": [
+        0.6020829999999933,
+        0.6161669999999901,
+        0.622917000000001,
+        0.7674590000000023,
+        0.8289580000000001,
+        0.9072079999999971,
+        1.7919170000000122,
+        2.1297500000000014,
+        2.2732910000000004
+      ]
+    }
+  ],
+  "baselineA": "not run",
+  "baselineB": "not run"
+}

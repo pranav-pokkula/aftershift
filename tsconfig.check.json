@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"incremental":false},"include":["app/**/*.ts","app/**/*.tsx","lib/**/*.ts","scripts/**/*.ts","tests/**/*.ts","playwright.config.ts"],"exclude":["node_modules",".next",".private","media"]}

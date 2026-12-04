@@ -1,0 +1,503 @@
+import { z } from "zod";
+import { id, manifest, label, type Graph, trace } from "./manifest";
+import { catalog, scenarios, type Scenario } from "./catalog";
+import { portfolio } from "./fixtures";
+import { billSchema, billKey, previewCSV, type Bill } from "./billing";
+import { discover } from "./discovery";
+import {
+  deterministic,
+  interpret,
+  propose,
+  redact,
+  type Facts,
+  type Telemetry,
+} from "./intelligence";
+import { digest, candidates, execute } from "./rehearsal";
+
+const live = z.boolean().default(false);
+export const command = z.discriminatedUnion("type", [
+  z.strictObject({
+    type: z.literal("scenario"),
+    id: z.enum(["retirement", "schema", "quota"]),
+  }),
+  z.strictObject({
+    type: z.literal("notice"),
+    text: z.string().trim().min(12).max(8000),
+    live,
+  }),
+  z.strictObject({ type: z.literal("plan"), live }),
+  z.strictObject({
+    type: z.literal("run"),
+    candidate: id,
+    inject: z.boolean(),
+  }),
+  z.strictObject({ type: z.literal("approve"), seal: z.string().length(64) }),
+  z.strictObject({
+    type: z.literal("budget"),
+    cents: z.number().int().nonnegative().max(100000000),
+  }),
+  z.strictObject({ type: z.literal("manifest"), graph: manifest }),
+  z.strictObject({ type: z.literal("github"), repo: z.string().max(165) }),
+  z.strictObject({
+    type: z.literal("edge"),
+    from: id,
+    to: id,
+    decision: z.enum(["confirm", "remove"]),
+  }),
+  z.strictObject({
+    type: z.literal("bill"),
+    bill: billSchema,
+    previous: z.string().length(64).optional(),
+  }),
+  z.strictObject({
+    type: z.literal("csv"),
+    text: z.string().min(1).max(40000),
+    previewHash: z.string().length(64).optional(),
+  }),
+  z.strictObject({
+    type: z.literal("onboard"),
+    organization: label,
+    portfolioType: z.enum([
+      "Studio",
+      "Independent developer",
+      "Engineering team",
+    ]),
+  }),
+  ...(["rollback", "cancel", "reset", "evaluation"] as const).map((type) =>
+    z.strictObject({ type: z.literal(type) }),
+  ),
+]);
+type Choice = ReturnType<typeof candidates>[number];
+type Run = ReturnType<typeof execute>;
+export type Phase =
+  | "Pending"
+  | "Analyzing"
+  | "Planning"
+  | "Blocked"
+  | "Failed"
+  | "Awaiting approval"
+  | "Verified"
+  | "Cancelled"
+  | "Superseded";
+export type State = {
+  kind: "demo" | "customer";
+  graph: Graph;
+  portfolioType: string;
+  scenario: Scenario;
+  budget: number;
+  phase: Phase;
+  source: string;
+  facts: Facts | null;
+  telemetry: Telemetry[];
+  plans: Choice[];
+  runs: Run[];
+  seal: string | null;
+  prior: Graph | null;
+  receipt: string | null;
+  bills: Bill[];
+  imports: { method: string; detail: string; when: string }[];
+  history: { source: string; when: string; facts: Facts }[];
+  csvPreview: { hash: string; bills: Bill[]; duplicates: number } | null;
+  assumptions: string[];
+  evaluation: { passed: number; total: number; durationMs: number } | null;
+};
+export function fresh(
+  kind: State["kind"],
+  scenario: Scenario = "retirement",
+): State {
+  const s = scenarios.find((s) => s.id === scenario)!;
+  return {
+    kind,
+    graph:
+      kind === "demo"
+        ? portfolio()
+        : {
+            schemaVersion: 1,
+            organization: "New workspace",
+            nodes: [],
+            edges: [],
+          },
+    portfolioType: "Studio",
+    scenario,
+    budget: s.budget,
+    phase: "Pending",
+    source: "",
+    facts: null,
+    telemetry: [],
+    plans: [],
+    runs: [],
+    seal: null,
+    prior: null,
+    receipt: null,
+    bills:
+      kind === "demo"
+        ? [
+            {
+              provider: "Basin",
+              service: "Basin Store",
+              currency: "USD",
+              interval: "monthly",
+              recurringCents: 1800,
+              usageCents: null,
+              creditCents: null,
+              creditExpiry: null,
+              renewal: null,
+              autoRenew: null,
+              applications: ["ledger"],
+              status: "unverified",
+              evidence: "Synthetic inventory",
+            },
+          ]
+        : [],
+    imports: [],
+    history: [],
+    csvPreview: null,
+    assumptions: [],
+    evaluation: null,
+  };
+}
+export class UserError extends Error {
+  constructor(
+    message: string,
+    public status = 422,
+  ) {
+    super(message);
+  }
+}
+function requireThat(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new UserError(message);
+}
+function invalidate(s: State) {
+  s.plans = [];
+  s.seal = null;
+  s.prior = null;
+  s.receipt = null;
+  s.phase = s.facts ? "Superseded" : "Pending";
+  s.runs = [];
+}
+function appendImport(s: State, method: string, detail: string) {
+  s.imports = [
+    ...s.imports,
+    { method, detail, when: new Date().toISOString() },
+  ].slice(-30);
+}
+const binding = (s: State, version: number) =>
+  digest({
+    version,
+    source: s.source,
+    facts: s.facts,
+    graph: s.graph,
+    budget: s.budget,
+    plans: s.plans,
+    run: s.runs.at(-1),
+  });
+export async function advance(
+  original: State,
+  cmd: z.infer<typeof command>,
+  version: number,
+) {
+  let s = structuredClone(original);
+  let detail = "";
+  let mode = "deterministic";
+  const clock = () => new Date().toISOString();
+  switch (cmd.type) {
+    case "reset":
+      s = fresh(s.kind);
+      detail = "Reset isolated workspace.";
+      break;
+    case "scenario":
+      requireThat(
+        s.kind === "demo",
+        "Scenario fixtures belong to judge sessions.",
+      );
+      s = fresh("demo", cmd.id);
+      detail = "Loaded " + cmd.id + " scenario.";
+      break;
+    case "onboard":
+      requireThat(s.kind === "customer", "Create a customer workspace first.");
+      s.graph.organization = cmd.organization;
+      s.portfolioType = cmd.portfolioType;
+      invalidate(s);
+      detail = "Updated portfolio profile.";
+      break;
+    case "manifest":
+    case "github": {
+      const discovery = cmd.type === "github" ? await discover(cmd.repo) : null;
+      const graph = cmd.type === "manifest" ? cmd.graph : discovery!.graph;
+      s.graph = manifest.parse(graph);
+      s.facts = null;
+      s.source = "";
+      invalidate(s);
+      s.bills = s.bills.map((b) => ({
+        ...b,
+        applications: b.applications.filter((id) =>
+          s.graph.nodes.some((n) => n.kind === "application" && n.id === id),
+        ),
+      }));
+      detail = discovery
+        ? discovery.repo + " @ " + discovery.commit
+        : graph.organization + " · manifest v1";
+      appendImport(s, cmd.type, detail);
+      break;
+    }
+    case "edge": {
+      const e = s.graph.edges.find(
+        (e) => e.from === cmd.from && e.to === cmd.to,
+      );
+      requireThat(e, "Choose an existing dependency.");
+      if (cmd.decision === "confirm") e.status = "confirmed";
+      else s.graph.edges = s.graph.edges.filter((x) => x !== e);
+      invalidate(s);
+      detail = "Dependency " + cmd.decision + " · " + e.from + " → " + e.to;
+      break;
+    }
+    case "bill": {
+      requireThat(
+        cmd.bill.applications.every((id) =>
+          s.graph.nodes.some((n) => n.kind === "application" && n.id === id),
+        ),
+        "Select application IDs in this workspace.",
+      );
+      const index = s.bills.findIndex((b) => billKey(b) === cmd.previous);
+      if (cmd.previous)
+        requireThat(index >= 0, "Billing record changed. Refresh and retry.");
+      requireThat(
+        !s.bills.some(
+          (b, i) => i !== index && billKey(b) === billKey(cmd.bill),
+        ),
+        "This billing record already exists.",
+      );
+      requireThat(
+        s.bills.length < 250 || index >= 0,
+        "The 250-record inventory is full.",
+      );
+      if (index >= 0) s.bills[index] = cmd.bill;
+      else s.bills.push(cmd.bill);
+      detail = "Saved billing record for " + cmd.bill.service;
+      break;
+    }
+    case "csv": {
+      const rows = previewCSV(cmd.text),
+        keys = new Set(s.bills.map(billKey));
+      const added: Bill[] = [];
+      for (const b of rows) {
+        requireThat(
+          b.applications.every((id) =>
+            s.graph.nodes.some((n) => n.kind === "application" && n.id === id),
+          ),
+          "CSV contains an unknown application ID.",
+        );
+        if (!keys.has(billKey(b))) {
+          added.push(b);
+          keys.add(billKey(b));
+        }
+      }
+      const hash = digest([cmd.text, added]);
+      if (cmd.previewHash) {
+        requireThat(
+          hash === cmd.previewHash && s.csvPreview?.hash === hash,
+          "Billing preview changed. Preview again.",
+        );
+        requireThat(
+          s.bills.length + added.length <= 250,
+          "Import exceeds 250 inventory records.",
+        );
+        s.bills.push(...added);
+        s.csvPreview = null;
+        detail = "Imported " + added.length + " billing rows.";
+        appendImport(s, "csv", detail);
+      } else {
+        s.csvPreview = {
+          hash,
+          bills: added,
+          duplicates: rows.length - added.length,
+        };
+        detail = "Previewed " + rows.length + " billing rows.";
+      }
+      break;
+    }
+    case "budget":
+      s.budget = cmd.cents;
+      invalidate(s);
+      detail = "Updated monthly budget in USD cents.";
+      break;
+    case "notice": {
+      const source = redact(cmd.text);
+      const result = await interpret(source, s.graph, cmd.live);
+      s.facts = result.facts;
+      s.source = source;
+      invalidate(s);
+      s.phase = result.facts.ambiguities.length ? "Blocked" : "Analyzing";
+      s.telemetry = [result.telemetry];
+      s.history = [
+        ...s.history,
+        { source, when: clock(), facts: s.facts },
+      ].slice(-12);
+      mode = result.telemetry.mode;
+      detail = "Interpreted notice · " + result.facts.kind;
+      break;
+    }
+    case "plan": {
+      requireThat(
+        s.facts?.providerId && !s.facts.ambiguities.length,
+        "Resolve conflicting or missing evidence with a clearer source notice.",
+      );
+      requireThat(
+        [
+          "Analyzing",
+          "Planning",
+          "Failed",
+          "Blocked",
+          "Superseded",
+          "Awaiting approval",
+        ].includes(s.phase),
+        "Interpret a new change before planning.",
+      );
+      const paths = trace(s.graph, s.facts.providerId).map((p) => p.path);
+      const result = await propose(
+        {
+          facts: s.facts,
+          paths,
+          contracts: s.graph.nodes
+            .filter((n) => paths.some((p) => p.includes(n.id)) && n.contract)
+            .map((n) => n.contract!),
+          budgetCents: s.budget,
+          previous: s.runs.filter((r) => !r.passed).map((r) => r.providerId),
+        },
+        cmd.live,
+      );
+      s.telemetry = [...s.telemetry, result.telemetry].slice(-10);
+      s.assumptions = result.assumptions;
+      s.plans = candidates(s.graph, s.facts.providerId, s.budget).filter((p) =>
+        result.ids.some((id) => id === p.id),
+      );
+      s.phase = s.plans.some((p) => !p.reasons.length) ? "Planning" : "Blocked";
+      s.seal = null;
+      mode = result.telemetry.mode;
+      detail =
+        s.phase === "Blocked"
+          ? "Abstained. No feasible recovery."
+          : "Ranked candidates by hard constraints and monthly cost.";
+      break;
+    }
+    case "run": {
+      requireThat(
+        ["Planning", "Awaiting approval", "Failed"].includes(s.phase),
+        "Generate valid candidates first.",
+      );
+      requireThat(
+        s.runs.length < 8,
+        "Rehearsal limit reached. Start a new change.",
+      );
+      const choice = s.plans.find((p) => p.id === cmd.candidate),
+        provider = catalog.find((p) => p.id === cmd.candidate);
+      requireThat(
+        provider && choice && !choice.reasons.length,
+        "Candidate violates a hard constraint.",
+      );
+      const run = execute(provider, cmd.inject);
+      s.runs.push(run);
+      s.phase = run.passed ? "Awaiting approval" : "Failed";
+      s.seal = run.passed ? binding(s, version + 1) : null;
+      mode = "simulated";
+      detail =
+        provider.name +
+        " · " +
+        run.results.filter((r) => r.passed).length +
+        "/" +
+        run.results.length +
+        " assertions passed.";
+      break;
+    }
+    case "approve": {
+      requireThat(
+        s.phase === "Awaiting approval" &&
+          s.seal === cmd.seal &&
+          s.seal === binding(s, version),
+        "Approval expired. Run the rehearsal again.",
+      );
+      const run = s.runs.at(-1)!;
+      requireThat(
+        run.passed && s.facts?.providerId,
+        "A passed rehearsal and grounded change are required.",
+      );
+      const target = s.facts.providerId,
+        provider = catalog.find((p) => p.id === run.providerId)!;
+      const applicable = candidates(s.graph, target, s.budget).find(
+        (p) => p.id === provider.id,
+      );
+      requireThat(
+        applicable && !applicable.reasons.length,
+        "Constraints changed. Replan.",
+      );
+      s.prior = structuredClone(s.graph);
+      if (!s.graph.nodes.some((n) => n.id === provider.id))
+        s.graph.nodes.push({
+          id: provider.id,
+          kind: "provider",
+          name: provider.name,
+          version: provider.id.split("-").at(-1),
+        });
+      s.graph.edges = s.graph.edges.map((e) =>
+        e.to === target
+          ? {
+              ...e,
+              to: provider.id,
+              status: "confirmed",
+              source: "Approved simulated rehearsal " + cmd.seal.slice(0, 12),
+            }
+          : e,
+      );
+      manifest.parse(s.graph);
+      s.receipt = s.seal;
+      s.seal = null;
+      s.phase = "Verified";
+      detail = "Approved rehearsal-state migration to " + provider.name;
+      mode = "simulated";
+      break;
+    }
+    case "rollback":
+      requireThat(
+        s.phase === "Verified" && s.prior,
+        "Only the current verified migration can be rolled back.",
+      );
+      s.graph = s.prior;
+      s.prior = null;
+      s.seal = null;
+      s.phase = "Superseded";
+      detail = "Restored pre-approval graph.";
+      break;
+    case "cancel":
+      requireThat(
+        [
+          "Analyzing",
+          "Planning",
+          "Awaiting approval",
+          "Failed",
+          "Blocked",
+        ].includes(s.phase),
+        "No active workflow to cancel.",
+      );
+      s.seal = null;
+      s.phase = "Cancelled";
+      detail = "Cancelled workflow.";
+      break;
+    case "evaluation": {
+      const { runEvaluation } = await import("./evaluation");
+      const result = runEvaluation();
+      s.evaluation = {
+        passed: result.passed,
+        total: result.total,
+        durationMs: result.durationMs,
+      };
+      detail = "Executed " + result.total + " evaluation cases.";
+      break;
+    }
+  }
+  // Any durable write advances the approval version, even unrelated edits.
+  if (cmd.type !== "run" && s.seal) {
+    s.seal = null;
+    s.phase = "Planning";
+  }
+  return { state: s, detail, mode };
+}

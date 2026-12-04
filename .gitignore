@@ -9,3 +9,5 @@ playwright-report/
 *.tsbuildinfo
 .DS_Store
 brag-output*/
+.vercel
+next-env.d.ts

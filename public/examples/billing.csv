@@ -1,0 +1,2 @@
+provider,service,currency,interval,recurring_cents,usage_cents,credit_cents,credit_expiry,renewal,auto_renew,applications,status,evidence
+Tern Tools,Archive seat,USD,monthly,2500,,,,,,,unverified,Sample inventory

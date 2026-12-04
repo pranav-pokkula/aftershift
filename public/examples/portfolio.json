@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "organization": "Ternworks Studio",
+  "nodes": [
+    {
+      "id": "folio",
+      "name": "Folio Desk",
+      "kind": "application"
+    },
+    {
+      "id": "postbox",
+      "name": "Postbox",
+      "kind": "application"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger Lane",
+      "kind": "application"
+    },
+    {
+      "id": "triage",
+      "name": "Ticket triage",
+      "kind": "capability",
+      "contract": "routing.v1",
+      "monthlyRequests": 48000
+    },
+    {
+      "id": "inbox",
+      "name": "Inbox routing",
+      "kind": "capability",
+      "contract": "routing.v1",
+      "monthlyRequests": 32000
+    },
+    {
+      "id": "archive",
+      "name": "Archive lookup",
+      "kind": "capability"
+    },
+    {
+      "id": "aster-v1",
+      "name": "Aster Route",
+      "kind": "provider",
+      "version": "v1"
+    },
+    {
+      "id": "basin",
+      "name": "Basin Store",
+      "kind": "provider",
+      "version": "v4"
+    }
+  ],
+  "edges": [
+    {
+      "from": "folio",
+      "to": "triage",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    },
+    {
+      "from": "postbox",
+      "to": "inbox",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    },
+    {
+      "from": "ledger",
+      "to": "archive",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    },
+    {
+      "from": "triage",
+      "to": "aster-v1",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    },
+    {
+      "from": "inbox",
+      "to": "aster-v1",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    },
+    {
+      "from": "archive",
+      "to": "basin",
+      "status": "confirmed",
+      "source": "Synthetic application manifest · Ternworks Studio"
+    }
+  ]
+}
