@@ -27,11 +27,13 @@ flowchart LR
   A --> DB[(PostgreSQL checkpoint and receipt)]
 ```
 
-Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The default judge flow uses deterministic interpretation and planning. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
+Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The default judge flow uses deterministic interpretation and planning. A separate mode revalidates recorded Qwen model responses against the exact scenario input. Local inference and an optional server-side Gemini adapter support live execution. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
 
 ## Executed evidence
 
 The reference suite passed **107 of 107 labeled cases**. Across the impact fixtures, there were 36 true positives, zero false positives and zero false negatives. Five reference adapter runs produced two passes and three expected failures. These measurements describe the published synthetic cases. The Evaluation Lab runs the suite on demand. [Raw case outcomes and traversal timings](public/evaluation/results.json)
+
+In a three-scenario local Qwen comparison, both baseline methods agreed with 0/3 reference labels. The guarded pipeline agreed with 1/3 and abstained on two feasible changes after rejecting unsupported facts. [Model results and reproduction](docs/evaluation.md)
 
 The regression suite covers failed, stale and repeated approval, rollback, structured import, billing uncertainty and an isolated GitHub API fixture. Playwright additionally exercises a live public repository, separate cookie jars, concurrent duplicate requests, mobile navigation and the full judge flow.
 

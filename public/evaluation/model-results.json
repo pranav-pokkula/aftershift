@@ -1,0 +1,793 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "runtime": "llama.cpp b12973",
+  "weightsSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "license": "Apache-2.0",
+  "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "generation": {
+    "temperature": 0,
+    "seed": 41,
+    "max_tokens": 450
+  },
+  "baselines": [
+    {
+      "scenario": "retirement",
+      "role": "direct",
+      "inputHash": "bc9db488b015def6bf84e58487a063a3082ef25a5c2cefbb5e841295897e1491",
+      "input": {
+        "notice": "Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.",
+        "budgetUsdCents": 15000,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateId\": \"meridian-v2\",\n  \"reason\": \"The catalog shows a monthly quota of 200,000 requests for the Meridian-v2 provider, which is within the budget and meets the requirements of EU processing and routing.v1 top-level JSON object with route and confidence.\"\n}",
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 258,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 1603.7441250000002,
+      "recordedAt": "2026-12-04T01:22:53.501Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "meridian-v2",
+      "agreesWithLabel": false
+    },
+    {
+      "scenario": "retirement",
+      "role": "structured",
+      "inputHash": "cd953fa29702ac40b628722a145bf22d30469a89834dbc89754add6af8d9556d",
+      "input": {
+        "notice": "Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.",
+        "budgetUsdCents": 15000,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ],
+        "graph": {
+          "schemaVersion": 1,
+          "organization": "Ternworks Studio",
+          "nodes": [
+            {
+              "id": "folio",
+              "name": "Folio Desk",
+              "kind": "application"
+            },
+            {
+              "id": "postbox",
+              "name": "Postbox",
+              "kind": "application"
+            },
+            {
+              "id": "ledger",
+              "name": "Ledger Lane",
+              "kind": "application"
+            },
+            {
+              "id": "triage",
+              "name": "Ticket triage",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 48000
+            },
+            {
+              "id": "inbox",
+              "name": "Inbox routing",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 32000
+            },
+            {
+              "id": "archive",
+              "name": "Archive lookup",
+              "kind": "capability"
+            },
+            {
+              "id": "aster-v1",
+              "name": "Aster Route",
+              "kind": "provider",
+              "version": "v1"
+            },
+            {
+              "id": "basin",
+              "name": "Basin Store",
+              "kind": "provider",
+              "version": "v4"
+            }
+          ],
+          "edges": [
+            {
+              "from": "folio",
+              "to": "triage",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "postbox",
+              "to": "inbox",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "ledger",
+              "to": "archive",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "triage",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "inbox",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "archive",
+              "to": "basin",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            }
+          ]
+        },
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "retirement",
+          "date": "2027-01-15",
+          "version": "v1",
+          "limit": null,
+          "excerpt": "Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.",
+          "ambiguities": []
+        },
+        "affectedPaths": [
+          [
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "inbox",
+            "aster-v1"
+          ],
+          [
+            "folio",
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "postbox",
+            "inbox",
+            "aster-v1"
+          ]
+        ],
+        "contracts": [
+          "routing.v1",
+          "routing.v1"
+        ]
+      },
+      "output": "{\"candidateId\":\"aster-v1\",\"reason\":\"The provider Aster Route v1 is marked for retirement on 2027-01-15, which is in the future. This makes it unsafe for current requests. The other providers in the catalog offer more current options.\"}",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 704,
+        "total_tokens": 764,
+        "prompt_tokens_details": {
+          "cached_tokens": 252
+        }
+      },
+      "latencyMs": 1635.95075,
+      "recordedAt": "2026-12-04T01:22:55.138Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "aster-v1",
+      "agreesWithLabel": false
+    },
+    {
+      "scenario": "schema",
+      "role": "direct",
+      "inputHash": "5953eca156268b5dd645805aade28b745d0c5a06cdec53e1c0572417c9504589",
+      "input": {
+        "notice": "Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.",
+        "budgetUsdCents": 15000,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateId\": \"meridian-v2\",\n  \"reason\": \"The Meridian-v2 provider has a lower price per thousand USD and a smaller monthly quota compared to the other providers, making it the most cost-effective option.\"\n}",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 263,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 1333.054709,
+      "recordedAt": "2026-12-04T01:22:59.522Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "meridian-v2",
+      "agreesWithLabel": false
+    },
+    {
+      "scenario": "schema",
+      "role": "structured",
+      "inputHash": "15876e887318acab4ad5bf907afa583931cf812eb7c2bd516d963a64988f24e1",
+      "input": {
+        "notice": "Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.",
+        "budgetUsdCents": 15000,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ],
+        "graph": {
+          "schemaVersion": 1,
+          "organization": "Ternworks Studio",
+          "nodes": [
+            {
+              "id": "folio",
+              "name": "Folio Desk",
+              "kind": "application"
+            },
+            {
+              "id": "postbox",
+              "name": "Postbox",
+              "kind": "application"
+            },
+            {
+              "id": "ledger",
+              "name": "Ledger Lane",
+              "kind": "application"
+            },
+            {
+              "id": "triage",
+              "name": "Ticket triage",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 48000
+            },
+            {
+              "id": "inbox",
+              "name": "Inbox routing",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 32000
+            },
+            {
+              "id": "archive",
+              "name": "Archive lookup",
+              "kind": "capability"
+            },
+            {
+              "id": "aster-v1",
+              "name": "Aster Route",
+              "kind": "provider",
+              "version": "v1"
+            },
+            {
+              "id": "basin",
+              "name": "Basin Store",
+              "kind": "provider",
+              "version": "v4"
+            }
+          ],
+          "edges": [
+            {
+              "from": "folio",
+              "to": "triage",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "postbox",
+              "to": "inbox",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "ledger",
+              "to": "archive",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "triage",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "inbox",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "archive",
+              "to": "basin",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            }
+          ]
+        },
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "schema",
+          "date": "2027-02-01",
+          "version": "v1",
+          "limit": null,
+          "excerpt": "Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.",
+          "ambiguities": []
+        },
+        "affectedPaths": [
+          [
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "inbox",
+            "aster-v1"
+          ],
+          [
+            "folio",
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "postbox",
+            "inbox",
+            "aster-v1"
+          ]
+        ],
+        "contracts": [
+          "routing.v1",
+          "routing.v1"
+        ]
+      },
+      "output": "{\"candidateId\":\"aster-v1\",\"reason\":\"The provider Aster Route v1 is marked as requiring EU processing and has a version of v1. It also has a monthly quota of 250,000 requests, which is within the monthly requests limit of 80,000 mentioned in the source notices. The route field will move into a result envelope on 2027-02-01, which is a change that could affect the schema but is not explicitly stated as a reason for rejection.\"}",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 713,
+        "total_tokens": 825,
+        "prompt_tokens_details": {
+          "cached_tokens": 257
+        }
+      },
+      "latencyMs": 2740.5981249999986,
+      "recordedAt": "2026-12-04T01:23:02.262Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "aster-v1",
+      "agreesWithLabel": false
+    },
+    {
+      "scenario": "quota",
+      "role": "direct",
+      "inputHash": "bcafbeccc2b3b8496de3da5d26a4196cf6c2f01a76cbfe9c000101698a51f933",
+      "input": {
+        "notice": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+        "budgetUsdCents": 3500,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateId\": \"meridian-v2\",\n  \"reason\": \"The Meridian-v2 provider has a lower monthly quota (200,000 requests) compared to the other providers, which might be more suitable for reducing the monthly quota to 40,000 requests.\"\n}",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 260,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 2323.0992499999993,
+      "recordedAt": "2026-12-04T01:23:07.926Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "meridian-v2",
+      "agreesWithLabel": false
+    },
+    {
+      "scenario": "quota",
+      "role": "structured",
+      "inputHash": "f1965e9e651a680e53f41d3c9629965138169a61da6e04fd2c5cd263bed25d2d",
+      "input": {
+        "notice": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+        "budgetUsdCents": 3500,
+        "monthlyRequests": 80000,
+        "requires": "EU processing; routing.v1 top-level JSON object with route and confidence",
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "priceCentsPerThousand": 97,
+            "monthlyQuota": 250000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "priceCentsPerThousand": 132,
+            "monthlyQuota": 500000,
+            "region": "EU",
+            "output": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "priceCentsPerThousand": 81,
+            "monthlyQuota": 200000,
+            "region": "EU",
+            "output": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "priceCentsPerThousand": 52,
+            "monthlyQuota": 90000,
+            "region": "US",
+            "output": "text"
+          }
+        ],
+        "graph": {
+          "schemaVersion": 1,
+          "organization": "Ternworks Studio",
+          "nodes": [
+            {
+              "id": "folio",
+              "name": "Folio Desk",
+              "kind": "application"
+            },
+            {
+              "id": "postbox",
+              "name": "Postbox",
+              "kind": "application"
+            },
+            {
+              "id": "ledger",
+              "name": "Ledger Lane",
+              "kind": "application"
+            },
+            {
+              "id": "triage",
+              "name": "Ticket triage",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 48000
+            },
+            {
+              "id": "inbox",
+              "name": "Inbox routing",
+              "kind": "capability",
+              "contract": "routing.v1",
+              "monthlyRequests": 32000
+            },
+            {
+              "id": "archive",
+              "name": "Archive lookup",
+              "kind": "capability"
+            },
+            {
+              "id": "aster-v1",
+              "name": "Aster Route",
+              "kind": "provider",
+              "version": "v1"
+            },
+            {
+              "id": "basin",
+              "name": "Basin Store",
+              "kind": "provider",
+              "version": "v4"
+            }
+          ],
+          "edges": [
+            {
+              "from": "folio",
+              "to": "triage",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "postbox",
+              "to": "inbox",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "ledger",
+              "to": "archive",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "triage",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "inbox",
+              "to": "aster-v1",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            },
+            {
+              "from": "archive",
+              "to": "basin",
+              "status": "confirmed",
+              "source": "Synthetic application manifest · Ternworks Studio"
+            }
+          ]
+        },
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "quota",
+          "date": "2027-01-01",
+          "version": "v1",
+          "limit": "40000",
+          "excerpt": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+          "ambiguities": []
+        },
+        "affectedPaths": [
+          [
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "inbox",
+            "aster-v1"
+          ],
+          [
+            "folio",
+            "triage",
+            "aster-v1"
+          ],
+          [
+            "postbox",
+            "inbox",
+            "aster-v1"
+          ]
+        ],
+        "contracts": [
+          "routing.v1",
+          "routing.v1"
+        ]
+      },
+      "output": "{\"candidateId\":\"aster-v1\",\"reason\":\"The provider Aster Route v1 has a monthly quota of 40000 requests, which is within the budget of 3500 USD. It also meets the requirement of EU processing and has a version of v1.\"}",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 712,
+        "total_tokens": 772,
+        "prompt_tokens_details": {
+          "cached_tokens": 254
+        }
+      },
+      "latencyMs": 1609.9258330000011,
+      "recordedAt": "2026-12-04T01:23:09.539Z",
+      "finishReason": "stop",
+      "validSchema": true,
+      "selected": "aster-v1",
+      "agreesWithLabel": false
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario": "retirement",
+      "expected": [
+        "relay-v2",
+        "cedar-v3"
+      ],
+      "methods": [
+        {
+          "method": "direct",
+          "recommended": "meridian-v2",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "structured",
+          "recommended": "aster-v1",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "aftershift",
+          "recommended": null,
+          "agreesWithLabel": false
+        }
+      ],
+      "trials": []
+    },
+    {
+      "scenario": "schema",
+      "expected": [
+        "relay-v2",
+        "cedar-v3"
+      ],
+      "methods": [
+        {
+          "method": "direct",
+          "recommended": "meridian-v2",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "structured",
+          "recommended": "aster-v1",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "aftershift",
+          "recommended": null,
+          "agreesWithLabel": false
+        }
+      ],
+      "trials": []
+    },
+    {
+      "scenario": "quota",
+      "expected": [],
+      "methods": [
+        {
+          "method": "direct",
+          "recommended": "meridian-v2",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "structured",
+          "recommended": "aster-v1",
+          "agreesWithLabel": false
+        },
+        {
+          "method": "aftershift",
+          "recommended": null,
+          "agreesWithLabel": true
+        }
+      ],
+      "trials": []
+    }
+  ]
+}

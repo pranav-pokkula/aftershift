@@ -1,0 +1,353 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "runtime": "llama.cpp b12973",
+  "weightsSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "license": "Apache-2.0",
+  "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "generation": {
+    "temperature": 0,
+    "seed": 41,
+    "max_tokens": 450
+  },
+  "records": [
+    {
+      "scenario": "retirement",
+      "role": "interpreter",
+      "inputHash": "3113c5e9856ce57635da9e3678c7523124896e5947cf5b0f81c548b24ce9c4b3",
+      "input": {
+        "source": "Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.",
+        "providers": [
+          {
+            "id": "aster-v1",
+            "name": "Aster Route",
+            "version": "v1"
+          },
+          {
+            "id": "basin",
+            "name": "Basin Store",
+            "version": "v4"
+          }
+        ]
+      },
+      "output": "{\"providerId\":\"aster-v1\",\"kind\":\"retirement\",\"version\":\"v1\",\"date\":\"2027-01-15\",\"limit\":\"null\",\"excerpt\":\"Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.\",\"ambiguities\":[]}",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 158,
+        "total_tokens": 232,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "latencyMs": 2207.721292,
+      "recordedAt": "2026-12-04T01:22:50.478Z",
+      "finishReason": "stop",
+      "validation": "rejected"
+    },
+    {
+      "scenario": "retirement",
+      "role": "planner",
+      "inputHash": "fcf5a255ffb239bc9fcae102a6e4837d413849f10bfd0baa399e0bf18d102655",
+      "input": {
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "retirement",
+          "date": "2027-01-15",
+          "version": "v1",
+          "limit": null,
+          "excerpt": "Aster Route v1 will retire on 2027-01-15. Requests after that date will be rejected.",
+          "ambiguities": []
+        },
+        "paths": [
+          ["triage", "aster-v1"],
+          ["inbox", "aster-v1"],
+          ["folio", "triage", "aster-v1"],
+          ["postbox", "inbox", "aster-v1"]
+        ],
+        "contracts": ["routing.v1", "routing.v1"],
+        "budgetCents": 15000,
+        "previous": [],
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "name": "Relay Standard",
+            "price": 97,
+            "quota": 250000,
+            "structured": true,
+            "region": "EU",
+            "latency": 180,
+            "format": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "name": "Cedar Route",
+            "price": 132,
+            "quota": 500000,
+            "structured": true,
+            "region": "EU",
+            "latency": 130,
+            "format": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "name": "Meridian Bridge",
+            "price": 81,
+            "quota": 200000,
+            "structured": true,
+            "region": "EU",
+            "latency": 220,
+            "format": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "name": "Bloom Text",
+            "price": 52,
+            "quota": 90000,
+            "structured": false,
+            "region": "US",
+            "latency": 100,
+            "format": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateIds\": [\"relay-v2\", \"cedar-v3\", \"meridian-v2\", \"bloom-v1\"],\n  \"assumptions\": [\n    \"The engineer is familiar with the features and constraints of each provider.\"\n  ]\n}",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 384,
+        "total_tokens": 443,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 1413.0047909999998,
+      "recordedAt": "2026-12-04T01:22:51.896Z",
+      "finishReason": "stop",
+      "validation": "catalog IDs accepted"
+    },
+    {
+      "scenario": "schema",
+      "role": "interpreter",
+      "inputHash": "1afc90d2e78fcef0fe863edded605a67a98767423aa365d0842718566911c1b2",
+      "input": {
+        "source": "Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.",
+        "providers": [
+          {
+            "id": "aster-v1",
+            "name": "Aster Route",
+            "version": "v1"
+          },
+          {
+            "id": "basin",
+            "name": "Basin Store",
+            "version": "v4"
+          }
+        ]
+      },
+      "output": "{\"providerId\":\"aster-v1\",\"kind\":\"schema\",\"version\":\"v1\",\"date\":\"2027-02-01\",\"limit\":\"1\",\"excerpt\":\"Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.\",\"ambiguities\":[]}",
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 163,
+        "total_tokens": 241,
+        "prompt_tokens_details": {
+          "cached_tokens": 95
+        }
+      },
+      "latencyMs": 1464.5835420000003,
+      "recordedAt": "2026-12-04T01:22:56.606Z",
+      "finishReason": "stop",
+      "validation": "rejected"
+    },
+    {
+      "scenario": "schema",
+      "role": "planner",
+      "inputHash": "68dd1bcd0e55b940395c2ce84fd2a386c801cc5ad82773fc56ae2b7db4cd6b26",
+      "input": {
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "schema",
+          "date": "2027-02-01",
+          "version": "v1",
+          "limit": null,
+          "excerpt": "Aster Route v1 will change its response schema on 2027-02-01. The route field will move into a result envelope.",
+          "ambiguities": []
+        },
+        "paths": [
+          ["triage", "aster-v1"],
+          ["inbox", "aster-v1"],
+          ["folio", "triage", "aster-v1"],
+          ["postbox", "inbox", "aster-v1"]
+        ],
+        "contracts": ["routing.v1", "routing.v1"],
+        "budgetCents": 15000,
+        "previous": [],
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "name": "Relay Standard",
+            "price": 97,
+            "quota": 250000,
+            "structured": true,
+            "region": "EU",
+            "latency": 180,
+            "format": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "name": "Cedar Route",
+            "price": 132,
+            "quota": 500000,
+            "structured": true,
+            "region": "EU",
+            "latency": 130,
+            "format": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "name": "Meridian Bridge",
+            "price": 81,
+            "quota": 200000,
+            "structured": true,
+            "region": "EU",
+            "latency": 220,
+            "format": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "name": "Bloom Text",
+            "price": 52,
+            "quota": 90000,
+            "structured": false,
+            "region": "US",
+            "latency": 100,
+            "format": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateIds\": [\"relay-v2\", \"cedar-v3\", \"meridian-v2\", \"bloom-v1\"],\n  \"assumptions\": [\n    \"The engineer is familiar with the schema changes and response formats of the provided catalog IDs.\"\n  ]\n}",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 388,
+        "total_tokens": 451,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 1581.8991250000017,
+      "recordedAt": "2026-12-04T01:22:58.188Z",
+      "finishReason": "stop",
+      "validation": "catalog IDs accepted"
+    },
+    {
+      "scenario": "quota",
+      "role": "interpreter",
+      "inputHash": "e501d981640b73e3fc3635a4589ad0b70b358c6150a8a48b895a7902c8ae5968",
+      "input": {
+        "source": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+        "providers": [
+          {
+            "id": "aster-v1",
+            "name": "Aster Route",
+            "version": "v1"
+          },
+          {
+            "id": "basin",
+            "name": "Basin Store",
+            "version": "v4"
+          }
+        ]
+      },
+      "output": "{\"providerId\":\"aster-v1\",\"kind\":\"quota\",\"version\":\"v1\",\"date\":\"2027-01-01\",\"limit\":\"40000\",\"excerpt\":\"Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.\",\"ambiguities\":[]}",
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 161,
+        "total_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 95
+        }
+      },
+      "latencyMs": 1549.6849999999995,
+      "recordedAt": "2026-12-04T01:23:03.814Z",
+      "finishReason": "stop",
+      "validation": "grounded"
+    },
+    {
+      "scenario": "quota",
+      "role": "planner",
+      "inputHash": "2d69af18063fbb42721593b563020d6300decf650a32175efb355f37bf39bc63",
+      "input": {
+        "facts": {
+          "providerId": "aster-v1",
+          "kind": "quota",
+          "version": "v1",
+          "date": "2027-01-01",
+          "limit": "40000",
+          "excerpt": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+          "ambiguities": []
+        },
+        "paths": [
+          ["triage", "aster-v1"],
+          ["inbox", "aster-v1"],
+          ["folio", "triage", "aster-v1"],
+          ["postbox", "inbox", "aster-v1"]
+        ],
+        "contracts": ["routing.v1", "routing.v1"],
+        "budgetCents": 3500,
+        "previous": [],
+        "catalog": [
+          {
+            "id": "relay-v2",
+            "name": "Relay Standard",
+            "price": 97,
+            "quota": 250000,
+            "structured": true,
+            "region": "EU",
+            "latency": 180,
+            "format": "object"
+          },
+          {
+            "id": "cedar-v3",
+            "name": "Cedar Route",
+            "price": 132,
+            "quota": 500000,
+            "structured": true,
+            "region": "EU",
+            "latency": 130,
+            "format": "object"
+          },
+          {
+            "id": "meridian-v2",
+            "name": "Meridian Bridge",
+            "price": 81,
+            "quota": 200000,
+            "structured": true,
+            "region": "EU",
+            "latency": 220,
+            "format": "nested"
+          },
+          {
+            "id": "bloom-v1",
+            "name": "Bloom Text",
+            "price": 52,
+            "quota": 90000,
+            "structured": false,
+            "region": "US",
+            "latency": 100,
+            "format": "text"
+          }
+        ]
+      },
+      "output": "{\n  \"candidateIds\": [\"relay-v2\", \"cedar-v3\", \"meridian-v2\", \"bloom-v1\"],\n  \"assumptions\": [\n    \"The engineer is familiar with the pricing and features of each provider.\",\n    \"The engineer has access to the necessary tools and resources to evaluate the candidates.\"\n  ]\n}",
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 389,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "latencyMs": 1782.6476660000008,
+      "recordedAt": "2026-12-04T01:23:05.602Z",
+      "finishReason": "stop",
+      "validation": "catalog IDs accepted"
+    }
+  ]
+}

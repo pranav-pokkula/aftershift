@@ -161,3 +161,25 @@ test("stable approval digest survives JSONB object order and redaction removes s
   assert.equal(redact("password=fictitious"), "[redacted]");
   assert.equal(catalog.length, 4);
 });
+
+test("recorded inference binds exact inputs and rejects unsupported claims", async () => {
+  let state = fresh("demo", "quota"),
+    version = 0;
+  const step = async (data: unknown) => {
+    state = (await advance(state, command.parse(data), version++)).state;
+  };
+  await step({ type: "notice", text: scenarios[2].notice, live: "replay" });
+  assert.equal(state.telemetry[0].mode, "recorded replay");
+  assert.equal(state.phase, "Analyzing");
+  await step({ type: "plan", live: "replay" });
+  assert.equal(state.telemetry.at(-1)?.mode, "recorded replay");
+  assert.equal(state.phase, "Blocked");
+  await step({ type: "budget", cents: 8000 });
+  await assert.rejects(
+    step({ type: "plan", live: "replay" }),
+    /Recorded response unavailable/,
+  );
+  await step({ type: "notice", text: scenarios[0].notice, live: "replay" });
+  assert.equal(state.phase, "Blocked");
+  assert.equal(state.telemetry[0].validation, "critical facts rejected");
+});

@@ -14,7 +14,7 @@ import {
 } from "./intelligence";
 import { digest, candidates, execute } from "./rehearsal";
 
-const live = z.boolean().default(false);
+const live = z.union([z.boolean(), z.literal("replay")]).default(false);
 export const command = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("scenario"),

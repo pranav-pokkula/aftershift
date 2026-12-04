@@ -61,7 +61,9 @@ test("customer rejects invalid manifests, imports portfolio and confirms billing
   await page
     .getByRole("button", { name: "Import manifest", exact: true })
     .click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "schemaVersion",
+  );
   await page
     .getByLabel("Manifest JSON")
     .fill(readFileSync("public/examples/portfolio.json", "utf8"));
@@ -205,4 +207,36 @@ test("approval version, atomic concurrent commit, idempotent receipt and deletio
   expect((await request.get("/api/workspace?id=" + current.id)).status()).toBe(
     401,
   );
+});
+
+test("landing opens isolated demo and customer in one profile, replay labels survive reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Explore live demo", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Changes", exact: true }).click();
+  await page.getByLabel("Demo scenario").selectOption("quota");
+  await expect(
+    page.getByRole("heading", { name: "Monthly request allowance reduced" }),
+  ).toBeVisible();
+  await page.getByLabel("Interpretation & planning").selectOption("replay");
+  await page.getByRole("button", { name: "Interpret notice" }).click();
+  await expect(
+    page
+      .locator(".panel")
+      .filter({ has: page.getByRole("heading", { name: "Source evidence" }) }),
+  ).toContainText("recorded replay");
+  await page.getByRole("button", { name: "Generate recovery plans" }).click();
+  await expect(
+    page.getByText("No feasible migration.", { exact: false }),
+  ).toBeVisible();
+  await page.goto("/workspace?start=customer");
+  await expect(page.locator(".crumb")).toContainText("Customer workspace");
+  await page.goto("/workspace?start=demo");
+  await expect(page.locator(".feature")).toContainText(
+    "Monthly request allowance reduced",
+  );
+  await expect(page.locator(".feature")).toContainText("Blocked");
 });

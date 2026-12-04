@@ -13,6 +13,7 @@ Core application, fixtures and product artwork were developed for the December 2
 | Node.js | Runtime and test framework | Node.js license and bundled notices |
 | GitHub REST API | Public repository metadata | GitHub API terms |
 | Vercel, Neon | Hosting and isolated PostgreSQL | Service terms |
+| Qwen2.5-1.5B-Instruct-GGUF / llama.cpp | Local model evaluation and recorded responses | Apache-2.0 / MIT |
 | Google Gemini API | Configurable inference adapter | Google API terms |
 | HyperFrames, FFmpeg | Local film production | See installed distributions and film credits |
 

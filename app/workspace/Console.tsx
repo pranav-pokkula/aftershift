@@ -51,7 +51,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     [busy, B] = useState(false),
     [notice, N] = useState(""),
     [budget, U] = useState(""),
-    [live, L] = useState(false),
+    [live, L] = useState<boolean | "replay">(false),
     [inject, I] = useState(false),
     [organization, O] = useState(""),
     [portfolio, P] = useState("Studio"),
@@ -129,12 +129,15 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     <label className="mode">
       Interpretation & planning
       <select
-        value={live ? "live" : "deterministic"}
-        onChange={(e) => L(e.target.value === "live")}
+        value={live === "replay" ? "replay" : live ? "live" : "deterministic"}
+        onChange={(e) =>
+          L(e.target.value === "replay" ? "replay" : e.target.value === "live")
+        }
       >
         <option value="deterministic">Deterministic</option>
+        <option value="replay">Recorded Qwen response · sample inputs</option>
         <option value="live" disabled={!v.live}>
-          Gemini live{v.live ? "" : " · unavailable"}
+          {v.modelLabel} live{v.live ? "" : " · unavailable"}
         </option>
       </select>
     </label>
@@ -762,7 +765,12 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                   Inspect published cases and measurements
                 </a>
               </p>
-              <small>Live-model baselines have not been run.</small>
+              <small>
+                Three Qwen model comparisons used local inference.{" "}
+                <a href="/evaluation/model-results.json">
+                  Inspect model outputs
+                </a>
+              </small>
             </section>
           )}
         </fieldset>

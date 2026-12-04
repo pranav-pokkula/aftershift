@@ -34,7 +34,7 @@ function fail(e: unknown) {
     );
   if (
     e instanceof Error &&
-    /^(CSV|Wrong column|Use the canonical|Import up to|GitHub|Enter a public|Add a header|Invalid AWS|Model service|Live inference)/.test(
+    /^(CSV|Wrong column|Use the canonical|Import up to|GitHub|Enter a public|Add a header|Invalid AWS|Model service|Live inference|Recorded response)/.test(
       e.message,
     )
   )

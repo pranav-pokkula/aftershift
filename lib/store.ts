@@ -3,7 +3,7 @@ import { Pool, type PoolClient } from "pg";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { z } from "zod";
 import { command, advance, fresh, UserError, type State } from "./workflow";
-import { modelEnabled } from "./intelligence";
+import { modelEnabled, modelLabel } from "./intelligence";
 import { billKey, totals } from "./billing";
 import { digest } from "./rehearsal";
 export const envelope = z.strictObject({
@@ -42,6 +42,7 @@ export type View = {
     observed_at: string;
   }[];
   live: boolean;
+  modelLabel: string;
 };
 async function transaction<T>(work: (db: PoolClient) => Promise<T>) {
   const c = await db().connect();
@@ -68,6 +69,7 @@ async function view(c: PoolClient, row: RecordRow): Promise<View> {
     totals: totals(row.state.bills),
     audit: trail.rows,
     live: modelEnabled(),
+    modelLabel: modelLabel(),
   };
 }
 async function owned(c: PoolClient, token: string, id?: string) {
@@ -139,7 +141,7 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
     if (await replay(c)) return { cached: await view(c, row) } as const;
     if (row.version !== input.version)
       throw new UserError("Stale workspace version. Refresh and retry.", 409);
-    const live = "live" in input.command && input.command.live;
+    const live = "live" in input.command && input.command.live === true;
     if (live && !modelEnabled())
       throw new UserError(
         "Live inference is unavailable. Choose deterministic execution.",
