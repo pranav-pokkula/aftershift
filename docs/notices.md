@@ -1,0 +1,19 @@
+# Third-party components
+
+Core application, fixtures and product artwork were developed for the December 2026 sprint with AI assistance. Dependency resolution is recorded in package-lock.json. Individual packages retain their copyright and license notices.
+
+| Component | Use | Upstream license |
+| --- | --- | --- |
+| Next.js, React, React DOM | Web application | MIT |
+| Zod | Input and output validation | MIT |
+| node-postgres | PostgreSQL protocol client | MIT |
+| PostgreSQL | Transactional persistence | PostgreSQL License |
+| TypeScript, Playwright | Compilation and browser testing | Apache-2.0 |
+| tsx, Prettier | Test runner and formatting | MIT |
+| Node.js | Runtime and test framework | Node.js license and bundled notices |
+| GitHub REST API | Public repository metadata | GitHub API terms |
+| Vercel, Neon | Hosting and isolated PostgreSQL | Service terms |
+| Google Gemini API | Configurable inference adapter | Google API terms |
+| HyperFrames, FFmpeg | Local film production | See installed distributions and film credits |
+
+The atlas illustration and original simulated provider names belong to the submission. All displayed portfolio data in the supplied fixtures is synthetic. Operating system font fallbacks are used for display. See the editable film for its narration and asset provenance. [HyperFrames](https://github.com/heygen-com/hyperframes) · [FFmpeg licensing](https://ffmpeg.org/legal.html)

@@ -43,6 +43,33 @@ export function candidates(graph: Graph, target: string, budget: number) {
         reasons.push(
           "A direct dependency lacks a supported capability contract.",
         );
+      const existing = graph.nodes.find((n) => n.id === p.id);
+      if (
+        existing &&
+        (existing.kind !== "provider" ||
+          existing.name !== p.name ||
+          existing.version !== p.id.split("-").at(-1))
+      )
+        reasons.push("Replacement identity conflicts with an existing node.");
+      const incoming = graph.edges.filter((e) => e.to === target);
+      if (
+        incoming.some(
+          (e) => !["authoritative", "confirmed", "detected"].includes(e.status),
+        )
+      )
+        reasons.push(
+          "Confirm uncertain source dependencies before replacing them.",
+        );
+      if (
+        incoming.some((e) =>
+          graph.edges.some(
+            (other) => other.from === e.from && other.to === p.id,
+          ),
+        )
+      )
+        reasons.push(
+          "Replacement dependency already exists for this capability.",
+        );
       if (!p.structured) reasons.push("Structured routing output is required.");
       if (p.region !== "EU") reasons.push("Contract requires EU processing.");
       if (p.quota < usage) reasons.push("Monthly quota is below demand.");

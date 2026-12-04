@@ -22,17 +22,24 @@ const money = (c: number, code = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(
     c / 100,
   );
-async function api(data?: unknown) {
-  const res = await fetch("/api/workspace", {
-    cache: "no-store",
-    ...(data
-      ? {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(data),
-        }
-      : {}),
-  });
+async function workspaceRequest(
+  kind: State["kind"],
+  data?: unknown,
+  resume = false,
+) {
+  const res = await fetch(
+    "/api/workspace?kind=" + kind + (resume ? "&resume=1" : ""),
+    {
+      cache: "no-store",
+      ...(data
+        ? {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(data),
+          }
+        : {}),
+    },
+  );
   const body = await res.json();
   if (!res.ok) throw Error(body.error || "Could not reach the workspace.");
   return body as View;
@@ -49,15 +56,13 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     [organization, O] = useState(""),
     [portfolio, P] = useState("Studio"),
     [light, H] = useState(false);
+  const api = (data?: unknown) => workspaceRequest(kind, data);
   const once = useRef(false);
   async function start() {
     B(true);
     E("");
     try {
-      let found: View | undefined;
-      try {
-        found = await api();
-      } catch {}
+      const found: View | null = await workspaceRequest(kind, undefined, true);
       const data =
         found?.state.kind === kind ? found : await api({ type: "open", kind });
       V(data);

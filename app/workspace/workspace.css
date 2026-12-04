@@ -455,6 +455,16 @@
 .initial a {
   font-weight: 750;
 }
+@media (min-width: 701px) and (max-width: 900px) {
+  .console aside .wordmark {
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .console aside .wordmark i {
+    font-size: 18px;
+    margin-right: 5px;
+  }
+}
 @media (max-width: 900px) {
   .console {
     grid-template-columns: 166px minmax(0, 1fr);

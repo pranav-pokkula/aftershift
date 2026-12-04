@@ -6,7 +6,10 @@ export function repository(value: string) {
   const m = repoPattern.exec(value.trim());
   if (!m || [".", ".."].includes(m[2]))
     throw Error("Enter a public github.com owner/repository.");
-  return m[1] + "/" + m[2].replace(/\.git$/, "");
+  const name = m[2].replace(/\.git$/, "");
+  if (!name || name === "." || name === "..")
+    throw Error("Enter a public github.com owner/repository.");
+  return m[1] + "/" + name;
 }
 async function read(path: string, signal: AbortSignal, fetcher: typeof fetch) {
   const res = await fetcher("https://api.github.com/repos/" + path, {
@@ -63,6 +66,29 @@ export async function discover(input: string, fetcher = fetch) {
     .regex(/^[0-9a-f]{40}$/)
     .parse(info[0]?.commit?.tree?.sha);
   const listing = await read(repo + "/git/trees/" + treeId, signal, fetcher);
+  const entrySchema = z.object({
+    path: z.string(),
+    mode: z.string(),
+    type: z.string(),
+    sha: z.string().regex(/^[a-f0-9]{40}$/),
+    size: z.number().optional(),
+  });
+  const entries = z.array(entrySchema).parse(listing.tree);
+  const src = entries.find(
+    (e) => e.path === "src" && e.type === "tree" && e.mode === "040000",
+  );
+  if (src) {
+    const directory = await read(
+      repo + "/git/trees/" + src.sha,
+      signal,
+      fetcher,
+    );
+    const providers = z
+      .array(entrySchema)
+      .parse(directory.tree)
+      .find((e) => e.path === "providers.ts");
+    if (providers) entries.push({ ...providers, path: "src/providers.ts" });
+  }
   const graph: Graph = {
     schemaVersion: 1,
     organization: repo,
@@ -83,12 +109,12 @@ export async function discover(input: string, fetcher = fetch) {
     "next.config.mjs",
     "src/providers.ts",
   ]) {
-    const entry = listing.tree?.find((f: { path: string }) => f.path === file);
+    const entry = entries.find((f) => f.path === file);
     if (
       !entry ||
       entry.mode !== "100644" ||
       entry.type !== "blob" ||
-      entry.size > 90000 ||
+      (entry.size ?? Infinity) > 90000 ||
       !/^[0-9a-f]{40}$/.test(entry.sha)
     )
       continue;

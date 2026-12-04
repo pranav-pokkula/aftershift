@@ -149,3 +149,60 @@ test("mobile navigation and paths at 360 pixels", async ({ page }) => {
   await page.getByRole("button", { name: "Changes", exact: true }).click();
   await expect(page.getByLabel("Source notice")).toBeVisible();
 });
+
+test("approval version, atomic concurrent commit, idempotent receipt and deletion", async ({
+  request,
+  baseURL,
+}) => {
+  const post = (data: unknown) =>
+    request.post("/api/workspace", { data, headers: { origin: baseURL! } });
+  let current = await (await post({ type: "open", kind: "demo" })).json();
+  const operation = <T>(command: T) => ({
+    workspace: current.id,
+    version: current.version,
+    operation: randomUUID(),
+    command,
+  });
+  const apply = async (command: unknown) => {
+    const res = await post(operation(command));
+    expect(res.status()).toBe(200);
+    current = await res.json();
+  };
+  await apply({
+    type: "notice",
+    text: "Aster Route v1 will retire on 2027-01-15.",
+  });
+  await apply({ type: "plan" });
+  await apply({ type: "run", candidate: "relay-v2", inject: false });
+  const stale = operation({ type: "approve", seal: current.state.seal });
+  await apply({ type: "budget", cents: 15000 });
+  expect((await post(stale)).status()).toBe(409);
+  await apply({ type: "plan" });
+  await apply({ type: "run", candidate: "relay-v2", inject: true });
+  expect(current.state.seal).toBeNull();
+  expect(
+    (
+      await post(operation({ type: "approve", seal: stale.command.seal }))
+    ).status(),
+  ).toBe(422);
+  await apply({ type: "run", candidate: "relay-v2", inject: false });
+  const approved = operation({ type: "approve", seal: current.state.seal });
+  const responses = await Promise.all([post(approved), post(approved)]);
+  for (const res of responses) {
+    expect(res.status()).toBe(200);
+    const v = await res.json();
+    expect(v.state.phase).toBe("Verified");
+    expect(
+      v.audit.filter((a: { event: string }) => a.event === "approve"),
+    ).toHaveLength(1);
+  }
+  expect((await post({ ...approved, operation: randomUUID() })).status()).toBe(
+    409,
+  );
+  expect((await post({ type: "delete", workspace: current.id })).status()).toBe(
+    200,
+  );
+  expect((await request.get("/api/workspace?id=" + current.id)).status()).toBe(
+    401,
+  );
+});

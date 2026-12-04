@@ -11,7 +11,9 @@ import { UserError } from "../../../lib/workflow";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
-const cookie = "aftershift_session";
+function sessionCookie(kind: string | null) {
+  return kind === "customer" ? "aftershift_customer" : "aftershift_session";
+}
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, {
     status,
@@ -45,15 +47,23 @@ function fail(e: unknown) {
   );
 }
 function credential(r: NextRequest) {
-  return r.cookies.get(cookie)?.value ?? "";
+  return (
+    r.cookies.get(sessionCookie(r.nextUrl.searchParams.get("kind")))?.value ??
+    ""
+  );
 }
 export async function GET(r: NextRequest) {
+  const resume =
+    r.nextUrl.searchParams.get("resume") === "1" &&
+    !r.nextUrl.searchParams.has("id");
+  if (resume && !credential(r)) return json(null);
   try {
     const id = r.nextUrl.searchParams.get("id");
     return json(
       await getView(credential(r), id ? z.uuid().parse(id) : undefined),
     );
   } catch (e) {
+    if (resume && e instanceof UserError && e.status === 401) return json(null);
     return fail(e);
   }
 }
@@ -103,7 +113,7 @@ export async function POST(r: NextRequest) {
           : "local",
       );
       const res = json(result, 201);
-      res.cookies.set(cookie, token, {
+      res.cookies.set(sessionCookie(kind), token, {
         httpOnly: true,
         secure: r.nextUrl.protocol === "https:" || !!process.env.VERCEL,
         sameSite: "strict",
@@ -118,7 +128,7 @@ export async function POST(r: NextRequest) {
         .parse(data);
       await removeSession(credential(r), workspace);
       const res = json({ deleted: true });
-      res.cookies.delete(cookie);
+      res.cookies.delete(sessionCookie(r.nextUrl.searchParams.get("kind")));
       return res;
     }
     return json(await mutate(credential(r), envelope.parse(data)));
