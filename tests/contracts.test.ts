@@ -99,7 +99,12 @@ test("official releases deduplicate, retain a bounded excerpt and match the actu
   );
   assert.equal(scan.events.length, 1);
   assert.equal(scan.events[0].excerpt.length, 700);
-  assert.equal(scan.failed.length, 2);
+  assert.deepEqual(scan.failed, [
+    "Anthropic",
+    "Gemini changelog",
+    "Gemini deprecations",
+    "OpenAI",
+  ]);
   const graph = portfolio();
   assert.deepEqual(matchEvent(scan.events[0], graph), []);
   graph.nodes.push({ kind: "provider", name: "Gemini", id: "gemini" });

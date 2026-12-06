@@ -13,8 +13,8 @@ export function Radar({ s, send }: { s: State; send: Send }) {
     <details className="panel">
       <summary>Change Radar</summary>
       <p>
-        Scan official Gemini, OpenAI and Anthropic SDK releases. A portfolio
-        match can start an investigation.
+        Scan official SDK releases, Gemini API announcements and scheduled model
+        retirements. A portfolio match can start an investigation.
       </p>
       <button onClick={() => void send({ type: "scan" })}>
         Scan official releases
@@ -34,7 +34,9 @@ export function Radar({ s, send }: { s: State; send: Send }) {
               </summary>
               <p>{e.excerpt || "No release description."}</p>
               <a href={e.url} target="_blank" rel="noreferrer">
-                Official release · {e.published.slice(0, 10)}
+                Official source ·{" "}
+                {e.published?.slice(0, 10) ??
+                  "Earliest shutdown " + e.earliestShutdown}
               </a>
               {matchEvent(e, s.graph).length ? (
                 <button
