@@ -25,7 +25,13 @@ async function main() {
     ),
   );
 }
-main().catch(() => {
+main().catch((error) => {
+  if (error instanceof Error)
+    console.error(
+      /^Model service returned HTTP [\w (),.-]+$/.test(error.message)
+        ? error.message
+        : error.name,
+    );
   console.error(
     "Model smoke request failed. Check the local server or confirmed free Gemini configuration.",
   );

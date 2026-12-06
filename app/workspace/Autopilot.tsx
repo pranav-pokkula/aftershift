@@ -20,15 +20,17 @@ export function Autopilot({ view, send }: { view: View; send: Send }) {
     .filter((a) => a.version >= (s.pilot?.started ?? version))
     .slice()
     .reverse();
-  const changes = s.prior
-    ? s.prior.edges
-        .filter((e) => e.to === s.facts?.providerId)
-        .map((e) => ({
-          from: e.from,
-          previous: e.to,
-          current: last?.providerId,
-        }))
-    : [];
+  const changes =
+    s.applied ??
+    (s.prior
+      ? s.prior.edges
+          .filter((e) => e.to === s.facts?.providerId)
+          .map((e) => ({
+            from: e.from,
+            previous: e.to,
+            current: last?.providerId,
+          }))
+      : []);
   const risks = [
     "Compatibility covers routing.v1 in a fictional adapter. External availability, real migration effort and actual provider charges are unknown.",
     ...(s.facts?.ambiguities ?? []),
@@ -39,6 +41,10 @@ export function Autopilot({ view, send }: { view: View; send: Send }) {
       stateVersion: version,
       phase: s.phase,
       disruption: s.source,
+      officialSource: s.eventSource,
+      concurrentDisruption: s.secondary,
+      additionalContract: s.contract,
+      operatingConditions: s.conditions,
       facts: s.facts,
       impactPaths: paths,
       applications: affected.map((a) => a.name),
@@ -51,6 +57,10 @@ export function Autopilot({ view, send }: { view: View; send: Send }) {
       appliedChanges: changes,
       postcheck: s.postcheck,
       rollbackAvailable: !!s.prior,
+      rollbackCompleted:
+        s.phase === "Superseded" &&
+        !!s.receipt &&
+        timeline.some((a) => a.event === "rollback"),
       history: timeline,
       uncertainties: risks,
     };
@@ -88,6 +98,7 @@ export function Autopilot({ view, send }: { view: View; send: Send }) {
           <span className="badge">{s.phase}</span>
         </header>
         <p>{s.source}</p>
+        {s.secondary && <p>Concurrent disruption · {s.secondary.source}</p>}
         {s.seal && last && (
           <p>
             {last.results.length} behavioral checks passed. Approval redirects

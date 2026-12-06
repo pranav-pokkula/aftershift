@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
   envelope,
@@ -6,11 +6,12 @@ import {
   mutate,
   openSession,
   removeSession,
+  runForSession,
 } from "../../../lib/store";
 import { UserError } from "../../../lib/workflow";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 60;
 function sessionCookie(kind: string | null) {
   return kind === "customer" ? "aftershift_customer" : "aftershift_session";
 }
@@ -131,7 +132,25 @@ export async function POST(r: NextRequest) {
       res.cookies.delete(sessionCookie(r.nextUrl.searchParams.get("kind")));
       return res;
     }
-    return json(await mutate(credential(r), envelope.parse(data)));
+    const token = credential(r);
+    if (data?.type === "resumeInvestigation") {
+      const { workspace } = z
+        .strictObject({
+          type: z.literal("resumeInvestigation"),
+          workspace: z.uuid(),
+        })
+        .parse(data);
+      const view = await getView(token, workspace);
+      const pilot = view.state.pilot;
+      if (pilot?.active)
+        after(() => runForSession(token, view.id, pilot.started));
+      return json(view);
+    }
+    const view = await mutate(token, envelope.parse(data));
+    const pilot = view.state.pilot;
+    if (pilot?.active)
+      after(() => runForSession(token, view.id, pilot.started));
+    return json(view);
   } catch (e) {
     return fail(e);
   }

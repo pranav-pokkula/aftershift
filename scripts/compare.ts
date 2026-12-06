@@ -43,8 +43,8 @@ const schema = z.strictObject({
 });
 async function compare(f: Fixture) {
   const [id, notice, budget, variant, expected] = f;
-  let state = setup(variant, budget);
-  const graph = state.graph;
+  const initial = setup(variant, budget);
+  const graph = initial.graph;
   const facts = identify(notice, graph);
   const plans = facts.providerId
     ? candidates(graph, facts.providerId, budget)
@@ -113,33 +113,61 @@ async function compare(f: Fixture) {
   const raw = await response.json();
   if (raw.model !== model) throw Error("Unexpected baseline model");
   const latencyMs = performance.now() - t;
-  const parsed = schema.safeParse(JSON.parse(raw.choices[0].message.content));
-  let version = 0;
-  const step = async (c: unknown) => {
-    state = (await advance(state, command.parse(c), version++)).state;
-  };
-  const start = performance.now();
-  await step({
-    type: "autopilot",
-    text: notice,
-    live: true,
-    injectRelay: variant === "relay-malformed",
-  });
-  while (state.pilot?.active && version < 8) await step({ type: "continue" });
-  if (state.pilot?.active) throw Error("Exceeded step cap");
-  const investigationMs = performance.now() - start;
-  const selected = state.seal ? state.runs.at(-1)!.providerId : null;
-  const unverified = state.plans.find((p) => !p.reasons.length)?.id ?? null;
-  let verified = false,
-    rolledBack = false;
-  if (state.seal) {
-    await step({ type: "approve", seal: state.seal });
-    verified = state.phase === "Verified" && !!state.postcheck?.passed;
-    if (verified) {
-      await step({ type: "rollback" });
-      rolledBack = digest(graph) === digest(state.graph);
-    }
+  let decision: unknown;
+  try {
+    decision = JSON.parse(raw.choices[0].message.content);
+  } catch {
+    decision = undefined;
   }
+  const parsed = schema.safeParse(decision);
+  async function investigate(live: boolean) {
+    let state = structuredClone(initial);
+    let version = 0;
+    const step = async (c: unknown) => {
+      state = (await advance(state, command.parse(c), version++)).state;
+    };
+    const start = performance.now();
+    await step({
+      type: "autopilot",
+      text: notice,
+      live,
+      injectRelay: variant === "relay-malformed",
+    });
+    while (state.pilot?.active && version < 8) await step({ type: "continue" });
+    if (state.pilot?.active) throw Error("Exceeded step cap");
+    const investigationMs = performance.now() - start;
+    const selected = state.seal ? state.runs.at(-1)!.providerId : null;
+    const unverified = state.plans.find((p) => !p.reasons.length)?.id ?? null;
+    let verified = false,
+      rolledBack = false;
+    if (state.seal) {
+      await step({ type: "approve", seal: state.seal });
+      verified = state.phase === "Verified" && !!state.postcheck?.passed;
+      if (verified) {
+        await step({ type: "rollback" });
+        rolledBack = digest(graph) === digest(state.graph);
+      }
+    }
+    return {
+      selected,
+      correct: score(selected),
+      verified,
+      rolledBack,
+      investigationMs,
+      totalMs: performance.now() - start,
+      telemetry: state.telemetry,
+      facts: state.facts,
+      rehearsals: state.runs.map((r) => ({
+        id: r.providerId,
+        passed: r.passed,
+        ms: r.durationMs,
+        failed: r.results.filter((a) => !a.passed),
+      })),
+      unverified,
+    };
+  }
+  const rulesRehearsal = await investigate(false);
+  const full = await investigate(true);
   return {
     id,
     expected,
@@ -151,28 +179,19 @@ async function compare(f: Fixture) {
     rules: { selected: rules, correct: score(rules) },
     llm: {
       model,
+      validResponse: parsed.success,
       raw: raw.choices[0].message.content,
       selected: parsed.data?.candidateId ?? null,
       correct: parsed.success && score(parsed.data.candidateId),
       latencyMs,
       usage: raw.usage,
     },
-    withoutRehearsal: { selected: unverified, correct: score(unverified) },
-    full: {
-      selected,
-      correct: score(selected),
-      verified,
-      rolledBack,
-      investigationMs,
-      totalMs: performance.now() - start,
-      telemetry: state.telemetry,
-      rehearsals: state.runs.map((r) => ({
-        id: r.providerId,
-        passed: r.passed,
-        ms: r.durationMs,
-        failed: r.results.filter((a) => !a.passed),
-      })),
+    withoutRehearsal: {
+      selected: full.unverified,
+      correct: score(full.unverified),
     },
+    rulesRehearsal,
+    full,
   };
 }
 async function main() {
@@ -188,6 +207,50 @@ async function main() {
     "standard",
     s.id === "quota" ? [] : ["relay-v2", "cedar-v3"],
   ]);
+  const operating: {
+    split: string;
+    fixture: Fixture;
+    fields: Record<string, unknown>;
+  }[] = JSON.parse(
+    readFileSync("evaluation/operating-conditions.json", "utf8"),
+  );
+  if (process.argv.includes("--extended")) {
+    const results: Record<string, unknown>[] = process.argv.includes("--resume")
+      ? JSON.parse(readFileSync(".private/five-arm-progress.json", "utf8"))
+      : [];
+    for (const [split, fixtures] of [
+      [
+        "legacy-confirmation",
+        JSON.parse(
+          readFileSync("evaluation/confirmation.json", "utf8"),
+        ) as Fixture[],
+      ],
+      ["operating", operating.map((row) => row.fixture)],
+    ] as const) {
+      for (const f of fixtures) {
+        if (results.some((row) => row.id === f[0])) continue;
+        const reference = operating.find((row) => row.fixture[0] === f[0]);
+        const result = await compare(f);
+        results.push({
+          split: reference?.split ?? split,
+          expectedFields: reference?.fields,
+          ...result,
+        });
+        writeFileSync(
+          ".private/five-arm-progress.json",
+          JSON.stringify(results),
+        );
+        console.log(results.length, result.id);
+      }
+    }
+    writeFileSync(
+      process.argv.includes("--retest")
+        ? "public/evaluation/five-arm-retest.json"
+        : "public/evaluation/five-arm.json",
+      JSON.stringify({ datasetDigest: digest(operating), results }) + "\n",
+    );
+    return;
+  }
   const results = [];
   for (const [split, fixtures] of [
     ["development", dev],

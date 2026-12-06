@@ -3,9 +3,11 @@
 1. Open the [judge workspace](https://aftershift-nine.vercel.app/workspace?start=demo) in a fresh private window. **Run Autopilot** starts the seeded investigation. The Qwen response is recorded. The contract runs now.
 2. Inspect the execution timeline and application paths. Folio Desk and Postbox depend on Aster Route. Ledger Lane uses Basin Store. Expand Meridian under **Candidate evidence** to inspect the nested response that failed the flat routing contract.
 3. Review Relay and select **Approve workspace change**. Check the repeated contract, two redirected dependencies and exported Continuity Receipt. Reload and select **Roll back workspace change**.
-4. Open **Evaluation lab**. Compare the cases for rules, Qwen alone and Autopilot. Run the 107-case reference suite. Inspect raw model, contract and cost evidence separately.
+4. Open **Evaluation lab**. Compare all five approaches and inspect the observed Gemini and Qwen responses. Run the 107-case reference suite. Inspect raw model, contract and cost evidence separately.
 5. For a blocked investigation, choose **Changes**, select quota reduction and run Autopilot at the initial budget. The budget or the source can be changed for a new investigation. Controls in Changes can inject a malformed response during rehearsal or final verification. **Settings** offers a confirmed workspace reset.
 6. Separately, open a fresh customer session, import the sample manifest, add another application, inspect its source and confirm its requirements. Supply billing evidence separately. An SDK alone cannot establish an account, subscription or spend.
+
+For live hosted inference choose **Run with live Gemini** on Overview. For the closure test, start a fresh investigation, close its tab, then reopen the same browser profile. Open **Changes** to scan official SDK releases or change the budget, volume, quotas and provider availability under **What If? simulator**. Additional behavioral requirements live under **Rehearsals → Contract Studio**.
 
 ## Owner submission steps
 

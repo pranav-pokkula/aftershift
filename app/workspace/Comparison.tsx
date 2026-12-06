@@ -1,6 +1,8 @@
 "use client";
+import migration from "../../public/evaluation/provider-migration.json";
+import { referenceContracts } from "../../lib/contracts";
 import { useEffect, useState } from "react";
-type Method = "rules" | "llm" | "withoutRehearsal" | "full";
+type Method = "rules" | "rulesRehearsal" | "llm" | "withoutRehearsal" | "full";
 type Outcome = { selected: string | null; correct: boolean };
 type Row = Record<Method, Outcome> & {
   id: string;
@@ -11,7 +13,8 @@ type Row = Record<Method, Outcome> & {
 const methods: [Method, string][] = [
   ["rules", "Static rules"],
   ["llm", "Local Qwen alone"],
-  ["withoutRehearsal", "Verification removed"],
+  ["rulesRehearsal", "Rules + rehearsal"],
+  ["withoutRehearsal", "AI without rehearsal"],
   ["full", "Full Autopilot"],
 ];
 export function Comparison() {
@@ -21,7 +24,7 @@ export function Comparison() {
     [error, fail] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/evaluation/comparison.json", { signal: controller.signal })
+    fetch("/evaluation/five-arm.json", { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();
@@ -59,13 +62,14 @@ export function Comparison() {
               }}
             >
               <option value="confirmation">
-                Separate confirmation set · 16 cases
+                Frozen operating conditions · 44 cases
               </option>
-              <option value="held-out">
-                Original frozen set · release retest
+              <option value="development">
+                Development operating conditions · 16 cases
               </option>
-              <option value="development">Development scenarios</option>
-              <option value="repeat">Repeat observations</option>
+              <option value="legacy-confirmation">
+                Earlier confirmation set · 16 cases
+              </option>
             </select>
           </label>
           {methods.map(([key, title]) => (
@@ -107,7 +111,50 @@ export function Comparison() {
             : "Loading measured outcomes…"}
         </p>
       )}
-      <a href="/evaluation/comparison.json">
+      <p>
+        On the frozen operating conditions, rules plus rehearsal and full
+        Autopilot tied. The first pass missed two unfamiliar phrasings. Each
+        notice was evaluated under four operating conditions.
+      </p>
+      <details className="migration-lab">
+        <summary>Genuine model migration</summary>
+        <p>
+          The isolated app switched from local Qwen (5/6) to hosted Gemini
+          (6/6). Restoring the previous configuration passed a fresh billing
+          request.
+        </p>
+        {migration.migrated.map((row, i) => {
+          const local = migration.initial[i],
+            example = referenceContracts.find((c) => c.family === row.family)!
+              .cases[row.case];
+          return (
+            <div className="row" key={row.family + row.case}>
+              <span>
+                {example.input || "Empty request"}
+                <small>
+                  {row.family} · expected {JSON.stringify(example.expected)}
+                </small>
+              </span>
+              <span>
+                <b className={local.checks.passed ? "ok" : "warn"}>
+                  Qwen {local.checks.passed ? "pass" : "fail"}
+                </b>
+                <small>{JSON.stringify(local.observed.body)}</small>
+              </span>
+              <span>
+                <b className={row.checks.passed ? "ok" : "warn"}>
+                  Gemini {row.checks.passed ? "pass" : "fail"}
+                </b>
+                <small>{JSON.stringify(row.observed.body)}</small>
+              </span>
+            </div>
+          );
+        })}
+        <a href="/evaluation/provider-migration.json">
+          Read responses, latency and token usage
+        </a>
+      </details>
+      <a href="/evaluation/five-arm.json">
         Inspect inputs, raw outputs, tokens and latency
       </a>
     </section>

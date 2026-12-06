@@ -1,0 +1,62 @@
+{
+  "mode": "Local PostgreSQL, deterministic, complete initiation to awaiting approval, including isolation read",
+  "runs": [
+    {
+      "concurrency": 1,
+      "rows": [
+        {
+          "ms": 29.924041999999986,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "rows": [
+        {
+          "ms": 15.642458000000033,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        },
+        {
+          "ms": 14.637667000000079,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "rows": [
+        {
+          "ms": 20.645250000000033,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        },
+        {
+          "ms": 20.60608400000001,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        },
+        {
+          "ms": 18.934665999999993,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        },
+        {
+          "ms": 20.568083,
+          "phase": "Awaiting approval",
+          "steps": 4,
+          "isolated": true
+        }
+      ]
+    }
+  ]
+}

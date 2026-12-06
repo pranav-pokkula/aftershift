@@ -29,7 +29,13 @@ flowchart LR
   V --> DB[(PostgreSQL checkpoint and receipt)]
 ```
 
-Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The featured judge action revalidates recorded Qwen outputs against the exact input and uses separately labeled deterministic fallback when a model claim fails grounding. Simulated adapters execute on every investigation. The manual controls also support deterministic execution, live loopback Qwen and a configurable hosted Gemini adapter. Hosted inference has not been verified. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
+Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The featured judge action revalidates recorded Qwen outputs against the exact input and uses separately labeled deterministic fallback when a model claim fails grounding. Simulated adapters execute on every investigation. The manual controls also support deterministic execution, live loopback Qwen and a configurable hosted Gemini adapter. Gemini 3.8 Flash served both roles on synthetic inputs. The live reference application switched between Gemini and Qwen under the same independent assertions. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
+
+## New validation
+
+On 44 frozen operating conditions, rules with executable rehearsal and full Autopilot each matched 38 decisions. Static rules matched 34 and standalone Qwen matched 23. A separately labeled source-rule repair raised both rehearsal arms to 44/44 on the same cases. In the real-provider reference app Gemini passed six checks and Qwen passed five. The browser-close test proves the database-backed investigation reaches the approval gate independently. [Methods, five-arm results, scalability and limitations](docs/engineering-validation.md)
+
+Choose **Run with live Gemini** on Overview for a synthetic hosted run. **Changes** contains Change Radar, the What If simulator and concurrent disruption controls. **Rehearsals** contains Contract Studio. The **Evaluation lab** exposes individual five-arm decisions and the actual model migration responses.
 
 ## Executed evidence
 
@@ -63,6 +69,6 @@ The browser suite uses port 3100 or TEST_URL. Public repository discovery needs 
 
 ## Scope and credits
 
-One routing contract and four fictional candidate adapters are supported. Anonymous sessions expire after 24 hours. Approvals and rollback affect AFTERSHIFT's own rehearsal state. Production provider behavior needs separate validation. Repository discovery samples a bounded file allowlist. Private repository OAuth and continuous monitoring are deferred.
+Workspace rehearsals use four fictional adapters and enforce routing.v1. Contract Studio adds versioned classification, extraction and HTTP requirements. Anonymous sessions expire after 24 hours. Approvals and rollback affect AFTERSHIFT's own rehearsal state. Real model behavior is measured separately in the reference application. Repository discovery samples a bounded file allowlist. Change Radar samples three official SDK release feeds. Private repository OAuth and fleet-wide continuous monitoring remain outside the current scope.
 
 Codex assisted with brainstorming, architecture, implementation, tests, documentation and presentation. The owner supplied the product brief and authorized the release. Human final review and submission are owner actions. [Third-party credits](docs/notices.md)

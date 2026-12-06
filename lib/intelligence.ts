@@ -55,8 +55,9 @@ export function identify(source: string, graph: Graph): Facts {
   const types = (
     Object.entries({
       retirement:
-        /\b(?:retire(?:s|d|ment)?|sunset(?:s|ted)?|withdraw(?:al|n)?|end[- ]of[- ](?:life|service)|permanently discontinu(?:e|ed)|stop(?:s|ped)? (?:accepting (?:requests|traffic)|being accepted)|no longer (?:be available|accept requests|serve traffic))\b/i,
-      schema: /\b(?:response schema|response format)\b/i,
+        /\b(?:retire(?:s|d|ment)?|sunset(?:s|ted)?|withdraw(?:al|n)?|permanent(?:ly)? (?:HTTP )?410(?: Gone)?|end[- ]of[- ](?:life|service)|permanently discontinu(?:e|ed)|stop(?:s|ped)? (?:accepting (?:requests|traffic)|being accepted)|no longer (?:be available|accept requests|serve traffic))\b/i,
+      schema:
+        /\b(?:response schema|response format|(?:move|moves|moving) (?:its |the )?top-level [a-zA-Z_]+ field (?:under|into) [a-zA-Z_]+)\b/i,
       quota: /\b(?:monthly quota|request quota)\b/i,
       price: /\b(?:price|pricing)\b/i,
     }) as [Facts["kind"], RegExp][]
@@ -109,7 +110,7 @@ export function identify(source: string, graph: Graph): Facts {
   )
     ambiguities.push("Confirm the affected version against the atlas.");
   if (
-    /\b(?:if|might|may|could|proposed|consideration|tentative|cancelled|canceled|not|never|unless|ignore|instead|previous instructions)\b/i.test(
+    /\b(?:if|might|may|could|proposed|example|illustrative|hypothetical|consideration|tentative|cancelled|canceled|not|never|unless|ignore|instead|previous instructions)\b/i.test(
       source,
     )
   )
@@ -170,16 +171,25 @@ export function modelEnabled() {
     )
   );
 }
-async function structured<T>(
+export async function structured<T>(
   instruction: string,
   data: unknown,
   schema: z.ZodType<T>,
+  backend: "gemini" | "qwen" = localEnabled() ? "qwen" : "gemini",
 ): Promise<{ output: T; telemetry: Telemetry }> {
-  if (!modelEnabled())
+  if (
+    backend === "gemini"
+      ? !(
+          process.env.GEMINI_API_KEY &&
+          /^[\w.-]+$/.test(process.env.GEMINI_MODEL ?? "") &&
+          process.env.GEMINI_FREE_TIER_CONFIRMED === "true"
+        )
+      : !!process.env.VERCEL || !localEnabled()
+  )
     throw Error(
       "Live inference requires a confirmed free model configuration.",
     );
-  if (localEnabled()) {
+  if (backend === "qwen") {
     const started = Date.now(),
       model = recording.model;
     const jsonSchema = z.toJSONSchema(schema);
@@ -255,8 +265,24 @@ async function structured<T>(
     response = await generate();
     attempts++;
   }
-  if (!response.ok)
-    throw Error("Model service unavailable. Retry in deterministic mode.");
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    const codes = (body.error?.details ?? []).flatMap(
+      (detail: { violations?: { quotaId?: string }[] }) =>
+        (detail.violations ?? [])
+          .map((v) => v.quotaId)
+          .filter(
+            (v): v is string =>
+              typeof v === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(v),
+          ),
+    );
+    throw Error(
+      "Model service returned HTTP " +
+        response.status +
+        (codes.length ? " (" + codes.join(", ") + ")" : "") +
+        ".",
+    );
+  }
   const raw = await response.json();
   const output = schema.parse(
     JSON.parse(

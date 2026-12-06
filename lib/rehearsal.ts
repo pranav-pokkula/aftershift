@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { catalog, contractVersion, type Provider } from "./catalog";
-import { trace, type Graph } from "./manifest";
+export { candidates } from "./planning";
+import { verifyExchange, type Contract } from "./contracts";
 export const digest = (value: unknown) =>
   createHash("sha256")
     .update(
@@ -15,85 +16,6 @@ export const digest = (value: unknown) =>
       ),
     )
     .digest("hex");
-export function candidates(graph: Graph, target: string, budget: number) {
-  const paths = trace(graph, target);
-  const affected = new Set(paths.map((p) => p.node));
-  const capabilities = graph.nodes.filter(
-    (n) => affected.has(n.id) && n.kind === "capability",
-  );
-  const usage = capabilities.reduce(
-    (sum, n) => sum + (n.monthlyRequests ?? 0),
-    0,
-  );
-  return catalog
-    .map((p) => {
-      const cents = Math.ceil((usage * p.price) / 1000);
-      const reasons: string[] = [];
-      if (!capabilities.length)
-        reasons.push("No confirmed affected capability.");
-      if (capabilities.some((n) => !n.monthlyRequests))
-        reasons.push("Monthly volume is unknown.");
-      if (capabilities.some((n) => n.contract !== contractVersion))
-        reasons.push("A required behavioral contract is unavailable.");
-      if (
-        graph.edges.some(
-          (e) => e.to === target && !capabilities.some((n) => n.id === e.from),
-        )
-      )
-        reasons.push(
-          "A direct dependency lacks a supported capability contract.",
-        );
-      const existing = graph.nodes.find((n) => n.id === p.id);
-      if (
-        existing &&
-        (existing.kind !== "provider" ||
-          existing.name !== p.name ||
-          existing.version !== p.id.split("-").at(-1))
-      )
-        reasons.push("Replacement identity conflicts with an existing node.");
-      const incoming = graph.edges.filter((e) => e.to === target);
-      if (
-        incoming.some(
-          (e) => !["authoritative", "confirmed", "detected"].includes(e.status),
-        )
-      )
-        reasons.push(
-          "Confirm uncertain source dependencies before replacing them.",
-        );
-      if (
-        incoming.some((e) =>
-          graph.edges.some(
-            (other) => other.from === e.from && other.to === p.id,
-          ),
-        )
-      )
-        reasons.push(
-          "Replacement dependency already exists for this capability.",
-        );
-      if (!p.structured) reasons.push("Structured routing output is required.");
-      if (p.region !== "EU") reasons.push("Contract requires EU processing.");
-      if (p.quota < usage) reasons.push("Monthly quota is below demand.");
-      if (cents > budget)
-        reasons.push("Estimated monthly cost exceeds budget.");
-      if (
-        target === p.id ||
-        trace(graph, p.id, "upstream", true).some((p) => affected.has(p.node))
-      )
-        reasons.push("Replacement would repeat or cycle the dependency.");
-      return {
-        id: p.id,
-        name: p.name,
-        cents: capabilities.some((n) => !n.monthlyRequests) ? null : cents,
-        reasons,
-        volume: usage,
-      };
-    })
-    .sort(
-      (a, b) =>
-        a.reasons.length - b.reasons.length ||
-        (a.cents ?? Infinity) - (b.cents ?? Infinity),
-    );
-}
 export type AdapterRequest = {
   message: string;
   attempt: number;
@@ -258,7 +180,7 @@ function asResponse(observation: Observation): AdapterResponse {
 function failure(error: unknown) {
   return { error: error instanceof Error ? error.message : "unknown" };
 }
-export function execute(provider: Provider, inject: boolean) {
+export function execute(provider: Provider, inject: boolean, extra?: Contract) {
   const contract = routingContract(provider);
   let step = contract.next();
   while (!step.done) {
@@ -270,7 +192,28 @@ export function execute(provider: Provider, inject: boolean) {
     }
     step = contract.next(observation);
   }
-  return step.value;
+  const report = step.value;
+  if (extra) {
+    for (const [index, row] of extra.cases.entries()) {
+      const start = performance.now();
+      const response = simulate(
+        provider,
+        { message: row.input, attempt: 1, condition: "steady" },
+        inject,
+      );
+      const observation = { ...response, latencyMs: performance.now() - start };
+      const checks = verifyExchange(extra, index, observation);
+      report.results.push({
+        assertion:
+          extra.name + " v" + extra.version + " · example " + (index + 1),
+        inputHash: digest(row.input),
+        observed: { ...observation, checks },
+        passed: checks.passed,
+      });
+    }
+    report.passed = report.results.every((r) => r.passed);
+  }
+  return report;
 }
 export async function executeService(
   provider: Provider,

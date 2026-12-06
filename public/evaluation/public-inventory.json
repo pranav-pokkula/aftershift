@@ -1,0 +1,123 @@
+{
+  "scope": "Supported SDK signatures in bounded root manifests and configuration",
+  "tp": 4,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "criticalFound": 4,
+  "criticalExpected": 4,
+  "rows": [
+    {
+      "repo": "openai/openai-quickstart-node",
+      "commit": "6e6e03496440913a82ccba6f17c2f41caa948c58",
+      "expected": [
+        "OpenAI"
+      ],
+      "critical": [
+        "OpenAI"
+      ],
+      "basis": "Root package.json declares openai.",
+      "observed": [
+        "OpenAI"
+      ],
+      "sources": [
+        {
+          "file": "package.json",
+          "excerpt": "openai",
+          "provider": "repo-f0c2f6617e52dc5907d9.openai",
+          "commit": "6e6e03496440913a82ccba6f17c2f41caa948c58"
+        },
+        {
+          "file": "package-lock.json",
+          "excerpt": "openai",
+          "provider": "repo-f0c2f6617e52dc5907d9.openai",
+          "commit": "6e6e03496440913a82ccba6f17c2f41caa948c58"
+        }
+      ],
+      "ms": 870.654542,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "criticalFound": 1
+    },
+    {
+      "repo": "vercel/nextjs-subscription-payments",
+      "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+      "expected": [
+        "Stripe",
+        "Supabase"
+      ],
+      "critical": [
+        "Stripe",
+        "Supabase"
+      ],
+      "basis": "Root package.json declares stripe and @supabase/supabase-js.",
+      "observed": [
+        "Stripe",
+        "Supabase"
+      ],
+      "sources": [
+        {
+          "file": "package.json",
+          "excerpt": "stripe",
+          "provider": "repo-44c56a629e38323b782d.stripe",
+          "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb"
+        },
+        {
+          "file": "package.json",
+          "excerpt": "@supabase/supabase-js",
+          "provider": "repo-44c56a629e38323b782d.supabase",
+          "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb"
+        }
+      ],
+      "ms": 518.7721669999999,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "criticalFound": 2
+    },
+    {
+      "repo": "google-gemini/live-api-web-console",
+      "commit": "0a4542fe0e39d07956ea7af5de45d7c81fde8960",
+      "expected": [
+        "Gemini"
+      ],
+      "critical": [
+        "Gemini"
+      ],
+      "basis": "Root package.json declares @google/genai.",
+      "observed": [
+        "Gemini"
+      ],
+      "sources": [
+        {
+          "file": "package.json",
+          "excerpt": "@google/genai",
+          "provider": "repo-f50c64bd53b21450ff0a.gemini",
+          "commit": "0a4542fe0e39d07956ea7af5de45d7c81fde8960"
+        }
+      ],
+      "ms": 667.866,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "criticalFound": 1
+    },
+    {
+      "repo": "openai/openai-realtime-console",
+      "commit": "ab8b8f5852b47ec1b9ef73bf566851d0eeafddbb",
+      "expected": [],
+      "critical": [],
+      "basis": "Root package.json declares no supported SDK. An OpenAI application may use HTTP directly.",
+      "observed": [],
+      "sources": [],
+      "ms": 521.4734579999999,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "criticalFound": 0
+    }
+  ]
+}

@@ -1,3 +1,10 @@
+import { readRadar, matchEvent, type Scan } from "./radar";
+import { contractSchema, type Contract } from "./contracts";
+import {
+  operatingLimits,
+  defaultLimits,
+  type OperatingLimits,
+} from "./planning";
 import { z } from "zod";
 import { id, manifest, label, type Graph, trace } from "./manifest";
 import { catalog, scenarios, type Scenario } from "./catalog";
@@ -30,12 +37,35 @@ export const command = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("plan"), live }),
   z.strictObject({
     type: z.literal("autopilot"),
+    secondary: z.string().trim().min(12).max(2000).optional(),
     text: z.string().trim().min(12).max(8000),
     live,
     injectRelay: z.boolean().default(false),
     injectFinal: z.boolean().default(false),
   }),
   z.strictObject({ type: z.literal("continue") }),
+  z.strictObject({ type: z.literal("scan") }),
+  z.strictObject({
+    type: z.literal("investigateEvent"),
+    id: z.string().max(130),
+  }),
+  z.strictObject({
+    type: z.literal("contract"),
+    definition: contractSchema.nullable(),
+  }),
+  z.strictObject({
+    type: z.literal("conditions"),
+    limits: operatingLimits,
+    budget: z.number().int().nonnegative().max(100000000),
+    demand: z
+      .array(
+        z.strictObject({
+          id,
+          requests: z.number().int().positive().max(10000000),
+        }),
+      )
+      .max(200),
+  }),
   z.strictObject({
     type: z.literal("run"),
     candidate: id,
@@ -107,6 +137,12 @@ export type State = {
     active: boolean;
   };
   postcheck?: Run | null;
+  applied?: { from: string; previous: string; current: string }[];
+  contract?: Contract;
+  radar?: Scan;
+  eventSource?: Scan["events"][number];
+  secondary?: { source: string; facts: Facts; unavailable: string[] };
+  conditions?: OperatingLimits;
   graph: Graph;
   portfolioType: string;
   scenario: Scenario;
@@ -196,6 +232,7 @@ function requireThat(condition: unknown, message: string): asserts condition {
 function invalidate(s: State) {
   delete s.pilot;
   delete s.postcheck;
+  delete s.applied;
   s.assumptions = [];
   s.plans = [];
   s.seal = null;
@@ -209,6 +246,20 @@ function appendImport(s: State, method: string, detail: string) {
     ...s.imports,
     { method, detail, when: new Date().toISOString() },
   ].slice(-30);
+}
+function effectiveLimits(s: State) {
+  if (!s.secondary) return s.conditions;
+  const limits = s.conditions ?? defaultLimits;
+  return {
+    ...limits,
+    unavailable: catalog
+      .filter(
+        (p) =>
+          limits.unavailable.includes(p.id) ||
+          s.secondary?.unavailable.includes(p.id),
+      )
+      .map((p) => p.id),
+  };
 }
 const binding = (s: State, version: number) =>
   digest({
@@ -251,7 +302,23 @@ export async function advance(
   original: State,
   request: Command,
   version: number,
+  modelLimit?: string,
 ) {
+  let eventSource: Scan["events"][number] | undefined;
+  if (request.type === "investigateEvent") {
+    const eventId = request.id;
+    const event = original.radar?.events.find((e) => e.id === eventId);
+    requireThat(
+      event && matchEvent(event, original.graph).length,
+      "Choose a release that matches a portfolio dependency.",
+    );
+    eventSource = event;
+    request = command.parse({
+      type: "autopilot",
+      text: event.provider + " · " + event.title + "\n" + event.excerpt,
+      live: false,
+    });
+  }
   const cmd = nextCommand(original, request);
   const automated = request.type === "autopilot" || request.type === "continue";
   let s = structuredClone(original);
@@ -405,6 +472,44 @@ export async function advance(
       }
       break;
     }
+    case "scan":
+      requireThat(
+        !original.pilot?.active && !s.prior && !s.seal,
+        "Complete the current investigation before scanning again.",
+      );
+      s.radar = await readRadar();
+      detail =
+        "Read official SDK releases · " +
+        s.radar.events.length +
+        " unique records.";
+      break;
+    case "contract":
+      requireThat(
+        !s.prior,
+        "Roll back the applied change before editing criteria.",
+      );
+      if (cmd.definition) s.contract = cmd.definition;
+      else delete s.contract;
+      invalidate(s);
+      detail = "Updated independently owned contract criteria.";
+      break;
+    case "conditions":
+      requireThat(
+        !s.prior,
+        "Roll back the applied change before editing assumptions.",
+      );
+      for (const d of cmd.demand) {
+        const n = s.graph.nodes.find(
+          (n) => n.kind === "capability" && n.id === d.id,
+        );
+        requireThat(n, "Demand requires an existing capability.");
+        n.monthlyRequests = d.requests;
+      }
+      s.conditions = cmd.limits;
+      s.budget = cmd.budget;
+      invalidate(s);
+      detail = "Applied scenario demand and portfolio constraints.";
+      break;
     case "budget":
       s.budget = cmd.cents;
       invalidate(s);
@@ -413,21 +518,28 @@ export async function advance(
     case "notice": {
       const source = redact(cmd.text);
       checkpoint("Interpreting");
-      const result = await interpret(source, s.graph, cmd.live).catch(
-        (error) => {
-          if (!automated || !cmd.live) throw error;
-          return {
-            facts: identify(source, s.graph),
-            telemetry: {
-              ...deterministic(),
-              validation:
-                "Requested model unavailable or invalid. Used source rules.",
-            },
-          };
-        },
-      );
+      const result = await interpret(
+        source,
+        s.graph,
+        modelLimit ? false : cmd.live,
+      ).catch((error) => {
+        if (!automated || !cmd.live) throw error;
+        return {
+          facts: identify(source, s.graph),
+          telemetry: {
+            ...deterministic(),
+            validation:
+              "Requested model unavailable or invalid. Used source rules.",
+          },
+        };
+      });
+      if (modelLimit)
+        result.telemetry.validation = "Source rules used. " + modelLimit;
       s.facts = result.facts;
+      delete s.secondary;
       s.source = source;
+      if (eventSource) s.eventSource = eventSource;
+      else delete s.eventSource;
       invalidate(s);
       if (
         automated &&
@@ -436,6 +548,36 @@ export async function advance(
         s.facts = identify(source, s.graph);
         result.telemetry.validation =
           "Critical model facts rejected. Re-extracted from source with deterministic rules.";
+      }
+      if (request.type === "autopilot" && request.secondary) {
+        const secondary = redact(request.secondary);
+        const augmented = structuredClone(s.graph);
+        for (const p of catalog)
+          if (!augmented.nodes.some((n) => n.id === p.id))
+            augmented.nodes.push({
+              kind: "provider",
+              id: p.id,
+              name: p.name,
+              version: p.id.split("-").at(-1),
+            });
+        const facts = identify(secondary, augmented);
+        const id = facts.providerId;
+        const supported =
+          id &&
+          id !== s.facts.providerId &&
+          catalog.some((p) => p.id === id) &&
+          !facts.ambiguities.length &&
+          facts.kind === "retirement" &&
+          !trace(s.graph, id).length;
+        s.secondary = {
+          source: secondary,
+          facts,
+          unavailable: supported ? [id] : [],
+        };
+        if (!supported)
+          s.facts.ambiguities.push(
+            "The second disruption needs a separately verified multi-target recovery. No combined change is authorized.",
+          );
       }
       if (automated && s.facts.kind === "price")
         s.facts.ambiguities.push(
@@ -479,7 +621,7 @@ export async function advance(
           budgetCents: s.budget,
           previous: s.runs.filter((r) => !r.passed).map((r) => r.providerId),
         },
-        cmd.live,
+        modelLimit ? false : cmd.live,
       ).catch((error) => {
         if (!automated || !cmd.live) throw error;
         return {
@@ -492,12 +634,17 @@ export async function advance(
           },
         };
       });
+      if (modelLimit)
+        result.telemetry.validation = "Catalog rules used. " + modelLimit;
       s.telemetry = [...s.telemetry, result.telemetry].slice(-10);
       s.assumptions = result.assumptions;
       checkpoint("Validating");
-      s.plans = candidates(s.graph, s.facts.providerId, s.budget).filter(
-        (p) => automated || result.ids.some((id) => id === p.id),
-      );
+      s.plans = candidates(
+        s.graph,
+        s.facts.providerId,
+        s.budget,
+        effectiveLimits(s),
+      ).filter((p) => automated || result.ids.some((id) => id === p.id));
       if (automated) {
         const nominated = new Set(result.ids);
         s.plans.sort(
@@ -509,7 +656,7 @@ export async function advance(
           s.plans.every(
             (p) =>
               p.cents !== null &&
-              p.volume <= Number(s.facts!.limit!.replaceAll(",", "")),
+              p.affectedVolume <= Number(s.facts!.limit!.replaceAll(",", "")),
           )
         ) {
           for (const plan of s.plans)
@@ -543,7 +690,7 @@ export async function advance(
         "Candidate violates a hard constraint.",
       );
       checkpoint("Rehearsing");
-      const run = execute(provider, cmd.inject);
+      const run = execute(provider, cmd.inject, s.contract);
       s.runs.push(run);
       s.phase = run.passed ? "Awaiting approval" : "Failed";
       s.seal = run.passed ? binding(s, version + 1) : null;
@@ -571,9 +718,12 @@ export async function advance(
       );
       const target = s.facts.providerId,
         provider = catalog.find((p) => p.id === run.providerId)!;
-      const applicable = candidates(s.graph, target, s.budget).find(
-        (p) => p.id === provider.id,
-      );
+      const applicable = candidates(
+        s.graph,
+        target,
+        s.budget,
+        effectiveLimits(s),
+      ).find((p) => p.id === provider.id);
       requireThat(
         applicable && !applicable.reasons.length,
         "Constraints changed. Replan.",
@@ -598,7 +748,7 @@ export async function advance(
           : e,
       );
       checkpoint("Verifying applied graph");
-      s.postcheck = execute(provider, !!s.pilot?.injectFinal);
+      s.postcheck = execute(provider, !!s.pilot?.injectFinal, s.contract);
       const valid =
         manifest.safeParse(s.graph).success &&
         s.postcheck.passed &&
@@ -618,6 +768,9 @@ export async function advance(
         detail = "Final verification failed. Restored the pre-approval graph.";
         break;
       }
+      s.applied = s.prior.edges
+        .filter((e) => e.to === target)
+        .map((e) => ({ from: e.from, previous: target, current: provider.id }));
       s.receipt = s.seal;
       s.seal = null;
       s.phase = "Verified";

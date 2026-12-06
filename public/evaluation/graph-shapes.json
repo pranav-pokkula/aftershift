@@ -1,0 +1,77 @@
+{
+  "repetitions": 31,
+  "rows": [
+    {
+      "topology": "chain",
+      "nodes": 64,
+      "edges": 63,
+      "reachable": 63,
+      "medianMs": 0.07145900000000438,
+      "p95Ms": 0.15158299999998803
+    },
+    {
+      "topology": "chain",
+      "nodes": 200,
+      "edges": 199,
+      "reachable": 199,
+      "medianMs": 0.34566700000002015,
+      "p95Ms": 0.477958000000001
+    },
+    {
+      "topology": "chain",
+      "nodes": 1024,
+      "edges": 1023,
+      "reachable": 1023,
+      "medianMs": 9.541499999999985,
+      "p95Ms": 10.481374999999986
+    },
+    {
+      "topology": "star",
+      "nodes": 64,
+      "edges": 63,
+      "reachable": 63,
+      "medianMs": 0.00687500000003638,
+      "p95Ms": 0.007958000000030552
+    },
+    {
+      "topology": "star",
+      "nodes": 200,
+      "edges": 199,
+      "reachable": 199,
+      "medianMs": 0.01941599999997834,
+      "p95Ms": 0.03670799999997598
+    },
+    {
+      "topology": "star",
+      "nodes": 1024,
+      "edges": 1023,
+      "reachable": 1023,
+      "medianMs": 0.12208300000008876,
+      "p95Ms": 0.15237500000000637
+    },
+    {
+      "topology": "layered",
+      "nodes": 64,
+      "edges": 118,
+      "reachable": 63,
+      "medianMs": 0.010874999999941792,
+      "p95Ms": 0.01295900000002348
+    },
+    {
+      "topology": "layered",
+      "nodes": 200,
+      "edges": 390,
+      "reachable": 199,
+      "medianMs": 0.03329199999996035,
+      "p95Ms": 0.04104200000006131
+    },
+    {
+      "topology": "layered",
+      "nodes": 1024,
+      "edges": 2038,
+      "reachable": 1023,
+      "medianMs": 0.24604199999998855,
+      "p95Ms": 0.26316700000006676
+    }
+  ]
+}

@@ -80,10 +80,10 @@ async function view(c: PoolClient, row: RecordRow): Promise<View> {
     modelLabel: modelLabel(),
   };
 }
-async function owned(c: PoolClient, token: string, id?: string) {
+async function owned(c: PoolClient, ownerHash: string, id?: string) {
   const result = await c.query<RecordRow>(
     "SELECT id,state,version FROM aftershift_workspaces WHERE session_hash=$1 AND expires_at>now() AND ($2::uuid IS NULL OR id=$2) FOR UPDATE",
-    [hash(token), id ?? null],
+    [ownerHash, id ?? null],
   );
   if (!result.rowCount)
     throw new UserError(
@@ -93,7 +93,7 @@ async function owned(c: PoolClient, token: string, id?: string) {
   return result.rows[0];
 }
 export async function getView(token: string, id?: string) {
-  return transaction(async (c) => view(c, await owned(c, token, id)));
+  return transaction(async (c) => view(c, await owned(c, hash(token), id)));
 }
 export async function openSession(kind: State["kind"], network: string) {
   const token = randomBytes(32).toString("hex"),
@@ -126,11 +126,19 @@ export async function openSession(kind: State["kind"], network: string) {
 }
 export async function removeSession(token: string, id: string) {
   await transaction(async (c) => {
-    await owned(c, token, id);
+    await owned(c, hash(token), id);
     await c.query("DELETE FROM aftershift_workspaces WHERE id=$1", [id]);
   });
 }
 export async function mutate(token: string, input: z.infer<typeof envelope>) {
+  return mutateOwned(hash(token), input);
+}
+class ModelLimit extends UserError {}
+async function mutateOwned(
+  ownerHash: string,
+  input: z.infer<typeof envelope>,
+  modelLimit?: string,
+): Promise<View> {
   const fingerprint = digest([input.version, input.command]);
   const replay = async (c: PoolClient) => {
     const old = await c.query(
@@ -144,77 +152,99 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
       );
     return !!old.rowCount;
   };
-  const snapshot = await transaction(async (c) => {
-    const row = await owned(c, token, input.workspace);
-    if (await replay(c)) return { cached: await view(c, row) } as const;
-    if (row.version !== input.version)
-      throw new UserError("Stale workspace version. Refresh and retry.", 409);
-    const step = nextCommand(row.state, input.command);
-    const live = "live" in step && step.live === true;
-    if (live && !modelEnabled())
-      throw new UserError(
-        "Live inference is unavailable. Choose deterministic execution.",
-      );
-    let modelLease: { key: string; owner: number } | null = null;
-    const hosted = live && modelLabel() === "Gemini";
-    const reserved = hosted ? 2 : live ? 1 : 0;
-    if (hosted) {
-      // Each slot outlives the route deadline. A terminated request cannot strand a slot.
-      for (const slot of [0, 1]) {
-        const key = hash("hosted-slot-" + slot);
-        const owner = (randomBytes(4).readUInt32BE(0) % 2147483646) + 1;
-        const lease = await c.query(
-          `INSERT INTO aftershift_admissions(bucket,expires_at,admissions) VALUES($1,now()+interval '35 seconds',$2)
+  const reserve = () =>
+    transaction(async (c) => {
+      const row = await owned(c, ownerHash, input.workspace);
+      if (await replay(c)) return { cached: await view(c, row) } as const;
+      if (row.version !== input.version)
+        throw new UserError("Stale workspace version. Refresh and retry.", 409);
+      const step = nextCommand(row.state, input.command);
+      const live = !modelLimit && "live" in step && step.live === true;
+      if (live && !modelEnabled())
+        throw new ModelLimit(
+          "Live inference is unavailable. Choose deterministic execution.",
+        );
+      let modelLease: { key: string; owner: number } | null = null;
+      const hosted = live && modelLabel() === "Gemini";
+      const reserved = hosted ? 2 : live ? 1 : 0;
+      if (hosted) {
+        // Each slot outlives the route deadline. A terminated request cannot strand a slot.
+        for (const slot of [0, 1]) {
+          const key = hash("hosted-slot-" + slot);
+          const owner = (randomBytes(4).readUInt32BE(0) % 2147483646) + 1;
+          const lease = await c.query(
+            `INSERT INTO aftershift_admissions(bucket,expires_at,admissions) VALUES($1,now()+interval '35 seconds',$2)
            ON CONFLICT(bucket) DO UPDATE SET expires_at=excluded.expires_at,admissions=excluded.admissions WHERE aftershift_admissions.expires_at<=now() RETURNING expires_at`,
-          [key, owner],
-        );
-        if (lease.rowCount) {
-          modelLease = { key, owner };
-          break;
+            [key, owner],
+          );
+          if (lease.rowCount) {
+            modelLease = { key, owner };
+            break;
+          }
         }
-      }
-      if (!modelLease)
-        throw new UserError(
-          "Hosted inference busy. Retry this checkpoint.",
-          429,
-        );
-      // Admission happens before any outbound request. Windows are shared across instances.
-      for (const [bucket, seconds, max] of [
-        ["burst", 30, 4],
-        ["daily", 86400, 12],
-      ] as const) {
-        const allowed = await c.query(
-          `INSERT INTO aftershift_admissions(bucket,expires_at,admissions)
+        if (!modelLease)
+          throw new ModelLimit(
+            "Hosted inference busy. Retry this checkpoint.",
+            429,
+          );
+        // Admission happens before any outbound request. Windows are shared across instances.
+        for (const [bucket, seconds, max] of [
+          ["burst", 30, 4],
+          ["daily", 86400, 12],
+        ] as const) {
+          const allowed = await c.query(
+            `INSERT INTO aftershift_admissions(bucket,expires_at,admissions)
            VALUES($1,now()+$2*interval '1 second',$3)
            ON CONFLICT(bucket) DO UPDATE SET
              admissions=CASE WHEN aftershift_admissions.expires_at<=now() THEN $3 ELSE aftershift_admissions.admissions+$3 END,
              expires_at=CASE WHEN aftershift_admissions.expires_at<=now() THEN excluded.expires_at ELSE aftershift_admissions.expires_at END
            WHERE aftershift_admissions.expires_at<=now() OR aftershift_admissions.admissions+$3<=$4 RETURNING bucket`,
-          [hash("model-window-" + bucket), seconds, reserved, max],
-        );
-        if (!allowed.rowCount)
-          throw new UserError(
-            "Shared live inference limit reached. Use deterministic execution or retry later.",
-            429,
+            [hash("model-window-" + bucket), seconds, reserved, max],
           );
+          if (!allowed.rowCount)
+            throw new ModelLimit(
+              "Shared live inference limit reached. Use deterministic execution or retry later.",
+              429,
+            );
+        }
       }
-    }
-    const quota = await c.query(
-      "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls+$2<=4) AND version<500 RETURNING id",
-      [row.id, reserved, live],
-    );
-    if (!quota.rowCount)
-      throw new UserError(
-        "Workspace request or inference quota reached. Try later or choose deterministic mode.",
-        429,
+      const quota = await c.query(
+        "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls+$2<=4) AND version<500 RETURNING id",
+        [row.id, reserved, live],
       );
-    return { row, modelLease } as const;
-  });
+      if (!quota.rowCount && live) {
+        const calls = await c.query(
+          "SELECT model_calls FROM aftershift_workspaces WHERE id=$1",
+          [row.id],
+        );
+        if (calls.rows[0].model_calls + reserved > 4)
+          throw new ModelLimit("Workspace inference limit reached.", 429);
+      }
+      if (!quota.rowCount)
+        throw new UserError(
+          "Workspace request or inference quota reached. Try later or choose deterministic mode.",
+          429,
+        );
+      return { row, modelLease } as const;
+    });
+  let snapshot: Awaited<ReturnType<typeof reserve>>;
+  try {
+    snapshot = await reserve();
+  } catch (e) {
+    if (
+      e instanceof ModelLimit &&
+      !modelLimit &&
+      ["autopilot", "continue"].includes(input.command.type)
+    )
+      return mutateOwned(ownerHash, input, e.message);
+    throw e;
+  }
   if (snapshot.cached) return snapshot.cached;
   const out = await advance(
     snapshot.row.state,
     input.command,
     input.version,
+    modelLimit,
   ).finally(async () => {
     if (snapshot.modelLease)
       await db().query(
@@ -223,7 +253,7 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
       );
   });
   return transaction(async (c) => {
-    const row = await owned(c, token, input.workspace);
+    const row = await owned(c, ownerHash, input.workspace);
     if (await replay(c)) return view(c, row);
     if (row.version !== input.version)
       throw new UserError(
@@ -252,4 +282,58 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
     );
     return view(c, { id: row.id, state: out.state, version });
   });
+}
+
+// A claim spans multiple committed transitions but holds no database connection during inference.
+export async function runInvestigation(
+  id: string,
+  ownerHash: string,
+  started: number,
+) {
+  const key = hash("investigation:" + id + ":" + started);
+  const owner = (randomBytes(4).readUInt32BE(0) % 2147483646) + 1;
+  const acquired = await db().query(
+    `INSERT INTO aftershift_admissions VALUES($1,now()+interval '55 seconds',$2)
+    ON CONFLICT(bucket) DO UPDATE SET expires_at=excluded.expires_at,admissions=excluded.admissions
+    WHERE aftershift_admissions.expires_at<=now() RETURNING bucket`,
+    [key, owner],
+  );
+  if (!acquired.rowCount) return;
+  try {
+    let view = await transaction(async (c) => owned(c, ownerHash, id));
+    for (
+      let i = 0;
+      i < 8 && view.state.pilot?.active && view.state.pilot.started === started;
+      i++
+    ) {
+      view = await mutateOwned(ownerHash, {
+        workspace: id,
+        version: view.version,
+        operation: randomUUID(),
+        command: { type: "continue" },
+      });
+    }
+  } catch (error) {
+    if (!(error instanceof UserError && [401, 409, 429].includes(error.status)))
+      throw error;
+  } finally {
+    await db().query(
+      "DELETE FROM aftershift_admissions WHERE bucket=$1 AND admissions=$2",
+      [key, owner],
+    );
+  }
+}
+export function runForSession(token: string, id: string, started: number) {
+  return runInvestigation(id, hash(token), started);
+}
+export async function recoverInvestigations() {
+  const rows = await db().query(
+    "SELECT id,session_hash,state->'pilot'->>'started' AS started FROM aftershift_workspaces WHERE expires_at>now() AND state->'pilot'->>'active'='true' ORDER BY expires_at LIMIT 2",
+  );
+  await Promise.all(
+    rows.rows.map((row) =>
+      runInvestigation(row.id, row.session_hash, Number(row.started)),
+    ),
+  );
+  return rows.rowCount;
 }

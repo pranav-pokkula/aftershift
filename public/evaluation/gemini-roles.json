@@ -1,0 +1,82 @@
+{
+  "scenario": "quota",
+  "interpreter": {
+    "facts": {
+      "providerId": "aster-v1",
+      "kind": "quota",
+      "date": "2027-01-01",
+      "version": "v1",
+      "limit": "40000",
+      "excerpt": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+      "ambiguities": []
+    },
+    "telemetry": {
+      "mode": "live",
+      "model": "gemini-3.8-flash",
+      "latencyMs": 2484,
+      "usage": {
+        "promptTokenCount": 134,
+        "candidatesTokenCount": 13,
+        "totalTokenCount": 350,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 134
+          }
+        ],
+        "thoughtsTokenCount": 203,
+        "serviceTier": "standard"
+      },
+      "transport": "hosted",
+      "attempts": 1,
+      "validation": "Provider and event classification corroborated. Literal values extracted from source by rules.",
+      "output": {
+        "providerId": "aster-v1",
+        "kind": "quota"
+      }
+    }
+  },
+  "planner": {
+    "ids": [
+      "relay-v2",
+      "cedar-v3",
+      "meridian-v2"
+    ],
+    "assumptions": [
+      "Monthly budget of 3500 cents is sufficient for standard replacement options.",
+      "Candidates must support quotas above 40000 requests per month."
+    ],
+    "telemetry": {
+      "mode": "live",
+      "model": "gemini-3.8-flash",
+      "latencyMs": 4290,
+      "usage": {
+        "promptTokenCount": 364,
+        "candidatesTokenCount": 57,
+        "totalTokenCount": 686,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 364
+          }
+        ],
+        "thoughtsTokenCount": 265,
+        "serviceTier": "standard"
+      },
+      "transport": "hosted",
+      "attempts": 1,
+      "validation": "schema accepted",
+      "output": {
+        "candidateIds": [
+          "relay-v2",
+          "cedar-v3",
+          "meridian-v2"
+        ],
+        "assumptions": [
+          "Monthly budget of 3500 cents is sufficient for standard replacement options.",
+          "Candidates must support quotas above 40000 requests per month."
+        ]
+      }
+    }
+  }
+}

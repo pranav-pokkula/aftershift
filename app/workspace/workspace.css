@@ -690,3 +690,21 @@
     max-width: 100%;
   }
 }
+.migration-lab .row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: start;
+}
+.migration-lab .row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .migration-lab .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .migration-lab .row span:first-child {
+    grid-column: 1/-1;
+  }
+}

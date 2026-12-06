@@ -54,10 +54,23 @@ const signatures = [
   ["@supabase/supabase-js", "Supabase"],
   ["pg", "PostgreSQL"],
 ] as const;
-export async function discover(input: string, fetcher = fetch) {
+export async function discover(input: string, fetcher = fetch, pin?: string) {
   const repo = repository(input),
     signal = AbortSignal.timeout(12000);
-  const info = await read(repo + "/commits?per_page=1", signal, fetcher),
+  const info = pin
+      ? [
+          await read(
+            repo +
+              "/commits/" +
+              z
+                .string()
+                .regex(/^[0-9a-f]{40}$/)
+                .parse(pin),
+            signal,
+            fetcher,
+          ),
+        ]
+      : await read(repo + "/commits?per_page=1", signal, fetcher),
     commit = z
       .string()
       .regex(/^[0-9a-f]{40}$/)
@@ -66,6 +79,8 @@ export async function discover(input: string, fetcher = fetch) {
     .string()
     .regex(/^[0-9a-f]{40}$/)
     .parse(info[0]?.commit?.tree?.sha);
+  if (pin && pin !== commit)
+    throw Error("GitHub commit did not match the pinned reference.");
   const listing = await read(repo + "/git/trees/" + treeId, signal, fetcher);
   const entrySchema = z.object({
     path: z.string(),

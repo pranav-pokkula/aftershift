@@ -1,5 +1,7 @@
 # Recovery decisions under controlled disruption
 
+The follow-up includes the rules-plus-rehearsal control, 60 additional operating conditions and genuine Gemini/Qwen migration. [Engineering validation](engineering-validation.md)
+
 ## Release confirmation
 
 Twenty-four initial labels were committed at 75b84de before the first comparison. The first system matched 22, including seven of nine feasible migrations. Both misses were abstentions on unfamiliar retirement language. A narrower live classifier improved corroboration, while the same two cases still blocked. After that experiment we froze 16 additional labels at fad515a and expanded the common source vocabulary for withdrawal and conditional language. Results on the original 24 are a retest. The 16-case set is a separate confirmation, authored by the same project team. The three demonstration notices and three repeated observations are reported separately.

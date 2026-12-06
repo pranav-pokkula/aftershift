@@ -38,17 +38,13 @@ test("one initiation reaches a verified recommendation, exports evidence, approv
   ).toBeVisible();
 });
 
-test("a lost continuation resumes from its committed checkpoint and preserves the approval boundary", async ({
+test("a lost checkpoint read resumes from its committed checkpoint and preserves the approval boundary", async ({
   page,
 }) => {
   let dropped = false;
   await page.route("**/api/workspace?kind=demo", async (route) => {
     const req = route.request();
-    if (
-      !dropped &&
-      req.method() === "POST" &&
-      req.postDataJSON()?.command?.type === "continue"
-    ) {
+    if (!dropped && req.method() === "GET") {
       dropped = true;
       await route.abort("connectionreset");
       return;
@@ -99,4 +95,61 @@ test("fault during final verification restores the database-backed portfolio", a
   expect(after.state.graph).toEqual(before.state.graph);
   expect(after.state.postcheck.passed).toBe(false);
   expect(after.state.receipt).toBeNull();
+});
+
+test("the server reaches approval while the initiating browser is closed", async ({
+  browser,
+  playwright,
+  baseURL,
+}) => {
+  const context = await browser.newContext({ baseURL });
+  const page = await context.newPage();
+  await page.goto("/workspace?start=demo");
+  const button = page.getByRole("button", {
+    name: "Run Autopilot",
+    exact: true,
+  });
+  await button.waitFor();
+  const storageState = await context.storageState();
+  const response = page.waitForResponse(
+    (r) =>
+      r.request().method() === "POST" &&
+      r.request().postDataJSON()?.command?.type === "autopilot",
+  );
+  await button.click();
+  const checkpoint = await (await response).json();
+  expect(checkpoint.state.pilot.active).toBe(true);
+  await context.close();
+  const observer = await playwright.request.newContext({
+    baseURL,
+    storageState,
+  });
+  try {
+    await expect
+      .poll(
+        async () =>
+          (await (await observer.get("/api/workspace?kind=demo")).json()).state
+            .phase,
+      )
+      .toBe("Awaiting approval");
+    const result = await (
+      await observer.get("/api/workspace?kind=demo")
+    ).json();
+    expect(result.state.prior).toBeNull();
+    expect(result.state.runs.map((r: { passed: boolean }) => r.passed)).toEqual(
+      [false, true],
+    );
+  } finally {
+    await observer.dispose();
+  }
+  const reopened = await browser.newContext({ baseURL, storageState });
+  try {
+    const page = await reopened.newPage();
+    await page.goto("/workspace?start=demo");
+    await expect(
+      page.getByRole("button", { name: "Approve workspace change" }),
+    ).toBeVisible();
+  } finally {
+    await reopened.close();
+  }
 });

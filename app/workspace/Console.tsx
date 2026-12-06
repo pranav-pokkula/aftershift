@@ -5,6 +5,7 @@ import type { State } from "../../lib/workflow";
 import { trace } from "../../lib/manifest";
 import { scenarios, catalog, origin } from "../../lib/catalog";
 import { Comparison } from "./Comparison";
+import { Radar, Studio, WhatIf } from "./Tools";
 import { Autopilot } from "./Autopilot";
 import { Atlas } from "./Atlas";
 import { Inputs, type Send } from "./Inputs";
@@ -54,6 +55,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     [error, E] = useState(""),
     [busy, B] = useState(false),
     [notice, N] = useState(""),
+    [secondary, setSecondary] = useState(""),
     [budget, U] = useState(""),
     [live, L] = useState<boolean | "replay">(false),
     [inject, I] = useState(false),
@@ -74,6 +76,8 @@ export default function Console({ kind }: { kind: State["kind"] }) {
       U(String(data.state.budget / 100));
       O(data.state.graph.organization);
       if (data.state.pilot) T("Autopilot");
+      if (data.state.pilot?.active)
+        await api({ type: "resumeInvestigation", workspace: data.id });
     } catch (e) {
       E(String((e as Error).message));
     } finally {
@@ -114,35 +118,28 @@ export default function Console({ kind }: { kind: State["kind"] }) {
   useEffect(() => {
     if (!v?.state.pilot?.active || tab !== "Autopilot") return;
     let disposed = false;
-    const envelope = {
-      workspace: v.id,
-      version: v.version,
-      operation: crypto.randomUUID(),
-      command: { type: "continue" },
-    };
+    let timer: ReturnType<typeof setTimeout>;
+    let unchanged = 0;
     async function tick() {
       try {
-        const data = await workspaceRequest(kind, envelope);
-        if (!disposed) {
-          V(data);
-          E("");
+        const data = await workspaceRequest(kind);
+        if (disposed) return;
+        V((old) => (!old || data.version >= old.version ? data : old));
+        if (data.state.pilot?.active && data.version === v?.version) {
+          if (++unchanged >= 45) {
+            E("The last checkpoint is saved. Retry to resume investigation.");
+            return;
+          }
+          timer = setTimeout(tick, 600);
         }
       } catch (e) {
-        if (!disposed) {
-          try {
-            const latest = await workspaceRequest(kind);
-            if (!disposed && latest.version !== envelope.version) {
-              V(latest);
-              return;
-            }
-          } catch {}
-          if (!disposed) E((e as Error).message);
-        }
+        if (!disposed) E((e as Error).message);
       }
     }
-    void tick();
+    timer = setTimeout(tick, 200);
     return () => {
       disposed = true;
+      clearTimeout(timer);
     };
   }, [v?.id, v?.version, tab, resumeAttempt, kind]);
   const nav = (t: Tab) => {
@@ -179,13 +176,14 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     ["unverified", "stale", "conflicting"].includes(e.status),
   );
   const sourceText = notice || (kind === "demo" ? scenario.notice : s.source);
-  const launch = async () => {
+  const launch = async (hosted = false) => {
     const featured = tab === "Overview" && kind === "demo";
     if (
       await send({
         type: "autopilot",
         text: featured ? scenario.notice : sourceText,
-        live: featured ? "replay" : live,
+        live: hosted ? true : featured ? "replay" : live,
+        secondary: !featured && secondary.trim() ? secondary : undefined,
         injectRelay: inject,
         injectFinal,
       })
@@ -207,6 +205,12 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           {v.modelLabel} live{v.live ? "" : " · unavailable"}
         </option>
       </select>
+      {live === true && v.modelLabel === "Gemini" && (
+        <small>
+          Live mode sends the redacted notice and portfolio context to Google.
+          Use authorized, non-sensitive inputs.
+        </small>
+      )}
     </label>
   );
   const constraint = (
@@ -353,7 +357,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                       Open investigation
                     </button>
                   ) : kind === "demo" ? (
-                    <button className="primary" onClick={launch}>
+                    <button className="primary" onClick={() => void launch()}>
                       Run Autopilot
                     </button>
                   ) : (
@@ -369,6 +373,11 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                   {apps.length > 0 && (
                     <button onClick={() => nav("Changes")}>
                       Inspect change
+                    </button>
+                  )}
+                  {kind === "demo" && v.live && !s.pilot && (
+                    <button onClick={() => void launch(true)}>
+                      Run with live {v.modelLabel}
                     </button>
                   )}
                 </div>
@@ -554,7 +563,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                   <button
                     className="primary"
                     disabled={!sourceText}
-                    onClick={launch}
+                    onClick={() => void launch()}
                   >
                     Run Autopilot
                   </button>
@@ -562,9 +571,17 @@ export default function Console({ kind }: { kind: State["kind"] }) {
               )}
               {error && s.pilot?.active && (
                 <button
-                  onClick={() => {
+                  onClick={async () => {
                     E("");
-                    retryPilot((n) => n + 1);
+                    try {
+                      await api({
+                        type: "resumeInvestigation",
+                        workspace: v.id,
+                      });
+                      retryPilot((n) => n + 1);
+                    } catch (e) {
+                      E((e as Error).message);
+                    }
                   }}
                 >
                   Retry checkpoint
@@ -582,6 +599,15 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           )}
           {tab === "Changes" && (
             <>
+              <Radar
+                s={s}
+                send={async (cmd) => {
+                  const ok = await send(cmd);
+                  if (ok && cmd.type === "investigateEvent") nav("Autopilot");
+                  return ok;
+                }}
+              />
+              <WhatIf s={s} send={send} />
               <section className="panel">
                 {kind === "demo" && (
                   <label>
@@ -652,8 +678,25 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                     </label>
                   </details>
                 )}
+                <details>
+                  <summary>Concurrent disruption</summary>
+                  <label>
+                    Second provider notice
+                    <textarea
+                      value={secondary}
+                      maxLength={2000}
+                      onChange={(e) => setSecondary(e.target.value)}
+                      placeholder="Relay Standard v2 will retire on 2028-08-01."
+                    />
+                  </label>
+                  <p>
+                    A confirmed replacement retirement excludes that candidate.
+                    A second migration involving active applications requires
+                    separate review.
+                  </p>
+                </details>
                 {mode}
-                <button className="primary" onClick={launch}>
+                <button className="primary" onClick={() => void launch()}>
                   Run Autopilot
                 </button>
                 <button
@@ -722,6 +765,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           )}
           {tab === "Rehearsals" && (
             <>
+              <Studio s={s} send={send} />
               <section className="panel">
                 <header>
                   <div>
