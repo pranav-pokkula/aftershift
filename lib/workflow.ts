@@ -13,6 +13,7 @@ import { billSchema, billKey, previewCSV, type Bill } from "./billing";
 import { discover } from "./discovery";
 import {
   deterministic,
+  modelFailure,
   interpret,
   propose,
   redact,
@@ -528,8 +529,7 @@ export async function advance(
           facts: identify(source, s.graph),
           telemetry: {
             ...deterministic(),
-            validation:
-              "Requested model unavailable or invalid. Used source rules.",
+            validation: modelFailure(error) + " Used source rules.",
           },
         };
       });
@@ -629,8 +629,7 @@ export async function advance(
           assumptions: [],
           telemetry: {
             ...deterministic(),
-            validation:
-              "Requested planner unavailable or invalid. Used catalog rules.",
+            validation: modelFailure(error) + " Used catalog rules.",
           },
         };
       });

@@ -1,0 +1,59 @@
+{
+  "notice": "Aster Route v1 retires on 2028-02-01 if the migration completes. A second bulletin lists retirement on 2028-02-10.",
+  "observations": [
+    {
+      "model": "gemini-3.8-flash",
+      "error": "TimeoutError",
+      "latencyMs": 13024.418458
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "facts": {
+        "providerId": "aster-v1",
+        "kind": "retirement",
+        "date": null,
+        "version": "v1",
+        "limit": null,
+        "excerpt": "Aster Route v1 retires on 2028-02-01 if the migration completes. A second bulletin lists retirement on 2028-02-10.",
+        "ambiguities": [
+          "The notice contains competing dates, versions or limits.",
+          "Review conditional, negative or instructional wording."
+        ]
+      },
+      "telemetry": {
+        "mode": "live",
+        "model": "gemini-4-hydrogen",
+        "latencyMs": 5223,
+        "usage": {
+          "promptTokenCount": 382,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 584,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 382
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 176,
+          "serviceTier": "standard"
+        },
+        "transport": "hosted",
+        "providerVersion": "gemini-4-hydrogen",
+        "routing": "Complex evidence review",
+        "attempts": 1,
+        "validation": "Provider and event classification corroborated. Literal values extracted from source by rules.",
+        "output": {
+          "providerId": "aster-v1",
+          "kind": "retirement"
+        }
+      },
+      "approvalEligible": false
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "applicationTransport": "Loopback HTTP; application status and JSON body measured by a separate HTTP client",
+  "observedAt": "2026-12-06T13:20:56.925Z",
+  "contractDigest": "0c089929f006e73094969246c3098cf52abcd872e85d2a6b1d55ca60e609f6e5",
+  "initial": [
+    {
+      "family": "classification",
+      "case": 0,
+      "observed": {
+        "backend": "qwen",
+        "status": 200,
+        "body": {
+          "route": "billing"
+        },
+        "latencyMs": 1872.9807500000002,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "transport": "loopback",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 38,
+          "total_tokens": 44,
+          "prompt_tokens_details": {
+            "cached_tokens": 37
+          }
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "classification",
+      "case": 1,
+      "observed": {
+        "backend": "qwen",
+        "status": 200,
+        "body": {
+          "route": "billing"
+        },
+        "latencyMs": 166.0816249999998,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "transport": "loopback",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 36,
+          "total_tokens": 42,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": false,
+        "status": true,
+        "latency": true,
+        "passed": false
+      }
+    },
+    {
+      "family": "extraction",
+      "case": 0,
+      "observed": {
+        "backend": "qwen",
+        "status": 200,
+        "body": {
+          "service": "Atlas Search",
+          "effectiveDate": "2028-05-12"
+        },
+        "latencyMs": 435.470417,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "transport": "loopback",
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 52,
+          "total_tokens": 74,
+          "prompt_tokens_details": {
+            "cached_tokens": 51
+          }
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "extraction",
+      "case": 1,
+      "observed": {
+        "backend": "qwen",
+        "status": 200,
+        "body": {
+          "service": "North Mail",
+          "effectiveDate": null
+        },
+        "latencyMs": 238.75225,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "transport": "loopback",
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 48,
+          "total_tokens": 61,
+          "prompt_tokens_details": {
+            "cached_tokens": 47
+          }
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "http",
+      "case": 0,
+      "observed": {
+        "backend": "qwen",
+        "status": 200,
+        "body": {
+          "accepted": true
+        },
+        "latencyMs": 132.98091699999986,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "transport": "loopback",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 36,
+          "total_tokens": 42,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "http",
+      "case": 1,
+      "observed": {
+        "backend": "qwen",
+        "status": 400,
+        "body": {
+          "error": "empty_input"
+        },
+        "latencyMs": 0.847208000000137,
+        "model": null,
+        "transport": "application validation",
+        "usage": null
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    }
+  ],
+  "migrated": [
+    {
+      "family": "classification",
+      "case": 0,
+      "observed": {
+        "backend": "gemini",
+        "status": 200,
+        "body": {
+          "route": "billing"
+        },
+        "latencyMs": 775.2112499999998,
+        "model": "gemini-3.5-flash-lite",
+        "transport": "hosted",
+        "usage": {
+          "promptTokenCount": 26,
+          "candidatesTokenCount": 6,
+          "totalTokenCount": 32,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "classification",
+      "case": 1,
+      "observed": {
+        "backend": "gemini",
+        "status": 200,
+        "body": {
+          "route": "access"
+        },
+        "latencyMs": 618.5746250000002,
+        "model": "gemini-3.5-flash-lite",
+        "transport": "hosted",
+        "usage": {
+          "promptTokenCount": 25,
+          "candidatesTokenCount": 11,
+          "totalTokenCount": 36,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 25
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "extraction",
+      "case": 0,
+      "observed": {
+        "backend": "gemini",
+        "status": 200,
+        "body": {
+          "service": "Atlas Search",
+          "effectiveDate": "2028-05-12"
+        },
+        "latencyMs": 777.7948339999994,
+        "model": "gemini-3.5-flash-lite",
+        "transport": "hosted",
+        "usage": {
+          "promptTokenCount": 40,
+          "candidatesTokenCount": 30,
+          "totalTokenCount": 70,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 40
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "extraction",
+      "case": 1,
+      "observed": {
+        "backend": "gemini",
+        "status": 200,
+        "body": {
+          "service": "North Mail",
+          "effectiveDate": null
+        },
+        "latencyMs": 896.6982500000004,
+        "model": "gemini-3.5-flash-lite",
+        "transport": "hosted",
+        "usage": {
+          "promptTokenCount": 36,
+          "candidatesTokenCount": 19,
+          "totalTokenCount": 55,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 36
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "http",
+      "case": 0,
+      "observed": {
+        "backend": "gemini",
+        "status": 200,
+        "body": {
+          "accepted": true
+        },
+        "latencyMs": 1063.0538749999996,
+        "model": "gemini-3.5-flash-lite",
+        "transport": "hosted",
+        "usage": {
+          "promptTokenCount": 23,
+          "candidatesTokenCount": 9,
+          "totalTokenCount": 32,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    },
+    {
+      "family": "http",
+      "case": 1,
+      "observed": {
+        "backend": "gemini",
+        "status": 400,
+        "body": {
+          "error": "empty_input"
+        },
+        "latencyMs": 3.4245419999997466,
+        "model": null,
+        "transport": "application validation",
+        "usage": null
+      },
+      "checks": {
+        "schema": true,
+        "semantic": true,
+        "status": true,
+        "latency": true,
+        "passed": true
+      }
+    }
+  ],
+  "rollback": {
+    "sameConfiguration": true,
+    "observed": {
+      "backend": "qwen",
+      "status": 200,
+      "body": {
+        "route": "billing"
+      },
+      "latencyMs": 221.29374999999982,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "transport": "loopback",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 38,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 23
+        }
+      }
+    },
+    "checks": {
+      "schema": true,
+      "semantic": true,
+      "status": true,
+      "latency": true,
+      "passed": true
+    }
+  }
+}

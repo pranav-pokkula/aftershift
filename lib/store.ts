@@ -1,5 +1,7 @@
 import { project } from "./projections";
-import { Pool, type PoolClient } from "pg";
+import type { PoolClient } from "pg";
+import { db, transaction } from "./postgres";
+import { quotaContext } from "./model-quota";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { z } from "zod";
 import {
@@ -19,20 +21,6 @@ export const envelope = z.strictObject({
   operation: z.uuid(),
   command,
 });
-const singleton = globalThis as typeof globalThis & { aftershiftPool?: Pool };
-function db() {
-  if (!process.env.DATABASE_URL)
-    throw new UserError(
-      "Workspace storage needs an isolated PostgreSQL connection.",
-      503,
-    );
-  return (singleton.aftershiftPool ??= new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 4,
-    connectionTimeoutMillis: 5000,
-    idleTimeoutMillis: 10000,
-  }));
-}
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 type RecordRow = { id: string; state: State; version: number };
 export type View = {
@@ -52,20 +40,6 @@ export type View = {
   live: boolean;
   modelLabel: string;
 };
-async function transaction<T>(work: (db: PoolClient) => Promise<T>) {
-  const c = await db().connect();
-  try {
-    await c.query("BEGIN");
-    const v = await work(c);
-    await c.query("COMMIT");
-    return v;
-  } catch (e) {
-    await c.query("ROLLBACK");
-    throw e;
-  } finally {
-    c.release();
-  }
-}
 async function view(c: PoolClient, row: RecordRow): Promise<View> {
   const trail = await c.query(
     `SELECT a.version,a.event,a.detail,a.mode,a.observed_at,COALESCE((SELECT jsonb_agg(jsonb_build_object('phase',c.phase,'at',c.observed_at) ORDER BY c.step) FROM aftershift_checkpoints c WHERE c.workspace_id=a.workspace_id AND c.version=a.version),'[]'::jsonb) AS checkpoints FROM aftershift_audit a WHERE a.workspace_id=$1 ORDER BY a.version DESC LIMIT 60`,
@@ -187,26 +161,6 @@ async function mutateOwned(
             "Hosted inference busy. Retry this checkpoint.",
             429,
           );
-        // Admission happens before any outbound request. Windows are shared across instances.
-        for (const [bucket, seconds, max] of [
-          ["burst", 30, 4],
-          ["daily", 86400, 12],
-        ] as const) {
-          const allowed = await c.query(
-            `INSERT INTO aftershift_admissions(bucket,expires_at,admissions)
-           VALUES($1,now()+$2*interval '1 second',$3)
-           ON CONFLICT(bucket) DO UPDATE SET
-             admissions=CASE WHEN aftershift_admissions.expires_at<=now() THEN $3 ELSE aftershift_admissions.admissions+$3 END,
-             expires_at=CASE WHEN aftershift_admissions.expires_at<=now() THEN excluded.expires_at ELSE aftershift_admissions.expires_at END
-           WHERE aftershift_admissions.expires_at<=now() OR aftershift_admissions.admissions+$3<=$4 RETURNING bucket`,
-            [hash("model-window-" + bucket), seconds, reserved, max],
-          );
-          if (!allowed.rowCount)
-            throw new ModelLimit(
-              "Shared live inference limit reached. Use deterministic execution or retry later.",
-              429,
-            );
-        }
       }
       const quota = await c.query(
         "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls+$2<=4) AND version<500 RETURNING id",
@@ -240,18 +194,25 @@ async function mutateOwned(
     throw e;
   }
   if (snapshot.cached) return snapshot.cached;
-  const out = await advance(
-    snapshot.row.state,
-    input.command,
-    input.version,
-    modelLimit,
-  ).finally(async () => {
-    if (snapshot.modelLease)
-      await db().query(
-        "DELETE FROM aftershift_admissions WHERE bucket=$1 AND admissions=$2",
-        [snapshot.modelLease.key, snapshot.modelLease.owner],
-      );
-  });
+  const out = await quotaContext
+    .run(
+      {
+        lane: process.env.VERCEL
+          ? snapshot.row.state.kind === "demo"
+            ? "judge"
+            : "customer"
+          : "lab",
+      },
+      () =>
+        advance(snapshot.row.state, input.command, input.version, modelLimit),
+    )
+    .finally(async () => {
+      if (snapshot.modelLease)
+        await db().query(
+          "DELETE FROM aftershift_admissions WHERE bucket=$1 AND admissions=$2",
+          [snapshot.modelLease.key, snapshot.modelLease.owner],
+        );
+    });
   return transaction(async (c) => {
     const row = await owned(c, ownerHash, input.workspace);
     if (await replay(c)) return view(c, row);

@@ -154,6 +154,22 @@ export function Comparison() {
           Read responses, latency and token usage
         </a>
       </details>
+      <details>
+        <summary>Hosted Flash-Lite comparison</summary>
+        <p>
+          On 15 previously seen notices, standalone Flash-Lite matched eight
+          outcomes. Rules with rehearsal and full Autopilot each matched all 15.
+          Source checks rejected three live classifications.
+        </p>
+        <a href="/evaluation/flash-lite-comparison.json">
+          Inspect the hosted five-arm run
+        </a>
+        <p>
+          <a href="/evaluation/provider-migration-lite.json">
+            Inspect the Flash-Lite HTTP migration and rollback
+          </a>
+        </p>
+      </details>
       <a href="/evaluation/five-arm.json">
         Inspect inputs, raw outputs, tokens and latency
       </a>

@@ -1,0 +1,82 @@
+{
+  "scenario": "quota",
+  "interpreter": {
+    "facts": {
+      "providerId": "aster-v1",
+      "kind": "quota",
+      "date": "2027-01-01",
+      "version": "v1",
+      "limit": "40000",
+      "excerpt": "Aster Route v1 will reduce its monthly quota to 40000 requests on 2027-01-01.",
+      "ambiguities": []
+    },
+    "telemetry": {
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 656,
+      "usage": {
+        "promptTokenCount": 134,
+        "candidatesTokenCount": 23,
+        "totalTokenCount": 157,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 134
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "transport": "hosted",
+      "attempts": 1,
+      "validation": "Provider and event classification corroborated. Literal values extracted from source by rules.",
+      "output": {
+        "providerId": "aster-v1",
+        "kind": "quota"
+      }
+    }
+  },
+  "planner": {
+    "ids": [
+      "relay-v2",
+      "cedar-v3",
+      "bloom-v1"
+    ],
+    "assumptions": [
+      "Monthly budget allows for options up to 132 USD cents.",
+      "Candidate quotas exceed the required 40000 limit.",
+      "EU and US region options are both acceptable."
+    ],
+    "telemetry": {
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 799,
+      "usage": {
+        "promptTokenCount": 364,
+        "candidatesTokenCount": 93,
+        "totalTokenCount": 457,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 364
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "transport": "hosted",
+      "attempts": 1,
+      "validation": "schema accepted",
+      "output": {
+        "candidateIds": [
+          "relay-v2",
+          "cedar-v3",
+          "bloom-v1"
+        ],
+        "assumptions": [
+          "Monthly budget allows for options up to 132 USD cents.",
+          "Candidate quotas exceed the required 40000 limit.",
+          "EU and US region options are both acceptable."
+        ]
+      }
+    }
+  }
+}

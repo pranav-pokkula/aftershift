@@ -1,12 +1,15 @@
+import { quotaGate, geminiModels } from "../lib/model-quota";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { advance, command, fresh } from "../lib/workflow";
-test("timeouts, quota responses, malformed JSON and unsupported IDs degrade with explicit provenance", async () => {
+test("timeouts, quota responses, malformed JSON and unsupported IDs degrade with explicit provenance", async (t) => {
+  t.mock.method(quotaGate, "reserve", async () => {});
+  t.mock.method(quotaGate, "cool", async () => {});
   const saved = globalThis.fetch,
     old = { ...process.env };
   Object.assign(process.env, {
     GEMINI_API_KEY: "test-fixture",
-    GEMINI_MODEL: "test-fixture",
+    GEMINI_MODEL: geminiModels.routine,
     GEMINI_FREE_TIER_CONFIRMED: "true",
     AFTERSHIFT_LOCAL_MODEL: "false",
   });
