@@ -4,11 +4,13 @@ import type { View } from "../../lib/store";
 import type { State } from "../../lib/workflow";
 import { trace } from "../../lib/manifest";
 import { scenarios, catalog } from "../../lib/catalog";
+import { Autopilot } from "./Autopilot";
 import { Atlas } from "./Atlas";
 import { Inputs, type Send } from "./Inputs";
 import "./workspace.css";
 const sections = [
   "Overview",
+  "Autopilot",
   "Applications",
   "Connections",
   "Changes",
@@ -31,6 +33,7 @@ async function workspaceRequest(
     "/api/workspace?kind=" + kind + (resume ? "&resume=1" : ""),
     {
       cache: "no-store",
+      signal: AbortSignal.timeout(28000),
       ...(data
         ? {
             method: "POST",
@@ -68,6 +71,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
       V(data);
       U(String(data.state.budget / 100));
       O(data.state.graph.organization);
+      if (data.state.pilot) T("Autopilot");
     } catch (e) {
       E(String((e as Error).message));
     } finally {
@@ -104,6 +108,41 @@ export default function Console({ kind }: { kind: State["kind"] }) {
       B(false);
     }
   };
+  const [resumeAttempt, retryPilot] = useState(0);
+  useEffect(() => {
+    if (!v?.state.pilot?.active || tab !== "Autopilot") return;
+    let disposed = false;
+    const envelope = {
+      workspace: v.id,
+      version: v.version,
+      operation: crypto.randomUUID(),
+      command: { type: "continue" },
+    };
+    async function tick() {
+      try {
+        const data = await workspaceRequest(kind, envelope);
+        if (!disposed) {
+          V(data);
+          E("");
+        }
+      } catch (e) {
+        if (!disposed) {
+          try {
+            const latest = await workspaceRequest(kind);
+            if (!disposed && latest.version !== envelope.version) {
+              V(latest);
+              return;
+            }
+          } catch {}
+          if (!disposed) E((e as Error).message);
+        }
+      }
+    }
+    void tick();
+    return () => {
+      disposed = true;
+    };
+  }, [v?.id, v?.version, tab, resumeAttempt, kind]);
   const nav = (t: Tab) => {
     T(t);
     E("");
@@ -125,6 +164,19 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     run = s.runs.at(-1),
     apps = s.graph.nodes.filter((n) => n.kind === "application"),
     name = (id: string) => s.graph.nodes.find((n) => n.id === id)?.name ?? id;
+  const sourceText =
+    notice || s.source || (kind === "demo" ? scenario.notice : "");
+  const launch = async () => {
+    if (
+      await send({
+        type: "autopilot",
+        text: sourceText,
+        live,
+        injectRelay: inject,
+      })
+    )
+      nav("Autopilot");
+  };
   const mode = (
     <label className="mode">
       Interpretation & planning
@@ -211,7 +263,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
               onClick={() => nav(n)}
             >
               <span aria-hidden="true">
-                {["▦", "▤", "⌘", "⌁", "⤨", "⚙", "▥", "≡"][i]}
+                {["▦", "↗", "▤", "⌘", "⌁", "⤨", "⚙", "▥", "≡"][i]}
               </span>
               {n}
             </button>
@@ -247,6 +299,41 @@ export default function Console({ kind }: { kind: State["kind"] }) {
         <fieldset disabled={busy} className="body-fields">
           {tab === "Overview" && (
             <>
+              <section className="panel pilot-intro">
+                <div>
+                  <small>
+                    {kind === "demo"
+                      ? "Synthetic disruption"
+                      : "Portfolio investigation"}
+                  </small>
+                  <h2>
+                    {kind === "demo"
+                      ? scenario.title
+                      : "Investigate a vendor change"}
+                  </h2>
+                  <p>
+                    {kind === "demo"
+                      ? scenario.notice
+                      : "Add application dependencies and a source notice to trace the impact."}
+                  </p>
+                </div>
+                {s.pilot ? (
+                  <button className="primary" onClick={() => nav("Autopilot")}>
+                    Open investigation
+                  </button>
+                ) : kind === "demo" ? (
+                  <button className="primary" onClick={launch}>
+                    Run Autopilot
+                  </button>
+                ) : (
+                  <button
+                    className="primary"
+                    onClick={() => nav(apps.length ? "Changes" : "Connections")}
+                  >
+                    {apps.length ? "Add a notice" : "Add first application"}
+                  </button>
+                )}
+              </section>
               <div className="stats">
                 {[
                   [String(apps.length), "Applications"],
@@ -338,6 +425,24 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           )}
           {tab === "Applications" && (
             <>
+              <section className="panel">
+                <header>
+                  <h2>Connected applications</h2>
+                  <button onClick={() => nav("Connections")}>
+                    Add application
+                  </button>
+                </header>
+                {apps.map((a) => (
+                  <details key={a.id}>
+                    <summary>{a.name}</summary>
+                    {trace(s.graph, a.id, "upstream", true).map((p) => (
+                      <p key={p.node}>
+                        {p.path.slice().reverse().map(name).join(" → ")}
+                      </p>
+                    ))}
+                  </details>
+                ))}
+              </section>
               <Atlas graph={s.graph} target={target} />
               <section className="panel">
                 <h2>Dependency evidence</h2>
@@ -401,6 +506,44 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           {tab === "Connections" && (
             <Inputs s={s} keys={v.billKeys} send={send} />
           )}
+          {tab === "Autopilot" && (
+            <>
+              {s.pilot ? (
+                <Autopilot view={v} send={send} />
+              ) : (
+                <section className="panel">
+                  <h2>Investigate a disruption</h2>
+                  <p>{sourceText || "Import a source notice to begin."}</p>
+                  {mode}
+                  <button
+                    className="primary"
+                    disabled={!sourceText}
+                    onClick={launch}
+                  >
+                    Run Autopilot
+                  </button>
+                </section>
+              )}
+              {error && s.pilot?.active && (
+                <button
+                  onClick={() => {
+                    E("");
+                    retryPilot((n) => n + 1);
+                  }}
+                >
+                  Retry checkpoint
+                </button>
+              )}
+              <div className="panel">
+                <button onClick={() => nav("Changes")}>
+                  Change scenario or notice
+                </button>{" "}
+                <button onClick={() => nav("Rehearsals")}>
+                  Manual rehearsal controls
+                </button>
+              </div>
+            </>
+          )}
           {tab === "Changes" && (
             <>
               <section className="panel">
@@ -452,6 +595,9 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                   />
                 </label>
                 {mode}
+                <button className="primary" onClick={launch}>
+                  Run Autopilot
+                </button>
                 <button
                   className="primary"
                   onClick={() =>
@@ -719,7 +865,12 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                 </p>
                 <button
                   onClick={async () => {
-                    if (await send({ type: "reset" })) {
+                    if (
+                      window.confirm(
+                        "Reset this workspace and replace its portfolio?",
+                      ) &&
+                      (await send({ type: "reset" }))
+                    ) {
                       N("");
                       I(false);
                       nav("Overview");

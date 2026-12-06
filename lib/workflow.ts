@@ -9,6 +9,8 @@ import {
   interpret,
   propose,
   redact,
+  identify,
+  type Inference,
   type Facts,
   type Telemetry,
 } from "./intelligence";
@@ -27,6 +29,13 @@ export const command = z.discriminatedUnion("type", [
   }),
   z.strictObject({ type: z.literal("plan"), live }),
   z.strictObject({
+    type: z.literal("autopilot"),
+    text: z.string().trim().min(12).max(8000),
+    live,
+    injectRelay: z.boolean().default(false),
+  }),
+  z.strictObject({ type: z.literal("continue") }),
+  z.strictObject({
     type: z.literal("run"),
     candidate: id,
     inject: z.boolean(),
@@ -36,8 +45,16 @@ export const command = z.discriminatedUnion("type", [
     type: z.literal("budget"),
     cents: z.number().int().nonnegative().max(100000000),
   }),
-  z.strictObject({ type: z.literal("manifest"), graph: manifest }),
-  z.strictObject({ type: z.literal("github"), repo: z.string().max(165) }),
+  z.strictObject({
+    type: z.literal("manifest"),
+    graph: manifest,
+    replace: z.boolean().default(false),
+  }),
+  z.strictObject({
+    type: z.literal("github"),
+    repo: z.string().max(165),
+    replace: z.boolean().default(false),
+  }),
   z.strictObject({
     type: z.literal("edge"),
     from: id,
@@ -81,6 +98,13 @@ export type Phase =
   | "Superseded";
 export type State = {
   kind: "demo" | "customer";
+  pilot?: {
+    started: number;
+    live: Inference;
+    injectRelay: boolean;
+    active: boolean;
+  };
+  postcheck?: Run | null;
   graph: Graph;
   portfolioType: string;
   scenario: Scenario;
@@ -168,6 +192,9 @@ function requireThat(condition: unknown, message: string): asserts condition {
   if (!condition) throw new UserError(message);
 }
 function invalidate(s: State) {
+  delete s.pilot;
+  delete s.postcheck;
+  s.assumptions = [];
   s.plans = [];
   s.seal = null;
   s.prior = null;
@@ -191,12 +218,42 @@ const binding = (s: State, version: number) =>
     plans: s.plans,
     run: s.runs.at(-1),
   });
+type Command = z.infer<typeof command>;
+type StepCommand = Exclude<Command, { type: "autopilot" | "continue" }>;
+
+export function nextCommand(s: State, cmd: Command): StepCommand {
+  if (cmd.type === "autopilot") {
+    requireThat(
+      !s.prior,
+      "Roll back the current change before starting another investigation.",
+    );
+    return { type: "notice", text: cmd.text, live: cmd.live };
+  }
+  if (cmd.type !== "continue") return cmd;
+  requireThat(s.pilot?.active, "No active investigation to continue.");
+  if (s.phase === "Analyzing") return { type: "plan", live: s.pilot.live };
+  const next = s.plans.find(
+    (p) => !p.reasons.length && !s.runs.some((r) => r.providerId === p.id),
+  );
+  requireThat(
+    next && ["Planning", "Failed"].includes(s.phase),
+    "No eligible rehearsal remains.",
+  );
+  return {
+    type: "run",
+    candidate: next.id,
+    inject: s.pilot.injectRelay && next.id === "relay-v2",
+  };
+}
 export async function advance(
   original: State,
-  cmd: z.infer<typeof command>,
+  request: Command,
   version: number,
 ) {
+  const cmd = nextCommand(original, request);
+  const automated = request.type === "autopilot" || request.type === "continue";
   let s = structuredClone(original);
+  if (!automated && s.pilot) s.pilot.active = false;
   let detail = "";
   let mode = "deterministic";
   const clock = () => new Date().toISOString();
@@ -227,7 +284,34 @@ export async function advance(
     case "github": {
       const discovery = cmd.type === "github" ? await discover(cmd.repo) : null;
       const graph = cmd.type === "manifest" ? cmd.graph : discovery!.graph;
-      s.graph = manifest.parse(graph);
+      if (!s.graph.nodes.length || cmd.replace) s.graph = manifest.parse(graph);
+      else {
+        for (const incoming of graph.nodes) {
+          const old = s.graph.nodes.find((n) => n.id === incoming.id);
+          requireThat(
+            !old || digest(old) === digest(incoming),
+            "Conflicting node " +
+              incoming.id +
+              ". Resolve its identity or import a replacement portfolio.",
+          );
+          if (!old) s.graph.nodes.push(incoming);
+        }
+        for (const incoming of graph.edges) {
+          const old = s.graph.edges.find(
+            (e) => e.from === incoming.from && e.to === incoming.to,
+          );
+          requireThat(
+            !old || digest(old) === digest(incoming),
+            "Conflicting evidence for " +
+              incoming.from +
+              " → " +
+              incoming.to +
+              ". Review both sources before replacing.",
+          );
+          if (!old) s.graph.edges.push(incoming);
+        }
+        manifest.parse(s.graph);
+      }
       s.facts = null;
       s.source = "";
       invalidate(s);
@@ -327,11 +411,31 @@ export async function advance(
     case "notice": {
       const source = redact(cmd.text);
       checkpoint("Interpreting");
-      const result = await interpret(source, s.graph, cmd.live);
+      const result = await interpret(source, s.graph, cmd.live).catch(
+        (error) => {
+          if (!automated || !cmd.live) throw error;
+          return {
+            facts: identify(source, s.graph),
+            telemetry: {
+              ...deterministic(),
+              validation:
+                "Requested model unavailable or invalid. Used source rules.",
+            },
+          };
+        },
+      );
       s.facts = result.facts;
       s.source = source;
       invalidate(s);
-      s.phase = result.facts.ambiguities.length ? "Blocked" : "Analyzing";
+      if (
+        automated &&
+        result.telemetry.validation === "critical facts rejected"
+      ) {
+        s.facts = identify(source, s.graph);
+        result.telemetry.validation =
+          "Critical model facts rejected. Re-extracted from source with deterministic rules.";
+      }
+      s.phase = s.facts.ambiguities.length ? "Blocked" : "Analyzing";
       s.telemetry = [result.telemetry];
       s.history = [
         ...s.history,
@@ -370,13 +474,44 @@ export async function advance(
           previous: s.runs.filter((r) => !r.passed).map((r) => r.providerId),
         },
         cmd.live,
-      );
+      ).catch((error) => {
+        if (!automated || !cmd.live) throw error;
+        return {
+          ids: catalog.map((p) => p.id),
+          assumptions: [],
+          telemetry: {
+            ...deterministic(),
+            validation:
+              "Requested planner unavailable or invalid. Used catalog rules.",
+          },
+        };
+      });
       s.telemetry = [...s.telemetry, result.telemetry].slice(-10);
       s.assumptions = result.assumptions;
       checkpoint("Validating");
-      s.plans = candidates(s.graph, s.facts.providerId, s.budget).filter((p) =>
-        result.ids.some((id) => id === p.id),
+      s.plans = candidates(s.graph, s.facts.providerId, s.budget).filter(
+        (p) => automated || result.ids.some((id) => id === p.id),
       );
+      if (automated) {
+        const nominated = new Set(result.ids);
+        s.plans.sort(
+          (a, b) => Number(!nominated.has(a.id)) - Number(!nominated.has(b.id)),
+        );
+        if (
+          s.facts.kind === "quota" &&
+          s.facts.limit &&
+          s.plans.every(
+            (p) =>
+              p.cents !== null &&
+              p.volume <= Number(s.facts!.limit!.replaceAll(",", "")),
+          )
+        ) {
+          for (const plan of s.plans)
+            plan.reasons.push(
+              "Known demand fits the announced quota. No migration required.",
+            );
+        }
+      }
       s.phase = s.plans.some((p) => !p.reasons.length) ? "Planning" : "Blocked";
       s.seal = null;
       mode = result.telemetry.mode;
@@ -456,7 +591,27 @@ export async function advance(
             }
           : e,
       );
-      manifest.parse(s.graph);
+      checkpoint("Verifying applied graph");
+      s.postcheck = execute(provider, false);
+      const valid =
+        manifest.safeParse(s.graph).success &&
+        s.postcheck.passed &&
+        !s.graph.edges.some((e) => e.to === target) &&
+        s.prior.edges
+          .filter((e) => e.to === target)
+          .every((e) =>
+            s.graph.edges.some(
+              (n) => n.from === e.from && n.to === provider.id,
+            ),
+          );
+      if (!valid) {
+        s.graph = s.prior;
+        s.prior = null;
+        s.seal = null;
+        s.phase = "Blocked";
+        detail = "Final verification failed. Restored the pre-approval graph.";
+        break;
+      }
       s.receipt = s.seal;
       s.seal = null;
       s.phase = "Verified";
@@ -507,6 +662,26 @@ export async function advance(
     s.seal = null;
     s.phase = "Planning";
   }
+  if (request.type === "autopilot") {
+    s.pilot = {
+      started: version + 1,
+      live: request.live,
+      injectRelay: request.injectRelay,
+      active: true,
+    };
+  }
+  if (automated && s.pilot) {
+    if (
+      s.phase === "Failed" &&
+      !s.plans.some(
+        (p) => !p.reasons.length && !s.runs.some((r) => r.providerId === p.id),
+      )
+    ) {
+      s.phase = "Blocked";
+      detail += " No untested eligible alternative remains.";
+    }
+    s.pilot.active = ["Analyzing", "Planning", "Failed"].includes(s.phase);
+  }
   checkpoint(s.phase);
-  return { state: s, detail, mode, steps };
+  return { state: s, detail, mode, steps, event: cmd.type };
 }

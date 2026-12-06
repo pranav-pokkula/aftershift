@@ -49,6 +49,7 @@ test("judge traces, rehearses failure, verifies, rolls back, runs lab and resets
     page.getByText("Approved rehearsal-state migration to Relay Standard"),
   ).toBeVisible();
   await page.getByRole("button", { name: "Settings" }).click();
+  page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Reset workspace" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
 });

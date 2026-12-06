@@ -2,7 +2,14 @@ import { project } from "./projections";
 import { Pool, type PoolClient } from "pg";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { z } from "zod";
-import { command, advance, fresh, UserError, type State } from "./workflow";
+import {
+  command,
+  nextCommand,
+  advance,
+  fresh,
+  UserError,
+  type State,
+} from "./workflow";
 import { modelEnabled, modelLabel } from "./intelligence";
 import { billKey, totals } from "./billing";
 import { digest } from "./rehearsal";
@@ -142,7 +149,8 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
     if (await replay(c)) return { cached: await view(c, row) } as const;
     if (row.version !== input.version)
       throw new UserError("Stale workspace version. Refresh and retry.", 409);
-    const live = "live" in input.command && input.command.live === true;
+    const step = nextCommand(row.state, input.command);
+    const live = "live" in step && step.live === true;
     if (live && !modelEnabled())
       throw new UserError(
         "Live inference is unavailable. Choose deterministic execution.",
@@ -173,7 +181,7 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
       "UPDATE aftershift_workspaces SET version=$2,state=$3 WHERE id=$1",
       [row.id, version, out.state],
     );
-    await project(c, row.id, row.state, out.state, input.command.type, version);
+    await project(c, row.id, row.state, out.state, out.event, version);
     await c.query(
       `INSERT INTO aftershift_checkpoints SELECT $1,$2,x.ordinality-1,x.step->>'phase',(x.step->>'observedAt')::timestamptz FROM jsonb_array_elements($3) WITH ORDINALITY AS x(step,ordinality)`,
       [row.id, version, JSON.stringify(out.steps)],
@@ -186,7 +194,7 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
     ]);
     await c.query(
       "INSERT INTO aftershift_audit(workspace_id,version,event,detail,mode) VALUES($1,$2,$3,$4,$5)",
-      [row.id, version, input.command.type, out.detail, out.mode],
+      [row.id, version, out.event, out.detail, out.mode],
     );
     return view(c, { id: row.id, state: out.state, version });
   });

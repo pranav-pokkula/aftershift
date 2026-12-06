@@ -204,6 +204,7 @@ export function Inputs({
 }) {
   const [repo, R] = useState(""),
     [manifest, M] = useState(""),
+    [replace, setReplace] = useState(false),
     [csv, C] = useState(""),
     [err, E] = useState("");
   async function load(file: File | undefined, fn: (s: string) => void) {
@@ -252,9 +253,17 @@ export function Inputs({
           </a>
         </header>
         <p>
-          Importing replaces this workspace’s atlas and supersedes its current
-          plan.
+          Import adds applications by their declared IDs. Matching records are
+          deduplicated. Resolve conflicting records before merging.
         </p>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={replace}
+            onChange={(e) => setReplace(e.target.checked)}
+          />
+          Replace entire atlas
+        </label>
         <label>
           Manifest file
           <input
@@ -272,7 +281,13 @@ export function Inputs({
             try {
               const graph = JSON.parse(manifest);
               E("");
-              void send({ type: "manifest", graph });
+              if (
+                !replace ||
+                window.confirm(
+                  "Replace all applications and evidence in this atlas?",
+                )
+              )
+                void send({ type: "manifest", graph, replace });
             } catch {
               E("Invalid JSON. Check quotes, brackets and commas.");
             }

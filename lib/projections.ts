@@ -38,6 +38,7 @@ export async function project(
               seal: s.receipt,
               plan: s.plans,
               prior: s.prior,
+              verification: s.postcheck,
               run: s.runs.at(-1),
             }
           : event === "evaluation"
@@ -86,7 +87,7 @@ export async function project(
       [id, version, JSON.stringify(r.results)],
     );
   }
-  if (event === "approve")
+  if (event === "approve" && s.receipt)
     await c.query(
       "INSERT INTO aftershift_approvals(workspace_id,seal,version) VALUES($1,$2,$3)",
       [id, s.receipt, version],

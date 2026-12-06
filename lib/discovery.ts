@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { Graph } from "./manifest";
 const repoPattern =
@@ -89,10 +90,13 @@ export async function discover(input: string, fetcher = fetch) {
       .find((e) => e.path === "providers.ts");
     if (providers) entries.push({ ...providers, path: "src/providers.ts" });
   }
+  const scope =
+    "repo-" +
+    createHash("sha256").update(repo.toLowerCase()).digest("hex").slice(0, 20);
   const graph: Graph = {
     schemaVersion: 1,
     organization: repo,
-    nodes: [{ id: "imported-app", name: repo, kind: "application" }],
+    nodes: [{ id: scope, name: repo, kind: "application" }],
     edges: [],
   };
   const sources: {
@@ -156,12 +160,12 @@ export async function discover(input: string, fetcher = fetch) {
                 "(?:from|require\\()\\s*[\"']" + escaped + "[\"']",
               ).test(content);
       if (!match) continue;
-      const id = name.toLowerCase();
+      const id = scope + "." + name.toLowerCase();
       sources.push({ file, excerpt: pkg, provider: id, commit });
       if (graph.nodes.some((n) => n.id === id)) continue;
       graph.nodes.push({ id, name, kind: "provider" });
       graph.edges.push({
-        from: "imported-app",
+        from: scope,
         to: id,
         status: "detected",
         source: repo + "@" + commit + " · " + file + " · " + pkg,

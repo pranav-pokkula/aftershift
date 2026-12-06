@@ -203,3 +203,85 @@ test("formatted quotas and bounded excerpts preserve critical facts", async () =
     ).ambiguities.length,
   );
 });
+test("Autopilot checkpoints survive serialization, reject model errors, stop for approval and reverify", async () => {
+  let s = fresh("demo"),
+    v = 0;
+  const initial = digest(s.graph);
+  const apply = async (c: unknown) => {
+    s = (await advance(JSON.parse(JSON.stringify(s)), command.parse(c), v++))
+      .state;
+  };
+  await apply({ type: "autopilot", text: scenarios[0].notice, live: "replay" });
+  assert.match(s.telemetry[0].validation, /rejected/i);
+  assert.deepEqual(s.facts?.ambiguities, []);
+  while (s.pilot?.active) await apply({ type: "continue" });
+  assert.deepEqual(
+    s.runs.map((r) => [r.providerId, r.passed]),
+    [
+      ["meridian-v2", false],
+      ["relay-v2", true],
+    ],
+  );
+  assert.equal(digest(s.graph), initial);
+  await assert.rejects(advance(s, command.parse({ type: "continue" }), v));
+  await apply({ type: "approve", seal: s.seal });
+  assert.equal(s.postcheck?.passed, true);
+  assert.notEqual(digest(s.graph), initial);
+  await apply({ type: "rollback" });
+  assert.equal(digest(s.graph), initial);
+});
+test("Autopilot cancellation, missing evidence and exhausted eligible adapters are terminal", async () => {
+  const start = (text: string) =>
+    advance(fresh("demo"), command.parse({ type: "autopilot", text }), 0);
+  const unclear = await start("Aster Route v1 might retire next year.");
+  assert.equal(unclear.state.phase, "Blocked");
+  assert.equal(unclear.state.pilot?.active, false);
+  const opened = await start(scenarios[0].notice);
+  const cancelled = await advance(
+    opened.state,
+    command.parse({ type: "cancel" }),
+    1,
+  );
+  await assert.rejects(
+    advance(cancelled.state, command.parse({ type: "continue" }), 2),
+  );
+  const state = fresh("demo");
+  state.budget = 8000;
+  let s = (
+    await advance(
+      state,
+      command.parse({
+        type: "autopilot",
+        text: scenarios[0].notice,
+        injectRelay: true,
+      }),
+      0,
+    )
+  ).state;
+  for (let i = 1; s.pilot?.active && i < 8; i++)
+    s = (await advance(s, command.parse({ type: "continue" }), i)).state;
+  assert.equal(s.phase, "Blocked");
+  assert.equal(s.seal, null);
+  assert.deepEqual(s.graph, state.graph);
+});
+test("manifest merge deduplicates explicit identities and rejects conflicts without mutating evidence", async () => {
+  const s = fresh("demo");
+  const graph = {
+    ...s.graph,
+    nodes: [{ id: "second", name: "Second", kind: "application" }],
+    edges: [],
+  };
+  const merged = (
+    await advance(s, command.parse({ type: "manifest", graph }), 0)
+  ).state;
+  const again = (
+    await advance(merged, command.parse({ type: "manifest", graph }), 1)
+  ).state;
+  assert.equal(again.graph.nodes.length, s.graph.nodes.length + 1);
+  assert.deepEqual(again.graph.edges, s.graph.edges);
+  graph.nodes[0].name = "Conflicting";
+  await assert.rejects(
+    advance(again, command.parse({ type: "manifest", graph }), 2),
+    /Conflicting node/,
+  );
+});
