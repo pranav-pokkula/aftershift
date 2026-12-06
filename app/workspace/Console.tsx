@@ -3,7 +3,8 @@ import { useEffect, useState, useRef } from "react";
 import type { View } from "../../lib/store";
 import type { State } from "../../lib/workflow";
 import { trace } from "../../lib/manifest";
-import { scenarios, catalog } from "../../lib/catalog";
+import { scenarios, catalog, origin } from "../../lib/catalog";
+import { Comparison } from "./Comparison";
 import { Autopilot } from "./Autopilot";
 import { Atlas } from "./Atlas";
 import { Inputs, type Send } from "./Inputs";
@@ -56,6 +57,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     [budget, U] = useState(""),
     [live, L] = useState<boolean | "replay">(false),
     [inject, I] = useState(false),
+    [injectFinal, setInjectFinal] = useState(false),
     [organization, O] = useState(""),
     [portfolio, P] = useState("Studio"),
     [light, H] = useState(false);
@@ -164,15 +166,28 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     run = s.runs.at(-1),
     apps = s.graph.nodes.filter((n) => n.kind === "application"),
     name = (id: string) => s.graph.nodes.find((n) => n.id === id)?.name ?? id;
-  const sourceText =
-    notice || s.source || (kind === "demo" ? scenario.notice : "");
+  const overviewTarget =
+    s.phase === "Verified"
+      ? null
+      : (target ?? (kind === "demo" ? origin : null));
+  const overviewPaths = overviewTarget ? trace(s.graph, overviewTarget) : [];
+  const atRisk = apps.filter((a) => overviewPaths.some((p) => p.node === a.id));
+  const missingContracts = s.graph.nodes.filter(
+    (n) => n.kind === "capability" && !n.contract,
+  );
+  const pendingLinks = s.graph.edges.filter((e) =>
+    ["unverified", "stale", "conflicting"].includes(e.status),
+  );
+  const sourceText = notice || (kind === "demo" ? scenario.notice : s.source);
   const launch = async () => {
+    const featured = tab === "Overview" && kind === "demo";
     if (
       await send({
         type: "autopilot",
-        text: sourceText,
-        live,
+        text: featured ? scenario.notice : sourceText,
+        live: featured ? "replay" : live,
         injectRelay: inject,
+        injectFinal,
       })
     )
       nav("Autopilot");
@@ -299,7 +314,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
         <fieldset disabled={busy} className="body-fields">
           {tab === "Overview" && (
             <>
-              <section className="panel pilot-intro">
+              <section className="panel feature pilot-intro">
                 <div>
                   <small>
                     {kind === "demo"
@@ -316,23 +331,47 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                       ? scenario.notice
                       : "Add application dependencies and a source notice to trace the impact."}
                   </p>
+                  {!!atRisk.length && (
+                    <p className="impact-line">
+                      Affected · {atRisk.map((a) => a.name).join(" and ")}
+                    </p>
+                  )}
                 </div>
-                {s.pilot ? (
-                  <button className="primary" onClick={() => nav("Autopilot")}>
-                    Open investigation
-                  </button>
-                ) : kind === "demo" ? (
-                  <button className="primary" onClick={launch}>
-                    Run Autopilot
-                  </button>
-                ) : (
-                  <button
-                    className="primary"
-                    onClick={() => nav(apps.length ? "Changes" : "Connections")}
-                  >
-                    {apps.length ? "Add a notice" : "Add first application"}
-                  </button>
-                )}
+                <div className="pilot-actions">
+                  <small>
+                    {s.source
+                      ? s.phase + " · " + s.facts?.kind
+                      : kind === "demo"
+                        ? "Recorded Qwen · executable simulated adapters"
+                        : ""}
+                  </small>
+                  {s.pilot ? (
+                    <button
+                      className="primary"
+                      onClick={() => nav("Autopilot")}
+                    >
+                      Open investigation
+                    </button>
+                  ) : kind === "demo" ? (
+                    <button className="primary" onClick={launch}>
+                      Run Autopilot
+                    </button>
+                  ) : (
+                    <button
+                      className="primary"
+                      onClick={() =>
+                        nav(apps.length ? "Changes" : "Connections")
+                      }
+                    >
+                      {apps.length ? "Add a notice" : "Add first application"}
+                    </button>
+                  )}
+                  {apps.length > 0 && (
+                    <button onClick={() => nav("Changes")}>
+                      Inspect change
+                    </button>
+                  )}
+                </div>
               </section>
               <div className="stats">
                 {[
@@ -361,39 +400,36 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                   </div>
                 ))}
               </div>
-              <Atlas
-                graph={s.graph}
-                target={s.phase === "Verified" ? null : target}
-              />
-              <section className="panel feature">
-                <div>
-                  <small>
-                    {kind === "demo"
-                      ? "Featured scenario"
-                      : "Change intelligence"}
-                  </small>
-                  <h2>
-                    {kind === "demo"
-                      ? scenario.title
-                      : "Trace a vendor announcement"}
-                  </h2>
-                  <p>
-                    {s.source
-                      ? s.phase + " · " + s.facts?.kind
-                      : "Inspect the evidence and follow the dependency paths."}
-                  </p>
-                </div>
-                <button
-                  className="primary"
-                  onClick={() =>
-                    nav(!s.graph.nodes.length ? "Connections" : "Changes")
-                  }
-                >
-                  {!s.graph.nodes.length
-                    ? "Import an application"
-                    : "Inspect change"}
-                </button>
-              </section>
+              <Atlas graph={s.graph} target={overviewTarget} />
+              {(missingContracts.length > 0 || pendingLinks.length > 0) && (
+                <section className="panel">
+                  <header>
+                    <h2>Evidence to review</h2>
+                    <button onClick={() => nav("Applications")}>
+                      Inspect applications
+                    </button>
+                  </header>
+                  {!!missingContracts.length && (
+                    <p>
+                      {missingContracts.map((n) => n.name).join(", ")}
+                      <small>
+                        Missing a behavioral contract. Supply the capability
+                        requirements in a reviewed manifest before rehearsing a
+                        replacement.
+                      </small>
+                    </p>
+                  )}
+                  {!!pendingLinks.length && (
+                    <p>
+                      {pendingLinks.length} uncertain dependencies
+                      <small>
+                        Review the evidence and confirm or remove each
+                        relationship to resolve its impact.
+                      </small>
+                    </p>
+                  )}
+                </section>
+              )}
               <section className="panel">
                 <header>
                   <h2>Known expenditure</h2>
@@ -558,6 +594,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                         ) {
                           N("");
                           I(false);
+                          setInjectFinal(false);
                         }
                       }}
                     >
@@ -594,6 +631,27 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                     }}
                   />
                 </label>
+                {kind === "demo" && (
+                  <details>
+                    <summary>Controlled simulation faults</summary>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={inject}
+                        onChange={(e) => I(e.target.checked)}
+                      />
+                      Malformed Relay login response
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={injectFinal}
+                        onChange={(e) => setInjectFinal(e.target.checked)}
+                      />
+                      Malformed response after approval
+                    </label>
+                  </details>
+                )}
                 {mode}
                 <button className="primary" onClick={launch}>
                   Run Autopilot
@@ -873,6 +931,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
                     ) {
                       N("");
                       I(false);
+                      setInjectFinal(false);
                       nav("Overview");
                     }
                   }}
@@ -902,37 +961,40 @@ export default function Console({ kind }: { kind: State["kind"] }) {
           )}
           {tab === "Audit trail" && audit}
           {tab === "Evaluation lab" && (
-            <section className="panel">
-              <small>Deterministic evaluation</small>
-              <h2>Run the reference suite</h2>
-              <p>
-                Compare traversal, schema validation, constraints, provider
-                outputs and grounded interpretation against labeled fixtures.
-              </p>
-              <button
-                className="primary"
-                onClick={() => void send({ type: "evaluation" })}
-              >
-                Run evaluation
-              </button>
-              {s.evaluation && (
-                <h3>
-                  {s.evaluation.passed} of {s.evaluation.total} passed ·{" "}
-                  {s.evaluation.durationMs.toFixed(2)} ms
-                </h3>
-              )}
-              <p>
-                <a href="/evaluation/results.json">
-                  Inspect published cases and measurements
-                </a>
-              </p>
-              <small>
-                Three Qwen model comparisons used local inference.{" "}
-                <a href="/evaluation/model-results.json">
-                  Inspect model outputs
-                </a>
-              </small>
-            </section>
+            <>
+              <Comparison />
+              <section className="panel">
+                <small>Deterministic evaluation</small>
+                <h2>Run the reference suite</h2>
+                <p>
+                  Compare traversal, schema validation, constraints, provider
+                  outputs and grounded interpretation against labeled fixtures.
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => void send({ type: "evaluation" })}
+                >
+                  Run evaluation
+                </button>
+                {s.evaluation && (
+                  <h3>
+                    {s.evaluation.passed} of {s.evaluation.total} passed ·{" "}
+                    {s.evaluation.durationMs.toFixed(2)} ms
+                  </h3>
+                )}
+                <p>
+                  <a href="/evaluation/results.json">
+                    Inspect published cases and measurements
+                  </a>
+                </p>
+                <small>
+                  Three Qwen model comparisons used local inference.{" "}
+                  <a href="/evaluation/model-results.json">
+                    Inspect model outputs
+                  </a>
+                </small>
+              </section>
+            </>
           )}
         </fieldset>
       </main>

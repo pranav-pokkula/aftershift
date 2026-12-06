@@ -1,0 +1,24 @@
+{
+  "origin": "https://aftershift-nine.vercel.app",
+  "mode": "manual-deterministic",
+  "runs": [
+    {
+      "openMs": 4153.41,
+      "clicksToRecommendation": 5,
+      "recommendationMs": 1039.9578330000004,
+      "throughRollbackMs": 1495.833541
+    },
+    {
+      "openMs": 658.5206249999992,
+      "clicksToRecommendation": 5,
+      "recommendationMs": 1024.8174580000014,
+      "throughRollbackMs": 1426.4770829999998
+    },
+    {
+      "openMs": 532.4290000000001,
+      "clicksToRecommendation": 5,
+      "recommendationMs": 991.2105839999986,
+      "throughRollbackMs": 1413.9260839999988
+    }
+  ]
+}

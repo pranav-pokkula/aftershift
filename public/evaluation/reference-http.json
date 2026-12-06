@@ -1,0 +1,385 @@
+[
+  {
+    "providerId": "relay-v2",
+    "contract": "routing.v1",
+    "adapter": "relay-v2.loopback.1",
+    "mode": "simulated",
+    "observedAt": "2026-12-06T03:23:52.413Z",
+    "durationMs": 140.00570799999997,
+    "results": [
+      {
+        "assertion": "Invoice routing",
+        "inputHash": "08cc58bb86c776220fd85c10114ac32648b5aafaf0e3c3ec936dc3bb21eeae6e",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "billing",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Credential recovery",
+        "inputHash": "7120152eb19a85b6042cc980b47ab46121ae1847beb69c5884adc06a8f167e2a",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "access",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "General correspondence",
+        "inputHash": "7bef080db9565890fe94f98fbebf92c3250408c2d6aa472ab1c94f136f7dbcba",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "general",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Case-insensitive refund",
+        "inputHash": "24d86eaf0228a66f8aa323963e77b77011b22ee3517bac2888959180b1cf44f7",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "billing",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Invalid input normalization",
+        "inputHash": "b7bf0ba5b644dd7c80981fa6fcf6ea98f7ce58a77ea313232a71a6b15fb00125",
+        "observed": {
+          "status": 400,
+          "body": {
+            "error": "empty_input"
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Bounded rate-limit retry",
+        "inputHash": "c758846877b9ae7978d4e5fb2b4e80f127019c698a4890086b92d63fc86c02ad",
+        "observed": {
+          "first": {
+            "status": 429,
+            "body": {
+              "retryAfterMs": 50
+            }
+          },
+          "second": {
+            "status": 200,
+            "body": {
+              "route": "billing",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Timeout normalization",
+        "inputHash": "d631ed786ef7a9591e95055ef96b5a258512e598d0fcb1d64ed12c3d8161d042",
+        "observed": "timeout",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "transport": "loopback HTTP"
+  },
+  {
+    "providerId": "cedar-v3",
+    "contract": "routing.v1",
+    "adapter": "cedar-v3.loopback.1",
+    "mode": "simulated",
+    "observedAt": "2026-12-06T03:23:52.496Z",
+    "durationMs": 83.37558299999995,
+    "results": [
+      {
+        "assertion": "Invoice routing",
+        "inputHash": "08cc58bb86c776220fd85c10114ac32648b5aafaf0e3c3ec936dc3bb21eeae6e",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "billing",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Credential recovery",
+        "inputHash": "7120152eb19a85b6042cc980b47ab46121ae1847beb69c5884adc06a8f167e2a",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "access",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "General correspondence",
+        "inputHash": "7bef080db9565890fe94f98fbebf92c3250408c2d6aa472ab1c94f136f7dbcba",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "general",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Case-insensitive refund",
+        "inputHash": "24d86eaf0228a66f8aa323963e77b77011b22ee3517bac2888959180b1cf44f7",
+        "observed": {
+          "status": 200,
+          "body": {
+            "route": "billing",
+            "confidence": 0.88
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Invalid input normalization",
+        "inputHash": "b7bf0ba5b644dd7c80981fa6fcf6ea98f7ce58a77ea313232a71a6b15fb00125",
+        "observed": {
+          "status": 400,
+          "body": {
+            "error": "empty_input"
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Bounded rate-limit retry",
+        "inputHash": "c758846877b9ae7978d4e5fb2b4e80f127019c698a4890086b92d63fc86c02ad",
+        "observed": {
+          "first": {
+            "status": 429,
+            "body": {
+              "retryAfterMs": 50
+            }
+          },
+          "second": {
+            "status": 200,
+            "body": {
+              "route": "billing",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Timeout normalization",
+        "inputHash": "d631ed786ef7a9591e95055ef96b5a258512e598d0fcb1d64ed12c3d8161d042",
+        "observed": "timeout",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "transport": "loopback HTTP"
+  },
+  {
+    "providerId": "meridian-v2",
+    "contract": "routing.v1",
+    "adapter": "meridian-v2.loopback.1",
+    "mode": "simulated",
+    "observedAt": "2026-12-06T03:23:52.576Z",
+    "durationMs": 79.79700000000003,
+    "results": [
+      {
+        "assertion": "Invoice routing",
+        "inputHash": "08cc58bb86c776220fd85c10114ac32648b5aafaf0e3c3ec936dc3bb21eeae6e",
+        "observed": {
+          "status": 200,
+          "body": {
+            "result": {
+              "route": "billing",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Credential recovery",
+        "inputHash": "7120152eb19a85b6042cc980b47ab46121ae1847beb69c5884adc06a8f167e2a",
+        "observed": {
+          "status": 200,
+          "body": {
+            "result": {
+              "route": "access",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": false
+      },
+      {
+        "assertion": "General correspondence",
+        "inputHash": "7bef080db9565890fe94f98fbebf92c3250408c2d6aa472ab1c94f136f7dbcba",
+        "observed": {
+          "status": 200,
+          "body": {
+            "result": {
+              "route": "general",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Case-insensitive refund",
+        "inputHash": "24d86eaf0228a66f8aa323963e77b77011b22ee3517bac2888959180b1cf44f7",
+        "observed": {
+          "status": 200,
+          "body": {
+            "result": {
+              "route": "billing",
+              "confidence": 0.88
+            }
+          }
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Invalid input normalization",
+        "inputHash": "b7bf0ba5b644dd7c80981fa6fcf6ea98f7ce58a77ea313232a71a6b15fb00125",
+        "observed": {
+          "status": 400,
+          "body": {
+            "error": "empty_input"
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Bounded rate-limit retry",
+        "inputHash": "c758846877b9ae7978d4e5fb2b4e80f127019c698a4890086b92d63fc86c02ad",
+        "observed": {
+          "first": {
+            "status": 429,
+            "body": {
+              "retryAfterMs": 50
+            }
+          },
+          "second": {
+            "status": 200,
+            "body": {
+              "result": {
+                "route": "billing",
+                "confidence": 0.88
+              }
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Timeout normalization",
+        "inputHash": "d631ed786ef7a9591e95055ef96b5a258512e598d0fcb1d64ed12c3d8161d042",
+        "observed": "timeout",
+        "passed": true
+      }
+    ],
+    "passed": false,
+    "transport": "loopback HTTP"
+  },
+  {
+    "providerId": "bloom-v1",
+    "contract": "routing.v1",
+    "adapter": "bloom-v1.loopback.1",
+    "mode": "simulated",
+    "observedAt": "2026-12-06T03:23:52.658Z",
+    "durationMs": 81.24491599999999,
+    "results": [
+      {
+        "assertion": "Invoice routing",
+        "inputHash": "08cc58bb86c776220fd85c10114ac32648b5aafaf0e3c3ec936dc3bb21eeae6e",
+        "observed": {
+          "status": 200,
+          "body": "billing"
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Credential recovery",
+        "inputHash": "7120152eb19a85b6042cc980b47ab46121ae1847beb69c5884adc06a8f167e2a",
+        "observed": {
+          "status": 200,
+          "body": "access"
+        },
+        "passed": false
+      },
+      {
+        "assertion": "General correspondence",
+        "inputHash": "7bef080db9565890fe94f98fbebf92c3250408c2d6aa472ab1c94f136f7dbcba",
+        "observed": {
+          "status": 200,
+          "body": "general"
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Case-insensitive refund",
+        "inputHash": "24d86eaf0228a66f8aa323963e77b77011b22ee3517bac2888959180b1cf44f7",
+        "observed": {
+          "status": 200,
+          "body": "billing"
+        },
+        "passed": false
+      },
+      {
+        "assertion": "Invalid input normalization",
+        "inputHash": "b7bf0ba5b644dd7c80981fa6fcf6ea98f7ce58a77ea313232a71a6b15fb00125",
+        "observed": {
+          "status": 400,
+          "body": {
+            "error": "empty_input"
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Bounded rate-limit retry",
+        "inputHash": "c758846877b9ae7978d4e5fb2b4e80f127019c698a4890086b92d63fc86c02ad",
+        "observed": {
+          "first": {
+            "status": 429,
+            "body": {
+              "retryAfterMs": 50
+            }
+          },
+          "second": {
+            "status": 200,
+            "body": "billing"
+          }
+        },
+        "passed": true
+      },
+      {
+        "assertion": "Timeout normalization",
+        "inputHash": "d631ed786ef7a9591e95055ef96b5a258512e598d0fcb1d64ed12c3d8161d042",
+        "observed": "timeout",
+        "passed": true
+      }
+    ],
+    "passed": false,
+    "transport": "loopback HTTP"
+  }
+]

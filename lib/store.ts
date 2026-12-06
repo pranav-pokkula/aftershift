@@ -155,19 +155,73 @@ export async function mutate(token: string, input: z.infer<typeof envelope>) {
       throw new UserError(
         "Live inference is unavailable. Choose deterministic execution.",
       );
+    let modelLease: { key: string; owner: number } | null = null;
+    const hosted = live && modelLabel() === "Gemini";
+    const reserved = hosted ? 2 : live ? 1 : 0;
+    if (hosted) {
+      // Each slot outlives the route deadline. A terminated request cannot strand a slot.
+      for (const slot of [0, 1]) {
+        const key = hash("hosted-slot-" + slot);
+        const owner = (randomBytes(4).readUInt32BE(0) % 2147483646) + 1;
+        const lease = await c.query(
+          `INSERT INTO aftershift_admissions(bucket,expires_at,admissions) VALUES($1,now()+interval '35 seconds',$2)
+           ON CONFLICT(bucket) DO UPDATE SET expires_at=excluded.expires_at,admissions=excluded.admissions WHERE aftershift_admissions.expires_at<=now() RETURNING expires_at`,
+          [key, owner],
+        );
+        if (lease.rowCount) {
+          modelLease = { key, owner };
+          break;
+        }
+      }
+      if (!modelLease)
+        throw new UserError(
+          "Hosted inference busy. Retry this checkpoint.",
+          429,
+        );
+      // Admission happens before any outbound request. Windows are shared across instances.
+      for (const [bucket, seconds, max] of [
+        ["burst", 30, 4],
+        ["daily", 86400, 12],
+      ] as const) {
+        const allowed = await c.query(
+          `INSERT INTO aftershift_admissions(bucket,expires_at,admissions)
+           VALUES($1,now()+$2*interval '1 second',$3)
+           ON CONFLICT(bucket) DO UPDATE SET
+             admissions=CASE WHEN aftershift_admissions.expires_at<=now() THEN $3 ELSE aftershift_admissions.admissions+$3 END,
+             expires_at=CASE WHEN aftershift_admissions.expires_at<=now() THEN excluded.expires_at ELSE aftershift_admissions.expires_at END
+           WHERE aftershift_admissions.expires_at<=now() OR aftershift_admissions.admissions+$3<=$4 RETURNING bucket`,
+          [hash("model-window-" + bucket), seconds, reserved, max],
+        );
+        if (!allowed.rowCount)
+          throw new UserError(
+            "Shared live inference limit reached. Use deterministic execution or retry later.",
+            429,
+          );
+      }
+    }
     const quota = await c.query(
-      "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls<4) AND version<500 RETURNING id",
-      [row.id, live ? 1 : 0, live],
+      "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls+$2<=4) AND version<500 RETURNING id",
+      [row.id, reserved, live],
     );
     if (!quota.rowCount)
       throw new UserError(
         "Workspace request or inference quota reached. Try later or choose deterministic mode.",
         429,
       );
-    return { row } as const;
+    return { row, modelLease } as const;
   });
   if (snapshot.cached) return snapshot.cached;
-  const out = await advance(snapshot.row.state, input.command, input.version);
+  const out = await advance(
+    snapshot.row.state,
+    input.command,
+    input.version,
+  ).finally(async () => {
+    if (snapshot.modelLease)
+      await db().query(
+        "DELETE FROM aftershift_admissions WHERE bucket=$1 AND admissions=$2",
+        [snapshot.modelLease.key, snapshot.modelLease.owner],
+      );
+  });
   return transaction(async (c) => {
     const row = await owned(c, token, input.workspace);
     if (await replay(c)) return view(c, row);

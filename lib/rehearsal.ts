@@ -94,13 +94,17 @@ export function candidates(graph: Graph, target: string, budget: number) {
         (a.cents ?? Infinity) - (b.cents ?? Infinity),
     );
 }
-type Request = {
+export type AdapterRequest = {
   message: string;
   attempt: number;
   condition: "steady" | "busy" | "offline";
 };
-type Response = { status: number; body: unknown };
-function simulate(p: Provider, input: Request, inject: boolean): Response {
+export type AdapterResponse = { status: number; body: unknown };
+export function simulate(
+  p: Provider,
+  input: AdapterRequest,
+  inject: boolean,
+): AdapterResponse {
   if (input.condition === "offline") throw new Error("timeout");
   if (input.condition === "busy" && input.attempt === 1)
     return { status: 429, body: { retryAfterMs: 50 } };
@@ -146,14 +150,28 @@ const cases = [
     route: "billing",
   },
 ];
-export function execute(provider: Provider, inject: boolean) {
+type Observation = AdapterResponse | { error: string };
+type Result = {
+  assertion: string;
+  inputHash: string;
+  observed: unknown;
+  passed: boolean;
+};
+type Report = {
+  providerId: string;
+  contract: string;
+  adapter: string;
+  mode: "simulated";
+  observedAt: string;
+  durationMs: number;
+  results: Result[];
+  passed: boolean;
+};
+function* routingContract(
+  provider: Provider,
+): Generator<AdapterRequest, Report, Observation> {
   const start = performance.now();
-  const results: {
-    assertion: string;
-    inputHash: string;
-    observed: unknown;
-    passed: boolean;
-  }[] = [];
+  const results: Result[] = [];
   const record = (
     assertion: string,
     input: unknown,
@@ -161,12 +179,13 @@ export function execute(provider: Provider, inject: boolean) {
     passed: boolean,
   ) => results.push({ assertion, inputHash: digest(input), observed, passed });
   for (const c of cases) {
-    const req: Request = {
+    const req: AdapterRequest = {
       message: c.message,
       condition: "steady",
       attempt: 1,
     };
-    const out = simulate(provider, req, inject);
+    const observed = yield req;
+    const out = asResponse(observed);
     const body = out.body as Partial<{
       route: unknown;
       confidence: unknown;
@@ -174,7 +193,7 @@ export function execute(provider: Provider, inject: boolean) {
     record(
       c.name,
       req,
-      out,
+      observed,
       out.status === 200 &&
         body?.route === c.route &&
         typeof body.confidence === "number" &&
@@ -182,40 +201,42 @@ export function execute(provider: Provider, inject: boolean) {
         body.confidence <= 1,
     );
   }
-  const empty: Request = { message: " ", condition: "steady", attempt: 1 },
-    bad = simulate(provider, empty, inject);
+  const empty: AdapterRequest = {
+      message: " ",
+      condition: "steady",
+      attempt: 1,
+    },
+    bad = asResponse(yield empty);
   record(
     "Invalid input normalization",
     empty,
     bad,
     bad.status === 400 &&
-      (bad.body as { error?: string }).error === "empty_input",
+      (bad.body as { error?: string } | null)?.error === "empty_input",
   );
-  const busy: Request = { message: "invoice", condition: "busy", attempt: 1 },
-    first = simulate(provider, busy, inject);
+  const busy: AdapterRequest = {
+      message: "invoice",
+      condition: "busy",
+      attempt: 1,
+    },
+    first = asResponse(yield busy);
   const second =
-    first.status === 429
-      ? simulate(provider, { ...busy, attempt: 2 }, inject)
-      : null;
+    first.status === 429 ? asResponse(yield { ...busy, attempt: 2 }) : null;
   record(
     "Bounded rate-limit retry",
     busy,
     { first, second },
     first.status === 429 &&
-      (first.body as { retryAfterMs?: number }).retryAfterMs === 50 &&
+      (first.body as { retryAfterMs?: number } | null)?.retryAfterMs === 50 &&
       second?.status === 200,
   );
-  const offline: Request = {
+  const offline: AdapterRequest = {
     message: "invoice",
     condition: "offline",
     attempt: 1,
   };
-  let error = "none";
-  try {
-    simulate(provider, offline, inject);
-  } catch (e) {
-    error = e instanceof Error ? e.message : "unknown";
-  }
+  const outcome = yield offline;
+  const error = "error" in outcome ? outcome.error : "none";
   record("Timeout normalization", offline, error, error === "timeout");
   return {
     providerId: provider.id,
@@ -226,5 +247,49 @@ export function execute(provider: Provider, inject: boolean) {
     durationMs: performance.now() - start,
     results,
     passed: results.every((r) => r.passed),
+  };
+}
+
+function asResponse(observation: Observation): AdapterResponse {
+  return "error" in observation
+    ? { status: 0, body: observation }
+    : observation;
+}
+function failure(error: unknown) {
+  return { error: error instanceof Error ? error.message : "unknown" };
+}
+export function execute(provider: Provider, inject: boolean) {
+  const contract = routingContract(provider);
+  let step = contract.next();
+  while (!step.done) {
+    let observation: Observation;
+    try {
+      observation = simulate(provider, step.value, inject);
+    } catch (error) {
+      observation = failure(error);
+    }
+    step = contract.next(observation);
+  }
+  return step.value;
+}
+export async function executeService(
+  provider: Provider,
+  call: (input: AdapterRequest) => Promise<AdapterResponse>,
+) {
+  const contract = routingContract(provider);
+  let step = contract.next();
+  while (!step.done) {
+    let observation: Observation;
+    try {
+      observation = await call(step.value);
+    } catch (error) {
+      observation = failure(error);
+    }
+    step = contract.next(observation);
+  }
+  return {
+    ...step.value,
+    adapter: provider.id + ".loopback.1",
+    transport: "loopback HTTP",
   };
 }

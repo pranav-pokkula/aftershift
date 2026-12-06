@@ -1,0 +1,180 @@
+{
+  "scope": "Synthetic pinned GitHub responses; SDK evidence only",
+  "summary": {
+    "repositories": 8,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "criticalFound": 6,
+    "criticalExpected": 6
+  },
+  "rows": [
+    {
+      "name": "studio",
+      "files": {
+        "package.json": "{\"dependencies\":{\"openai\":\"1\",\"pg\":\"8\",\"stripe\":\"2\"}}"
+      },
+      "expected": [
+        "OpenAI",
+        "PostgreSQL",
+        "Stripe"
+      ],
+      "critical": [
+        "PostgreSQL"
+      ],
+      "observed": [
+        "OpenAI",
+        "Stripe",
+        "PostgreSQL"
+      ],
+      "latencyMs": 29.519375000000025,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    },
+    {
+      "name": "inference",
+      "files": {
+        "requirements.txt": "anthropic>=1\ngoogle-genai==1\nopenai-extra==1"
+      },
+      "expected": [
+        "Anthropic",
+        "Gemini"
+      ],
+      "critical": [
+        "Anthropic"
+      ],
+      "observed": [
+        "Anthropic",
+        "Gemini"
+      ],
+      "latencyMs": 2.6777079999999955,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    },
+    {
+      "name": "one-provider-two-files",
+      "files": {
+        "package.json": "{\"devDependencies\":{\"@sentry/nextjs\":\"10\"}}",
+        "package-lock.json": "{\"packages\":{\"node_modules/@sentry/nextjs\":{}}}"
+      },
+      "expected": [
+        "Sentry"
+      ],
+      "critical": [],
+      "observed": [
+        "Sentry"
+      ],
+      "latencyMs": 1.4219999999999686,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 0
+    },
+    {
+      "name": "transitive-sdk",
+      "files": {
+        "package-lock.json": "{\"packages\":{\"node_modules/@supabase/supabase-js\":{},\"node_modules/stripe-mock\":{}}}"
+      },
+      "expected": [
+        "Supabase"
+      ],
+      "critical": [
+        "Supabase"
+      ],
+      "observed": [
+        "Supabase"
+      ],
+      "latencyMs": 5.473082999999974,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    },
+    {
+      "name": "no-evidence",
+      "files": {
+        "README.md": "We are considering Stripe and OpenAI.",
+        "package.json": "{\"name\":\"stripe\",\"description\":\"openai\",\"dependencies\":{\"pg-tools\":\"2\"}}"
+      },
+      "expected": [],
+      "critical": [],
+      "observed": [],
+      "latencyMs": 1.5135829999999828,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 0
+    },
+    {
+      "name": "python-project",
+      "files": {
+        "pyproject.toml": "[project]\ndependencies = [\"openai>=1\",\"google-genai\"]"
+      },
+      "expected": [
+        "OpenAI",
+        "Gemini"
+      ],
+      "critical": [
+        "Gemini"
+      ],
+      "observed": [
+        "OpenAI",
+        "Gemini"
+      ],
+      "latencyMs": 0.43054100000000517,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    },
+    {
+      "name": "peer-dependencies",
+      "files": {
+        "package.json": "{\"peerDependencies\":{\"@anthropic-ai/sdk\":\"*\",\"@google/genai\":\"*\"}}"
+      },
+      "expected": [
+        "Anthropic",
+        "Gemini"
+      ],
+      "critical": [
+        "Gemini"
+      ],
+      "observed": [
+        "Anthropic",
+        "Gemini"
+      ],
+      "latencyMs": 0.36641700000001265,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    },
+    {
+      "name": "read-only-config",
+      "files": {
+        "next.config.mjs": "import sdk from '@sentry/nextjs';"
+      },
+      "expected": [
+        "Sentry"
+      ],
+      "critical": [
+        "Sentry"
+      ],
+      "observed": [
+        "Sentry"
+      ],
+      "latencyMs": 0.5337920000000054,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "criticalFound": 1
+    }
+  ]
+}

@@ -9,6 +9,16 @@ export function Atlas({
   target?: string | null;
 }) {
   const [selected, select] = useState("");
+  const [zoom, setZoom] = useState(1);
+  const pathNodes = new Set(activePath());
+  function activePath() {
+    return selected
+      ? [
+          selected,
+          ...trace(graph, selected, "upstream", true).map((p) => p.node),
+        ]
+      : [];
+  }
   const active = graph.nodes.find((n) => n.id === selected);
   const impacted = new Set(
     target ? trace(graph, target).map((p) => p.node) : [],
@@ -46,60 +56,86 @@ export function Atlas({
         </p>
       ) : (
         <>
-          <div className="atlas-cols">
-            <span>Applications</span>
-            <span>Capabilities</span>
-            <span>Providers</span>
-          </div>
-          <div className="map" style={{ height }}>
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
+          <div className="atlas-tools">
+            <button onClick={() => setZoom(1)} disabled={zoom === 1}>
+              Fit
+            </button>
+            <button
+              aria-label="Zoom in on atlas"
+              disabled={zoom >= 2}
+              onClick={() => setZoom((z) => z + 0.5)}
             >
-              {graph.edges.map((e) => {
-                const a = pos.get(e.from)!,
-                  b = pos.get(e.to)!;
-                const mid = (a.x + b.x) / 2;
-                return (
-                  <path
-                    key={e.from + e.to}
-                    d={`M ${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`}
-                    className={
-                      e.to === target || impacted.has(e.to) ? "disrupted" : ""
-                    }
-                  />
-                );
-              })}
-            </svg>
-            {graph.nodes.map((n) => {
-              const p = pos.get(n.id)!;
-              return (
-                <button
-                  key={n.id}
-                  aria-pressed={selected === n.id}
-                  onClick={() => select(n.id)}
-                  className={
-                    "map-node " +
-                    (n.id === target
-                      ? "disrupted"
-                      : impacted.has(n.id)
-                        ? "affected"
-                        : "")
-                  }
-                  style={{ left: p.x + "%", top: p.y + "%" }}
+              Zoom in
+            </button>
+          </div>
+          <div
+            className="atlas-scroll"
+            tabIndex={0}
+            aria-label="Scrollable dependency diagram"
+          >
+            <div className="atlas-canvas" style={{ width: zoom * 100 + "%" }}>
+              <div className="atlas-cols">
+                <span>Applications</span>
+                <span>Capabilities</span>
+                <span>Providers</span>
+              </div>
+              <div className="map" style={{ height }}>
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  <i>
-                    {n.kind === "application"
-                      ? "▦"
-                      : n.kind === "provider"
-                        ? "◇"
-                        : "⌁"}
-                  </i>
-                  <span>{n.name}</span>
-                </button>
-              );
-            })}
+                  {graph.edges.map((e) => {
+                    const a = pos.get(e.from)!,
+                      b = pos.get(e.to)!;
+                    const mid = (a.x + b.x) / 2;
+                    return (
+                      <path
+                        key={e.from + e.to}
+                        d={`M ${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`}
+                        className={
+                          pathNodes.has(e.from) && pathNodes.has(e.to)
+                            ? "selected-path"
+                            : e.to === target || impacted.has(e.to)
+                              ? "disrupted"
+                              : ""
+                        }
+                      />
+                    );
+                  })}
+                </svg>
+                {graph.nodes.map((n) => {
+                  const p = pos.get(n.id)!;
+                  return (
+                    <button
+                      key={n.id}
+                      aria-pressed={selected === n.id}
+                      onClick={() => select(n.id)}
+                      className={
+                        "map-node " +
+                        n.kind +
+                        " " +
+                        (n.id === target
+                          ? "disrupted"
+                          : impacted.has(n.id)
+                            ? "affected"
+                            : "")
+                      }
+                      style={{ left: p.x + "%", top: p.y + "%" }}
+                    >
+                      <i>
+                        {n.kind === "application"
+                          ? "▦"
+                          : n.kind === "provider"
+                            ? "◇"
+                            : "⌁"}
+                      </i>
+                      <span>{n.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
           {active && (
             <div className="inspector">

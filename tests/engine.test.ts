@@ -285,3 +285,44 @@ test("manifest merge deduplicates explicit identities and rejects conflicts with
     /Conflicting node/,
   );
 });
+test("failed post-approval verification restores all edges and emits no committed receipt", async () => {
+  let state = fresh("demo"),
+    version = 0;
+  const before = digest(state.graph);
+  const step = async (c: unknown) => {
+    state = (await advance(state, command.parse(c), version++)).state;
+  };
+  await step({
+    type: "autopilot",
+    text: scenarios[0].notice,
+    injectFinal: true,
+  });
+  while (state.pilot?.active) await step({ type: "continue" });
+  await step({ type: "approve", seal: state.seal });
+  assert.equal(state.phase, "Blocked");
+  assert.equal(state.postcheck?.passed, false);
+  assert.equal(state.receipt, null);
+  assert.equal(state.prior, null);
+  assert.equal(digest(state.graph), before);
+});
+test("resolves explicit versions while ambiguous accounts stay blocked", async () => {
+  const graph = fresh("demo").graph;
+  graph.nodes.push({
+    id: "second-version",
+    name: "Aster Route",
+    kind: "provider",
+    version: "v2",
+  });
+  const { identify } = await import("../lib/intelligence");
+  assert.equal(
+    identify("Aster Route v2 will retire.", graph).providerId,
+    "second-version",
+  );
+  graph.nodes.push({
+    id: "other-account",
+    name: "Aster Route",
+    kind: "provider",
+    version: "v2",
+  });
+  assert.equal(identify("Aster Route v2 will retire.", graph).providerId, null);
+});

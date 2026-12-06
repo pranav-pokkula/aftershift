@@ -1,8 +1,14 @@
-# Owner verification
+# Judge and owner verification
 
-1. Open the landing page in a fresh browser profile. Choose **Explore live demo**. Inspect a connection in the dependency atlas and expand the list on a narrow screen.
-2. In Changes, interpret the retirement notice. Trace Ticket triage and Inbox routing to Aster Route. Generate recovery plans and inspect Bloom's rejection.
-3. Rehearse Meridian Bridge. Inspect its nested observed payload and failed assertions. Try Relay with failure injection, then turn injection off and rehearse Relay again. Approve only after every required assertion passes. Reload, inspect the receipt and history, then roll back.
-4. Select the quota scenario. Its initial budget leads to abstention. Update the budget to USD 100 and replan. Rehearse Relay. Try the breaking-schema scenario with Meridian and compare the flat-output adapter.
-5. Create a customer workspace in a separate browser profile. Import the sample manifest and canonical CSV in Connections. Preview the same billing CSV again and inspect the duplicate count. Confirm dependencies under Applications. Paste the synthetic notice to exercise the shared engine on the imported graph.
-6. Run the Evaluation Lab and inspect the raw JSON. Reproduce the results locally using the README. Verify the disclosed model mode, URLs, gallery, film timing and captions. Confirm your actual contribution, student eligibility, team registration and all event-specific form answers before submission.
+1. Open the [judge workspace](https://aftershift-nine.vercel.app/workspace?start=demo) in a fresh private window. **Run Autopilot** starts the seeded investigation. The Qwen response is recorded. The contract runs now.
+2. Inspect the execution timeline and application paths. Folio Desk and Postbox depend on Aster Route. Ledger Lane uses Basin Store. Expand Meridian under **Candidate evidence** to inspect the nested response that failed the flat routing contract.
+3. Review Relay and select **Approve workspace change**. Check the repeated contract, two redirected dependencies and exported Continuity Receipt. Reload and select **Roll back workspace change**.
+4. Open **Evaluation lab**. Compare the cases for rules, Qwen alone and Autopilot. Run the 107-case reference suite. Inspect raw model, contract and cost evidence separately.
+5. For a blocked investigation, choose **Changes**, select quota reduction and run Autopilot at the initial budget. The budget or the source can be changed for a new investigation. Controls in Changes can inject a malformed response during rehearsal or final verification. **Settings** offers a confirmed workspace reset.
+6. Separately, open a fresh customer session, import the sample manifest, add another application, inspect its source and confirm its requirements. Supply billing evidence separately. An SDK alone cannot establish an account, subscription or spend.
+
+## Owner submission steps
+
+Confirm student status, age of majority, residence eligibility, Devpost registration, one team of at most four, and one project per participant. Check that core code, creative assets and prompts originated in the Dec 1–7 sprint. Review third-party credits and describe the actual AI assistance and human contributions. The public rules describe originality and disclosure. They do not specify an additional coding-assistant prohibition. The authenticated form is the owner's final check for event-specific fields. [Rules](https://zyrelyx-global-ai-hackathon.devpost.com/rules) · [Eligibility and rubric](https://zyrelyx-global-ai-hackathon.devpost.com/)
+
+Review the final local film with sound and captions. Upload to YouTube or Vimeo with public or unlisted visibility, paste the link into the prepared Devpost draft and open the video, repository and app while signed out. The organizer targets 2–4 minutes. Internal freeze is Sunday Dec 6 at 4 p.m. ET and submission target is 6 p.m. ET. The organizer deadline is midnight starting Monday Dec 7 Eastern. Submit personally and retain the Devpost confirmation. [Media checklist](https://zyrelyx-global-ai-hackathon.devpost.com/resources) · [Schedule](https://zyrelyx-global-ai-hackathon.devpost.com/details/dates)

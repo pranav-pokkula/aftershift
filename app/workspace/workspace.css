@@ -1,12 +1,12 @@
 .console,
 .initial {
-  --bg: #111713;
+  --bg: #111917;
   --sidebar: #111612;
-  --panel: #19201b;
+  --panel: #1c2924;
   --line: #354139;
-  --text: #f0ede1;
+  --text: #f4f3ec;
   --muted: #b1bcaf;
-  --good: #b2d7a3;
+  --good: #8dc5ac;
   --bad: #e99c8f;
   --field: #111813;
   box-sizing: border-box;
@@ -619,4 +619,74 @@
   border-radius: 4px;
   padding: 8px;
   margin-right: 8px;
+}
+.pilot-actions {
+  min-width: 190px;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pilot-actions small {
+  width: 100%;
+}
+.pilot-intro.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .pilot-intro.feature {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+.console .title h1 {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+.impact-line {
+  font-weight: 600;
+  color: var(--bad);
+}
+.atlas-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 8px 0;
+}
+.atlas-tools button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.atlas-scroll {
+  overflow-x: auto;
+}
+.atlas-canvas {
+  min-width: 500px;
+}
+.map path.selected-path {
+  stroke: var(--good);
+  stroke-width: 3;
+}
+.console .map-node.application {
+  border-radius: 3px;
+}
+.console .map-node.capability {
+  border-radius: 16px;
+}
+.console .map-node.provider {
+  border-radius: 3px;
+  border-style: double;
+  border-width: 3px;
+}
+@media (max-width: 700px) {
+  .atlas-canvas .map,
+  .atlas-canvas .atlas-cols {
+    display: flex;
+  }
+  .atlas-scroll {
+    max-width: 100%;
+  }
 }

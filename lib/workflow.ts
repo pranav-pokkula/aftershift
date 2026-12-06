@@ -33,6 +33,7 @@ export const command = z.discriminatedUnion("type", [
     text: z.string().trim().min(12).max(8000),
     live,
     injectRelay: z.boolean().default(false),
+    injectFinal: z.boolean().default(false),
   }),
   z.strictObject({ type: z.literal("continue") }),
   z.strictObject({
@@ -102,6 +103,7 @@ export type State = {
     started: number;
     live: Inference;
     injectRelay: boolean;
+    injectFinal?: boolean;
     active: boolean;
   };
   postcheck?: Run | null;
@@ -435,6 +437,10 @@ export async function advance(
         result.telemetry.validation =
           "Critical model facts rejected. Re-extracted from source with deterministic rules.";
       }
+      if (automated && s.facts.kind === "price")
+        s.facts.ambiguities.push(
+          "Confirm the new price, billing unit and current spend before recommending migration.",
+        );
       s.phase = s.facts.ambiguities.length ? "Blocked" : "Analyzing";
       s.telemetry = [result.telemetry];
       s.history = [
@@ -592,7 +598,7 @@ export async function advance(
           : e,
       );
       checkpoint("Verifying applied graph");
-      s.postcheck = execute(provider, false);
+      s.postcheck = execute(provider, !!s.pilot?.injectFinal);
       const valid =
         manifest.safeParse(s.graph).success &&
         s.postcheck.passed &&
@@ -667,6 +673,7 @@ export async function advance(
       started: version + 1,
       live: request.live,
       injectRelay: request.injectRelay,
+      injectFinal: request.injectFinal,
       active: true,
     };
   }

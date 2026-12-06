@@ -1,5 +1,7 @@
 # Evaluation evidence
 
+The launch-release comparison and separate confirmation experiment are documented in [Recovery decisions under controlled disruption](experiments.md). The historical three-scenario experiment below remains available for comparison.
+
 The deterministic suite compares 107 fixed expected outcomes against the engine, including 18 graph expectations, 13 manifest checks, 22 constraint checks, 40 observed adapter behaviors and 14 evidence checks. Five simulation runs include two passes and three deliberate failures. A failed behavioral rehearsal can represent a correct safety outcome. Assertions and fixture labels are in lib/evaluation.ts. Approval races and ownership checks run separately in the browser suite against PostgreSQL.
 
 ```sh
