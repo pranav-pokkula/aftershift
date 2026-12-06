@@ -1,0 +1,6 @@
+[
+ {"repo":"openai/openai-quickstart-node","commit":"6e6e03496440913a82ccba6f17c2f41caa948c58","expected":["OpenAI"],"critical":["OpenAI"],"basis":"Root package.json declares openai."},
+ {"repo":"vercel/nextjs-subscription-payments","commit":"bdd0813206e47e6b218d42f15a7976c8a0d3c3eb","expected":["Stripe","Supabase"],"critical":["Stripe","Supabase"],"basis":"Root package.json declares stripe and @supabase/supabase-js."},
+ {"repo":"google-gemini/live-api-web-console","commit":"0a4542fe0e39d07956ea7af5de45d7c81fde8960","expected":["Gemini"],"critical":["Gemini"],"basis":"Root package.json declares @google/genai."},
+ {"repo":"openai/openai-realtime-console","commit":"ab8b8f5852b47ec1b9ef73bf566851d0eeafddbb","expected":[],"critical":[],"basis":"Root package.json declares no supported SDK. An OpenAI application may use HTTP directly."}
+]
