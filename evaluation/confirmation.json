@@ -1,0 +1,18 @@
+[
+ ["withdrawal","Release engineering confirms the withdrawal of Aster Route v1 on 2028-06-30.",12000,"standard",["relay-v2","cedar-v3"]],
+ ["end-of-service","End of service for Aster Route v1 takes effect after the support window closes.",8500,"standard",["relay-v2"]],
+ ["deprecated-only","Aster Route v1 is deprecated. Existing workloads continue to receive support.",12000,"standard",[]],
+ ["long-conditional","If the replacement passes testing, Aster Route v1 will retire in October.",12000,"standard",[]],
+ ["no-longer-available","Aster Route v1 will no longer be available after the maintenance period.",12000,"relay-malformed",["cedar-v3"]],
+ ["single-schema","Effective immediately, Aster Route v1 uses a new response schema for every request.",5000,"single",["relay-v2"]],
+ ["regional-small-budget","The response format of Aster Route v1 is changing.",30000,"high-demand",[]],
+ ["high-quota-impact","Aster Route v1 retires following this release.",39000,"high-demand",["cedar-v3"]],
+ ["contract-gap","The retirement of Aster Route v1 affects all endpoints.",40000,"contractless",[]],
+ ["version-review","Aster Route v2 will retire in August.",20000,"standard",[]],
+ ["quota-above-demand","The new monthly quota on Aster Route v1 is 100000 requests.",18000,"standard",[]],
+ ["quota-below-demand","Aster Route v1 sets a new monthly quota of 60000 requests.",7800,"standard",["relay-v2"]],
+ ["budget-fault","Aster Route v1 will retire on 2028-04-12.",8100,"relay-malformed",[]],
+ ["date-conflict","Aster Route v1 retires on 2028-02-01. The same bulletin sets retirement on 2028-02-10.",12000,"standard",[]],
+ ["shared-recovery","The response format will change for Aster Route v1.",6500,"shared",["relay-v2","cedar-v3"]],
+ ["tentative-sunset","Aster Route v1 retirement is under consideration.",12000,"standard",[]]
+]
