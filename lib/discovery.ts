@@ -19,6 +19,15 @@ async function read(path: string, signal: AbortSignal, fetcher: typeof fetch) {
     headers: {
       Accept: "application/vnd.github+json",
       "User-Agent": "AFTERSHIFT-discovery",
+      ...(process.env.GITHUB_ACTIONS === "true" &&
+      !process.env.VERCEL &&
+      process.env.GITHUB_REPOSITORY &&
+      process.env.AFTERSHIFT_CI_READ_TOKEN &&
+      path
+        .toLowerCase()
+        .startsWith(process.env.GITHUB_REPOSITORY.toLowerCase() + "/")
+        ? { Authorization: "Bearer " + process.env.AFTERSHIFT_CI_READ_TOKEN }
+        : {}),
     },
   });
   if (!res.ok)

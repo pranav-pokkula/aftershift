@@ -27,3 +27,5 @@ jobs:
       - run: npm run verify
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+        env:
+          AFTERSHIFT_CI_READ_TOKEN: ${{ github.token }}
