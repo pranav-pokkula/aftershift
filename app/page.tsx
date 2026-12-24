@@ -3,7 +3,7 @@
 import { useState } from "react";
 import "./landing.css";
 
-const demo = "/workspace?start=demo";
+const demo = "/workspace?start=compiler";
 const customer = "/workspace?start=customer";
 const stages = [
   {

@@ -1,6 +1,6 @@
 import { project } from "./projections";
 import type { PoolClient } from "pg";
-import { db, transaction } from "./postgres";
+import { db, transaction, retryStorage } from "./postgres";
 import { quotaContext } from "./model-quota";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { z } from "zod";
@@ -67,35 +67,59 @@ async function owned(c: PoolClient, ownerHash: string, id?: string) {
   return result.rows[0];
 }
 export async function getView(token: string, id?: string) {
-  return transaction(async (c) => view(c, await owned(c, hash(token), id)));
+  return retryStorage(() =>
+    transaction(async (c) => view(c, await owned(c, hash(token), id))),
+  );
 }
-export async function openSession(kind: State["kind"], network: string) {
-  const token = randomBytes(32).toString("hex"),
+export async function openSession(
+  kind: State["kind"],
+  network: string,
+  requestId?: string,
+) {
+  const token = requestId
+      ? hash("opening/v1/" + kind + "/" + requestId)
+      : randomBytes(32).toString("hex"),
     id = randomUUID(),
     state = fresh(kind);
-  const result = await transaction(async (c) => {
-    await c.query("DELETE FROM aftershift_workspaces WHERE expires_at<now()");
-    await c.query("DELETE FROM aftershift_admissions WHERE expires_at<now()");
-    const admitted = await c.query(
-      "INSERT INTO aftershift_admissions VALUES ($1,now()+interval '1 hour',1) ON CONFLICT(bucket) DO UPDATE SET admissions=aftershift_admissions.admissions+1 WHERE aftershift_admissions.admissions<40 RETURNING admissions",
-      [hash("admit:" + network)],
-    );
-    if (!admitted.rowCount)
-      throw new UserError(
-        "Session creation limit reached. Try again in one hour.",
-        429,
+  const result = await retryStorage(() =>
+    transaction(async (c) => {
+      await c.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+        hash(token),
+      ]);
+      const existing = await c.query<RecordRow>(
+        "SELECT id,state,version FROM aftershift_workspaces WHERE session_hash=$1 AND expires_at>now()",
+        [hash(token)],
       );
-    await c.query(
-      "INSERT INTO aftershift_workspaces(id,session_hash,expires_at,version,state) VALUES($1,$2,now()+interval '24 hours',0,$3)",
-      [id, hash(token), state],
-    );
-    await project(c, id, null, state, "open", 0);
-    await c.query(
-      "INSERT INTO aftershift_audit(workspace_id,version,event,detail,mode) VALUES($1,0,$2,$3,$4)",
-      [id, "open", "Created isolated " + kind + " workspace.", "deterministic"],
-    );
-    return view(c, { id, state, version: 0 });
-  });
+      if (existing.rowCount) return view(c, existing.rows[0]);
+
+      await c.query("DELETE FROM aftershift_workspaces WHERE expires_at<now()");
+      await c.query("DELETE FROM aftershift_admissions WHERE expires_at<now()");
+      const admitted = await c.query(
+        "INSERT INTO aftershift_admissions VALUES ($1,now()+interval '1 hour',1) ON CONFLICT(bucket) DO UPDATE SET admissions=aftershift_admissions.admissions+1 WHERE aftershift_admissions.admissions<40 RETURNING admissions",
+        [hash("admit:" + network)],
+      );
+      if (!admitted.rowCount)
+        throw new UserError(
+          "Session creation limit reached. Try again in one hour.",
+          429,
+        );
+      await c.query(
+        "INSERT INTO aftershift_workspaces(id,session_hash,expires_at,version,state) VALUES($1,$2,now()+interval '24 hours',0,$3)",
+        [id, hash(token), state],
+      );
+      await project(c, id, null, state, "open", 0);
+      await c.query(
+        "INSERT INTO aftershift_audit(workspace_id,version,event,detail,mode) VALUES($1,0,$2,$3,$4)",
+        [
+          id,
+          "open",
+          "Created isolated " + kind + " workspace.",
+          "deterministic",
+        ],
+      );
+      return view(c, { id, state, version: 0 });
+    }),
+  );
   return { token, result };
 }
 export async function removeSession(token: string, id: string) {
@@ -204,7 +228,13 @@ async function mutateOwned(
           : "lab",
       },
       () =>
-        advance(snapshot.row.state, input.command, input.version, modelLimit),
+        advance(
+          snapshot.row.state,
+          input.command,
+          input.version,
+          modelLimit,
+          digest(input.workspace),
+        ),
     )
     .finally(async () => {
       if (snapshot.modelLease)

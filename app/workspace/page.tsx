@@ -5,5 +5,10 @@ export default async function Workspace({
   searchParams: Promise<{ start?: string }>;
 }) {
   const { start } = await searchParams;
-  return <Console kind={start === "customer" ? "customer" : "demo"} />;
+  return (
+    <Console
+      compiler={start === "compiler"}
+      kind={start === "customer" ? "customer" : "demo"}
+    />
+  );
 }

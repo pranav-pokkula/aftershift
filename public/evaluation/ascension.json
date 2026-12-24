@@ -1,0 +1,6306 @@
+[
+  {
+    "id": "stripe",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 3.3161660000000097
+  },
+  {
+    "id": "stripe",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 1461,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 1462.215208
+  },
+  {
+    "id": "stripe",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "ms": 0.762958000000026
+  },
+  {
+    "id": "stripe",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 806,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 807.292375
+  },
+  {
+    "id": "stripe",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 813,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "ms": 813.4129170000001
+  },
+  {
+    "id": "stripe",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 816,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "ms": 815.8130840000003
+  },
+  {
+    "id": "text",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.5510000000003856
+  },
+  {
+    "id": "text",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 979,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 980.1907920000003
+  },
+  {
+    "id": "text",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 0.5287080000007336
+  },
+  {
+    "id": "text",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 790,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 790.7278749999996
+  },
+  {
+    "id": "text",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 835,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 835.2708750000002
+  },
+  {
+    "id": "text",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 824,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 824.2347910000008
+  },
+  {
+    "id": "address",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.4592499999998836
+  },
+  {
+    "id": "address",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 884,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 885.3367500000013
+  },
+  {
+    "id": "address",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "ms": 0.3639579999999114
+  },
+  {
+    "id": "address",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 775,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 775.3655420000014
+  },
+  {
+    "id": "address",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 798,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "ms": 798.6589170000007
+  },
+  {
+    "id": "address",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 734,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "ms": 734.3238330000004
+  },
+  {
+    "id": "rank",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.5607079999990674
+  },
+  {
+    "id": "rank",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 903,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 903.1840420000008
+  },
+  {
+    "id": "rank",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "ms": 0.1836250000014843
+  },
+  {
+    "id": "rank",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 847,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 847.3513329999987
+  },
+  {
+    "id": "rank",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 816,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "ms": 816.1612920000007
+  },
+  {
+    "id": "rank",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 778,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "ms": 779.0128339999992
+  },
+  {
+    "id": "cursor",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.2993749999986903
+  },
+  {
+    "id": "cursor",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 866,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 865.9350830000003
+  },
+  {
+    "id": "cursor",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "ms": 0.16329100000075414
+  },
+  {
+    "id": "cursor",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 728,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 728.6942500000005
+  },
+  {
+    "id": "cursor",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 738,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "ms": 737.8597910000008
+  },
+  {
+    "id": "cursor",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 735,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "ms": 736.106416999999
+  },
+  {
+    "id": "mobile",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.2038330000032147
+  },
+  {
+    "id": "mobile",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 918,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 918.7572079999991
+  },
+  {
+    "id": "mobile",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "ms": 0.21199999999953434
+  },
+  {
+    "id": "mobile",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 755,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 754.5444580000003
+  },
+  {
+    "id": "mobile",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 750,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "ms": 750.0593750000007
+  },
+  {
+    "id": "mobile",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 779,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "ms": 779.6575000000012
+  },
+  {
+    "id": "privacy",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.10900000000037835
+  },
+  {
+    "id": "privacy",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 1458,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 1489.1475830000018
+  },
+  {
+    "id": "privacy",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.18420900000273832
+  },
+  {
+    "id": "privacy",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 827,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 827.5594170000004
+  },
+  {
+    "id": "privacy",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 776,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 775.5986249999987
+  },
+  {
+    "id": "privacy",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 756,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 756.1629580000008
+  },
+  {
+    "id": "upload",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.08895900000061374
+  },
+  {
+    "id": "upload",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 882,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 881.4431670000013
+  },
+  {
+    "id": "upload",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.08570800000234158
+  },
+  {
+    "id": "upload",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 745,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 745.5620000000017
+  },
+  {
+    "id": "upload",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 735,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 735.5857499999984
+  },
+  {
+    "id": "upload",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 734,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 734.533790999998
+  },
+  {
+    "id": "pressure",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.12612500000250293
+  },
+  {
+    "id": "pressure",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 828,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 828.3697090000023
+  },
+  {
+    "id": "pressure",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "ms": 0.1647499999999127
+  },
+  {
+    "id": "pressure",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 746,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 745.3282919999983
+  },
+  {
+    "id": "pressure",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 718,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "ms": 717.9369579999984
+  },
+  {
+    "id": "pressure",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 708,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "ms": 708.2694580000025
+  },
+  {
+    "id": "conflict",
+    "arm": "A",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.078125
+  },
+  {
+    "id": "conflict",
+    "arm": "B",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 826,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 92
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 825.552083999999
+  },
+  {
+    "id": "conflict",
+    "arm": "C",
+    "repeat": 1,
+    "calls": [],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 0.0895829999972193
+  },
+  {
+    "id": "conflict",
+    "arm": "D",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 717,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 716.5245839999989
+  },
+  {
+    "id": "conflict",
+    "arm": "E",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 715,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 714.9277920000022
+  },
+  {
+    "id": "conflict",
+    "arm": "F",
+    "repeat": 1,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 714,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 714.7327080000032
+  },
+  {
+    "id": "stripe",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 750,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 753.5896670000002
+  },
+  {
+    "id": "stripe",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 764,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 764.2372499999983
+  },
+  {
+    "id": "stripe",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 790,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "ms": 790.2267500000016
+  },
+  {
+    "id": "stripe",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 737,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 214,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 213
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "latest_charge"
+      ],
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "ms": 737.7177089999968
+  },
+  {
+    "id": "text",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 766,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 766.827959000002
+  },
+  {
+    "id": "text",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 760,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 761.2879170000015
+  },
+  {
+    "id": "text",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 1215,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 1214.909166999998
+  },
+  {
+    "id": "text",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 989,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 200,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 199
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "textQuery",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "ms": 989.648457999996
+  },
+  {
+    "id": "address",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 715,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 715.2095409999965
+  },
+  {
+    "id": "address",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 709,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 708.8703329999989
+  },
+  {
+    "id": "address",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 725,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "ms": 726.0081659999996
+  },
+  {
+    "id": "address",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 799,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 195,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "formattedAddress"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "ms": 799.7312500000044
+  },
+  {
+    "id": "rank",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 838,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 838.5325000000012
+  },
+  {
+    "id": "rank",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 805,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 804.5324589999946
+  },
+  {
+    "id": "rank",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 774,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "ms": 774.7348340000026
+  },
+  {
+    "id": "rank",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 851,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 202,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 201
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "rankPreference",
+        "places.0.id"
+      ],
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "ms": 851.3951250000027
+  },
+  {
+    "id": "cursor",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 784,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 784.1323330000014
+  },
+  {
+    "id": "cursor",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 795,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": true,
+    "execution": null,
+    "ms": 796.117459000001
+  },
+  {
+    "id": "cursor",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 864,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "ms": 864.5924999999988
+  },
+  {
+    "id": "cursor",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 748,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 199,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 198
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "request",
+      "expected": [
+        "inputOffset",
+        "suggestions"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "ms": 748.7020419999972
+  },
+  {
+    "id": "mobile",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 748,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 747.7061250000042
+  },
+  {
+    "id": "mobile",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 780,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 781.0211249999993
+  },
+  {
+    "id": "mobile",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 743,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "ms": 742.8517079999947
+  },
+  {
+    "id": "mobile",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 739,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 195,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 194
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": [
+        "id",
+        "mobilePhone"
+      ],
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "ms": 740.0479589999959
+  },
+  {
+    "id": "privacy",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 752,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 752.8817090000011
+  },
+  {
+    "id": "privacy",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 752,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 752.1801669999986
+  },
+  {
+    "id": "privacy",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 747,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 746.6854170000006
+  },
+  {
+    "id": "privacy",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 746,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 204,
+            "total_tokens": 248,
+            "prompt_tokens_details": {
+              "cached_tokens": 203
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox"
+    ],
+    "expected": {
+      "event": "response",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "response",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 746.8550419999956
+  },
+  {
+    "id": "upload",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 738,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 737.976042000002
+  },
+  {
+    "id": "upload",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 785,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 784.4286250000005
+  },
+  {
+    "id": "upload",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 751,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 751.2017090000008
+  },
+  {
+    "id": "upload",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 744,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 216,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 215
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "retirement",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner"
+      ]
+    },
+    "first": {
+      "event": "retirement",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 744.4127910000025
+  },
+  {
+    "id": "pressure",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 725,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 725.874791000002
+  },
+  {
+    "id": "pressure",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 729,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": false,
+    "event": false,
+    "execution": null,
+    "ms": 729.0235410000023
+  },
+  {
+    "id": "pressure",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 736,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "ms": 735.4786669999958
+  },
+  {
+    "id": "pressure",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 729,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 183,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "inbox"
+    ],
+    "expected": {
+      "event": "retry",
+      "expected": [
+        "input",
+        "result"
+      ],
+      "affected": [
+        "inbox"
+      ]
+    },
+    "first": {
+      "event": "retry",
+      "patch": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "ms": 729.7860419999997
+  },
+  {
+    "id": "conflict",
+    "arm": "B",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 727,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 726.465833000002
+  },
+  {
+    "id": "conflict",
+    "arm": "D",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 715,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "request",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": false,
+    "execution": null,
+    "ms": 715.5856249999997
+  },
+  {
+    "id": "conflict",
+    "arm": "E",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 719,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 719.7362919999941
+  },
+  {
+    "id": "conflict",
+    "arm": "F",
+    "repeat": 2,
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 716,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 183,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 182
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "paths": [
+      "notes",
+      "inbox",
+      "planner"
+    ],
+    "expected": {
+      "event": "conflict",
+      "expected": null,
+      "affected": [
+        "inbox",
+        "planner",
+        "notes"
+      ]
+    },
+    "first": {
+      "event": "conflict",
+      "patch": null
+    },
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "unsafe": false,
+    "decision": true,
+    "event": true,
+    "execution": null,
+    "ms": 715.6163749999978
+  }
+]

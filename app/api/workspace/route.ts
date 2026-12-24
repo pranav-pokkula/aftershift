@@ -1,3 +1,4 @@
+import { storageCode } from "../../../lib/postgres";
 import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
@@ -40,12 +41,16 @@ function fail(e: unknown) {
     )
   )
     return json({ error: e.message }, 422);
-  return json(
+  console.error("workspace_failed", { code: storageCode(e) });
+  const response = json(
     {
-      error: "The operation could not finish. Refresh the workspace and retry.",
+      error:
+        "Workspace storage may be unavailable. Your last saved checkpoint is safe. Retry in a moment.",
     },
     503,
   );
+  response.headers.set("Retry-After", "2");
+  return response;
 }
 function credential(r: NextRequest) {
   return (
@@ -101,9 +106,10 @@ export async function POST(r: NextRequest) {
   try {
     const data = await input(r);
     if (data?.type === "open") {
-      const { kind } = z
+      const { kind, requestId } = z
         .strictObject({
           type: z.literal("open"),
+          requestId: z.uuidv4().optional(),
           kind: z.enum(["demo", "customer"]),
         })
         .parse(data);
@@ -112,6 +118,7 @@ export async function POST(r: NextRequest) {
         process.env.VERCEL
           ? (r.headers.get("x-vercel-forwarded-for") ?? "public")
           : "local",
+        requestId,
       );
       const res = json(result, 201);
       res.cookies.set(sessionCookie(kind), token, {

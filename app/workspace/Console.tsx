@@ -10,6 +10,7 @@ import { Autopilot } from "./Autopilot";
 import { Atlas } from "./Atlas";
 import { Inputs, type Send } from "./Inputs";
 import "./workspace.css";
+import CommandCenter from "./CommandCenter";
 const sections = [
   "Overview",
   "Autopilot",
@@ -49,7 +50,13 @@ async function workspaceRequest(
   if (!res.ok) throw Error(body.error || "Could not reach the workspace.");
   return body as View;
 }
-export default function Console({ kind }: { kind: State["kind"] }) {
+export default function Console({
+  kind,
+  compiler,
+}: {
+  kind: State["kind"];
+  compiler?: boolean;
+}) {
   const [v, V] = useState<View | null>(null),
     [tab, T] = useState<Tab>("Overview"),
     [error, E] = useState(""),
@@ -65,17 +72,26 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     [light, H] = useState(false);
   const api = (data?: unknown) => workspaceRequest(kind, data);
   const once = useRef(false);
+  const [center, showCenter] = useState(!!compiler);
+  const opening = useRef<string | null>(null);
   async function start() {
     B(true);
     E("");
     try {
       const found: View | null = await workspaceRequest(kind, undefined, true);
       const data =
-        found?.state.kind === kind ? found : await api({ type: "open", kind });
+        found?.state.kind === kind
+          ? found
+          : await api({
+              type: "open",
+              kind,
+              requestId: (opening.current ??= crypto.randomUUID()),
+            });
+      opening.current = null;
       V(data);
       U(String(data.state.budget / 100));
       O(data.state.graph.organization);
-      if (data.state.pilot) T("Autopilot");
+      if (!compiler && data.state.pilot) T("Autopilot");
       if (data.state.pilot?.active)
         await api({ type: "resumeInvestigation", workspace: data.id });
     } catch (e) {
@@ -143,6 +159,7 @@ export default function Console({ kind }: { kind: State["kind"] }) {
     };
   }, [v?.id, v?.version, tab, resumeAttempt, kind]);
   const nav = (t: Tab) => {
+    showCenter(false);
     T(t);
     E("");
     window.scrollTo(0, 0);
@@ -155,6 +172,16 @@ export default function Console({ kind }: { kind: State["kind"] }) {
         <p role="status">{error || "Connecting to isolated storage."}</p>
         {!busy && <button onClick={start}>Try again</button>}
       </main>
+    );
+  if (center && kind === "demo")
+    return (
+      <CommandCenter
+        view={v}
+        send={send}
+        busy={busy}
+        error={error}
+        leave={nav}
+      />
     );
   const s = v.state,
     scenario = scenarios.find((x) => x.id === s.scenario)!,
@@ -318,6 +345,11 @@ export default function Console({ kind }: { kind: State["kind"] }) {
         <fieldset disabled={busy} className="body-fields">
           {tab === "Overview" && (
             <>
+              {kind === "demo" && (
+                <button className="cc-entry" onClick={() => showCenter(true)}>
+                  Open Continuity Compiler · Historical API migration →
+                </button>
+              )}
               <section className="panel feature pilot-intro">
                 <div>
                   <small>

@@ -1,0 +1,100 @@
+[
+  {
+    "module": "gate",
+    "defect": "stale approval",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable"
+    ]
+  },
+  {
+    "module": "gate",
+    "defect": "seal bypass",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable"
+    ]
+  },
+  {
+    "module": "gate",
+    "defect": "omit compensation",
+    "killed": true,
+    "failed": [
+      "compensates after partial write and after a failed postcheck"
+    ]
+  },
+  {
+    "module": "gate",
+    "defect": "ignore final check",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable",
+      "compensates after partial write and after a failed postcheck"
+    ]
+  },
+  {
+    "module": "portfolio",
+    "defect": "ignore shared quota",
+    "killed": true,
+    "failed": [
+      "exact capacity versus enumeration and generated reachability"
+    ]
+  },
+  {
+    "module": "portfolio",
+    "defect": "ignore global budget",
+    "killed": true,
+    "failed": [
+      "exact capacity versus enumeration and generated reachability"
+    ]
+  },
+  {
+    "module": "engine",
+    "defect": "permit foreign auth",
+    "killed": true,
+    "failed": [
+      "malformed plans and uncorroborated responses stop"
+    ]
+  },
+  {
+    "module": "engine",
+    "defect": "accept failed candidate",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable",
+      "malformed plans and uncorroborated responses stop"
+    ]
+  },
+  {
+    "module": "engine",
+    "defect": "drop retry",
+    "killed": true,
+    "failed": [
+      "malformed plans and uncorroborated responses stop"
+    ]
+  },
+  {
+    "module": "certificate",
+    "defect": "skip independent checks",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable"
+    ]
+  },
+  {
+    "module": "certificate",
+    "defect": "ignore certificate edits",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable"
+    ]
+  },
+  {
+    "module": "certificate",
+    "defect": "skip rollback",
+    "killed": true,
+    "failed": [
+      "seal, version, phase, scope, assertions and evidence are immutable"
+    ]
+  }
+]

@@ -1,0 +1,275 @@
+.cc {
+  min-height: 100vh;
+  background: #111b18;
+  color: #f4f2e8;
+  font:
+    17px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  padding: 0 6vw 80px;
+  overflow-wrap: anywhere;
+}
+.cc * {
+  box-sizing: border-box;
+}
+.cc-wrap {
+  max-width: 1090px;
+  margin: auto;
+}
+.cc header,
+.cc nav,
+.cc-line,
+.cc-decision,
+.cc-row,
+.cc-probe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.cc header {
+  padding: 22px 0;
+  border-bottom: 1px solid #41554b;
+}
+.cc header a {
+  color: #f4f2e8;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.cc button,
+.cc select,
+.console .cc-entry {
+  background: none;
+  border: 1px solid #688376;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 9px 14px;
+}
+.console .cc-entry {
+  margin-bottom: 20px;
+  text-align: left;
+  color: var(--good);
+}
+.cc button:hover,
+.cc summary:hover {
+  background: #284237;
+}
+.cc button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.cc select {
+  background: #16251e;
+  max-width: 100%;
+}
+.cc :focus-visible {
+  outline: 3px solid #ffc784;
+  outline-offset: 4px;
+}
+.cc a,
+.cc-ok,
+.cc-row b {
+  color: #ace9c2;
+}
+.cc-line,
+.cc-caption,
+.cc small {
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  color: #bbccc1;
+}
+.cc-line {
+  margin: 40px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #dbc393;
+}
+.cc h1 {
+  font:
+    normal clamp(42px, 5.2vw, 78px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.cc p {
+  margin: 8px 0;
+  color: #d1dfd5;
+}
+.cc .cc-lead {
+  font-size: 20px;
+  max-width: 810px;
+  margin: 18px 0 26px;
+}
+.cc-map {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr 1.4fr 0.7fr 1.7fr;
+  align-items: center;
+  padding: 26px 5%;
+  background:
+    radial-gradient(#33473e 1px, transparent 1px) 0 0 / 16px 16px,
+    #15251f;
+  border: 1px solid #41554b;
+  border-radius: 12px;
+}
+.cc-map div {
+  display: grid;
+  gap: 16px;
+}
+.cc-map b {
+  background: #1d332b;
+  padding: 13px 6px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid #628475;
+}
+.cc-map svg {
+  width: 100%;
+  height: 116px;
+  fill: none;
+  stroke: #9cc3af;
+  stroke-width: 2;
+}
+.cc-map i {
+  border-top: 2px dashed #adbfab;
+}
+.cc-map .cc-bad {
+  background: #392a25;
+  color: #ffc5ab;
+  border-color: #c3836d;
+}
+.cc small {
+  display: block;
+  text-transform: capitalize;
+}
+.cc-caption,
+.cc .cc-caption {
+  display: block;
+  margin: 10px 0 24px;
+  color: #bbccc1;
+}
+.cc-decision {
+  padding: 23px 26px;
+  background: #e9e7d7;
+  color: #16251e;
+  border-radius: 10px;
+}
+.cc-decision p {
+  color: #35463e;
+  max-width: 620px;
+  margin-bottom: 0;
+}
+.cc-decision button {
+  background: #184835;
+  color: white;
+  white-space: nowrap;
+  font-weight: 600;
+  padding: 15px 19px;
+}
+.cc-proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding: 0 0 24px;
+}
+.cc h2 {
+  font:
+    normal 30px Georgia,
+    serif;
+  margin: 12px 0;
+}
+.cc pre {
+  white-space: pre-wrap;
+  background: #0a1310;
+  padding: 16px;
+  color: #ace9c2;
+  font:
+    15px/1.8 ui-monospace,
+    monospace;
+  border-radius: 6px;
+}
+.cc pre span,
+.cc [role="alert"] {
+  color: #ffb09f;
+}
+.cc-row {
+  border-bottom: 1px solid #41554b;
+  padding: 6px 0;
+}
+.cc-row b {
+  white-space: nowrap;
+}
+.cc details {
+  border-top: 1px solid #41554b;
+  padding: 12px 0;
+}
+.cc summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.cc-probe {
+  justify-content: start;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+.cc input {
+  accent-color: #ace9c2;
+}
+@media (max-width: 780px) {
+  .cc {
+    padding: 0 5vw 50px;
+    font-size: 16px;
+  }
+  .cc nav {
+    gap: 6px;
+  }
+  .cc header,
+  .cc nav button {
+    font-size: 14px;
+  }
+  .cc nav button {
+    padding: 7px;
+  }
+  .cc-line {
+    margin: 25px 0 12px;
+    font-size: 11px;
+  }
+  .cc-proof {
+    display: block;
+  }
+  .cc-map {
+    padding: 12px 8px;
+    grid-template-columns: 1fr 0.24fr 1.15fr 0.24fr 1.86fr;
+    font-size: 13px;
+  }
+  .cc-map small {
+    font-size: 11px;
+  }
+  .cc-map svg {
+    stroke-width: 6;
+  }
+  .cc-decision {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .cc .cc-lead {
+    font-size: 17px;
+  }
+  .cc h2 {
+    font-size: 26px;
+  }
+  .cc pre {
+    font-size: 13px;
+  }
+  .cc-probe label {
+    width: 100%;
+  }
+  .cc header {
+    flex-wrap: wrap;
+  }
+}

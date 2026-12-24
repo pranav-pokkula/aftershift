@@ -1,0 +1,1621 @@
+{
+  "recordedAt": "2026-12-24T16:21:01.953Z",
+  "working": [
+    {
+      "app": "desk",
+      "input": "I need a refund",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I forgot my password",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    },
+    {
+      "app": "desk",
+      "input": "Please cancel this charge",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I cannot sign in",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    }
+  ],
+  "outage": [
+    {
+      "app": "desk",
+      "input": "I need a refund",
+      "expected": "billing",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "inbox",
+      "input": "I forgot my password",
+      "expected": "access",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "desk",
+      "input": "Please cancel this charge",
+      "expected": "billing",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "inbox",
+      "input": "I cannot sign in",
+      "expected": "access",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    }
+  ],
+  "evidence": {
+    "contract": {
+      "version": "ticket-route.v1",
+      "examples": [
+        {
+          "app": "desk",
+          "input": "I need a refund",
+          "expected": "billing"
+        },
+        {
+          "app": "inbox",
+          "input": "I forgot my password",
+          "expected": "access"
+        },
+        {
+          "app": "desk",
+          "input": "Please cancel this charge",
+          "expected": "billing"
+        },
+        {
+          "app": "inbox",
+          "input": "I cannot sign in",
+          "expected": "access"
+        }
+      ],
+      "output": "HTTP 200 with the exact expected route"
+    },
+    "paths": [
+      {
+        "node": "desk",
+        "path": [
+          "desk",
+          "router",
+          "text-davinci-003"
+        ],
+        "direct": false
+      },
+      {
+        "node": "inbox",
+        "path": [
+          "inbox",
+          "router",
+          "text-davinci-003"
+        ],
+        "direct": false
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "messages",
+            "read": "choices.0.text",
+            "auth": "none",
+            "retry": false
+          },
+          "failure": {
+            "slot": "read",
+            "observed": "HTTP 200. Missing choices.0.text. Observed choices.0.message.content as a string."
+          }
+        },
+        {
+          "patch": {
+            "target": "next",
+            "write": "messages",
+            "read": "choices.0.message.content",
+            "auth": "none",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "messages",
+        "read": "choices.0.message.content",
+        "auth": "none",
+        "retry": false
+      },
+      "checks": [
+        [
+          {
+            "app": "desk",
+            "input": "I need a refund",
+            "expected": "billing",
+            "actual": null,
+            "status": 502,
+            "pass": false
+          },
+          {
+            "app": "inbox",
+            "input": "I forgot my password",
+            "expected": "access",
+            "actual": null,
+            "status": 502,
+            "pass": false
+          }
+        ],
+        [
+          {
+            "app": "desk",
+            "input": "I need a refund",
+            "expected": "billing",
+            "actual": "billing",
+            "status": 200,
+            "pass": true
+          },
+          {
+            "app": "inbox",
+            "input": "I forgot my password",
+            "expected": "access",
+            "actual": "access",
+            "status": 200,
+            "pass": true
+          }
+        ]
+      ],
+      "planner": "deterministic"
+    },
+    "independent": [
+      {
+        "app": "desk",
+        "input": "Please cancel this charge",
+        "expected": "billing",
+        "actual": "billing",
+        "status": 200,
+        "pass": true
+      },
+      {
+        "app": "inbox",
+        "input": "I cannot sign in",
+        "expected": "access",
+        "actual": "access",
+        "status": 200,
+        "pass": true
+      }
+    ],
+    "before": "eba3004663e15ef536cc5deba3d1ea83f2083fb9217f2c5d057bb4c5115d2dd7",
+    "advice": [
+      {
+        "inputHash": "e2990c0a4f747206cfb16138320490427332231925bb1a38e2655f5d3040b6df",
+        "decision": {
+          "event": "request",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "latencyMs": 1035,
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 315,
+            "total_tokens": 359,
+            "prompt_tokens_details": {
+              "cached_tokens": 93
+            }
+          },
+          "transport": "loopback",
+          "validation": "local inference, schema accepted"
+        }
+      }
+    ],
+    "version": 1
+  },
+  "approval": "70df7b44915858bb2dbd60ce93b466aeb09aac54b385ce31fd3b3d61e56aa136",
+  "applied": {
+    "target": "next",
+    "write": "messages",
+    "read": "choices.0.message.content",
+    "auth": "none",
+    "retry": false
+  },
+  "post": [
+    {
+      "app": "desk",
+      "input": "I need a refund",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I forgot my password",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    },
+    {
+      "app": "desk",
+      "input": "Please cancel this charge",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I cannot sign in",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    }
+  ],
+  "stillDown": [
+    {
+      "app": "desk",
+      "input": "I need a refund",
+      "expected": "billing",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "inbox",
+      "input": "I forgot my password",
+      "expected": "access",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "desk",
+      "input": "Please cancel this charge",
+      "expected": "billing",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    },
+    {
+      "app": "inbox",
+      "input": "I cannot sign in",
+      "expected": "access",
+      "status": 410,
+      "actual": null,
+      "pass": false
+    }
+  ],
+  "restored": [
+    {
+      "app": "desk",
+      "input": "I need a refund",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I forgot my password",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    },
+    {
+      "app": "desk",
+      "input": "Please cancel this charge",
+      "expected": "billing",
+      "status": 200,
+      "actual": "billing",
+      "pass": true
+    },
+    {
+      "app": "inbox",
+      "input": "I cannot sign in",
+      "expected": "access",
+      "status": 200,
+      "actual": "access",
+      "pass": true
+    }
+  ],
+  "after": "eba3004663e15ef536cc5deba3d1ea83f2083fb9217f2c5d057bb4c5115d2dd7",
+  "wire": [
+    {
+      "input": "I need a refund",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI need a refund:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " billing",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129257,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        },
+        "id": "chatcmpl-aPawaTqJW49uWYSqwn3apt9AvuW7WLKE",
+        "timings": {
+          "cache_n": 23,
+          "prompt_n": 4,
+          "prompt_ms": 71.173,
+          "prompt_per_token_ms": 17.79325,
+          "prompt_per_second": 56.20108749104295,
+          "predicted_n": 2,
+          "predicted_ms": 22.043,
+          "predicted_per_token_ms": 22.043,
+          "predicted_per_second": 45.365875788232096
+        }
+      },
+      "status": 200,
+      "ms": 120.15941699999996
+    },
+    {
+      "input": "I forgot my password",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI forgot my password:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " access",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129257,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        },
+        "id": "chatcmpl-smhRevzeHCR8WgQ42eFJ2PhCpLkBHjTg",
+        "timings": {
+          "cache_n": 23,
+          "prompt_n": 4,
+          "prompt_ms": 29.214,
+          "prompt_per_token_ms": 7.3035,
+          "prompt_per_second": 136.92065448072842,
+          "predicted_n": 2,
+          "predicted_ms": 18.158,
+          "predicted_per_token_ms": 18.158,
+          "predicted_per_second": 55.072144509307186
+        }
+      },
+      "status": 200,
+      "ms": 49.470916999999986
+    },
+    {
+      "input": "Please cancel this charge",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nPlease cancel this charge:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " billing",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129257,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 22
+          }
+        },
+        "id": "chatcmpl-ubPkHYADtlvly5gEXhmODKyBdDVfQFJY",
+        "timings": {
+          "cache_n": 22,
+          "prompt_n": 5,
+          "prompt_ms": 28.604,
+          "prompt_per_token_ms": 5.7208,
+          "prompt_per_second": 174.80072717102504,
+          "predicted_n": 2,
+          "predicted_ms": 17.55,
+          "predicted_per_token_ms": 17.55,
+          "predicted_per_second": 56.98005698005698
+        }
+      },
+      "status": 200,
+      "ms": 48.32024999999999
+    },
+    {
+      "input": "I cannot sign in",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI cannot sign in:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " access",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129257,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 22
+          }
+        },
+        "id": "chatcmpl-78YZ3h4ZF2YwT8TeyOjKkHIZjulqChxx",
+        "timings": {
+          "cache_n": 22,
+          "prompt_n": 5,
+          "prompt_ms": 24.982,
+          "prompt_per_token_ms": 4.9963999999999995,
+          "prompt_per_second": 200.1441037547034,
+          "predicted_n": 2,
+          "predicted_ms": 18.321,
+          "predicted_per_token_ms": 18.321,
+          "predicted_per_second": 54.58217346214726
+        }
+      },
+      "status": 200,
+      "ms": 46.34866699999998
+    },
+    {
+      "input": "I need a refund",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I need a refund"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129258,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-byD3s90yCfIhKjKCDdd6RJeSmRUPDmoL",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 28.606,
+          "prompt_per_token_ms": 3.57575,
+          "prompt_per_second": 279.6616094525624,
+          "predicted_n": 14,
+          "predicted_ms": 221.617,
+          "predicted_per_token_ms": 17.047461538461537,
+          "predicted_per_second": 58.65975985596773
+        }
+      },
+      "status": 200,
+      "ms": 255.77937500000007
+    },
+    {
+      "input": "I forgot my password",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I forgot my password"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"access\"\n}"
+            }
+          }
+        ],
+        "created": 1798129258,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-71YbRe84Q5pIiYsTNmD2ePIHgGFPb8Uq",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 24.71,
+          "prompt_per_token_ms": 3.08875,
+          "prompt_per_second": 323.7555645487657,
+          "predicted_n": 14,
+          "predicted_ms": 210.323,
+          "predicted_per_token_ms": 16.17869230769231,
+          "predicted_per_second": 61.80969271073539
+        }
+      },
+      "status": 200,
+      "ms": 237.42804200000012
+    },
+    {
+      "input": "I need a refund",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I need a refund"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129258,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-jkWyyWujVAkDltWyYIoy9ax2lHn0XUO7",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 47.62,
+          "prompt_per_token_ms": 5.9525,
+          "prompt_per_second": 167.99664006719865,
+          "predicted_n": 14,
+          "predicted_ms": 217.242,
+          "predicted_per_token_ms": 16.710923076923077,
+          "predicted_per_second": 59.84109886670166
+        }
+      },
+      "status": 200,
+      "ms": 267.201583
+    },
+    {
+      "input": "I need a refund",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I need a refund"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129259,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          }
+        },
+        "id": "chatcmpl-0Oip5jrAQAIrMJgsjQk0mokJxuI3jSjM",
+        "timings": {
+          "cache_n": 45,
+          "prompt_n": 1,
+          "prompt_ms": 20.514,
+          "prompt_per_token_ms": 20.514,
+          "prompt_per_second": 48.74719703617042,
+          "predicted_n": 14,
+          "predicted_ms": 235.194,
+          "predicted_per_token_ms": 18.091846153846152,
+          "predicted_per_second": 55.273518882284414
+        }
+      },
+      "status": 200,
+      "ms": 261.42954199999986
+    },
+    {
+      "input": "I forgot my password",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I forgot my password"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"access\"\n}"
+            }
+          }
+        ],
+        "created": 1798129260,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-40YXTYU12ih17DHidfVg0VChbwLNDx2Z",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 25.881,
+          "prompt_per_token_ms": 3.235125,
+          "prompt_per_second": 309.1070669603184,
+          "predicted_n": 14,
+          "predicted_ms": 202.744,
+          "predicted_per_token_ms": 15.595692307692307,
+          "predicted_per_second": 64.12026989701299
+        }
+      },
+      "status": 200,
+      "ms": 231.17504199999985
+    },
+    {
+      "input": "Please cancel this charge",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "Please cancel this charge"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129260,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 37
+          }
+        },
+        "id": "chatcmpl-7tkdRlOyhafkvMHuJqEcAJBCuCkOr1XJ",
+        "timings": {
+          "cache_n": 37,
+          "prompt_n": 9,
+          "prompt_ms": 52.019,
+          "prompt_per_token_ms": 5.779888888888888,
+          "prompt_per_second": 173.01370653030622,
+          "predicted_n": 14,
+          "predicted_ms": 219.8,
+          "predicted_per_token_ms": 16.907692307692308,
+          "predicted_per_second": 59.14467697907188
+        }
+      },
+      "status": 200,
+      "ms": 274.2680840000003
+    },
+    {
+      "input": "I cannot sign in",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I cannot sign in"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"access\"\n}"
+            }
+          }
+        ],
+        "created": 1798129260,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 46,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 37
+          }
+        },
+        "id": "chatcmpl-I3QdSexMb7Apbh1eiCRqRoPU49LtTxQO",
+        "timings": {
+          "cache_n": 37,
+          "prompt_n": 9,
+          "prompt_ms": 35.446,
+          "prompt_per_token_ms": 3.9384444444444444,
+          "prompt_per_second": 253.90735202843763,
+          "predicted_n": 16,
+          "predicted_ms": 262.338,
+          "predicted_per_token_ms": 17.4892,
+          "predicted_per_second": 57.17814422615099
+        }
+      },
+      "status": 200,
+      "ms": 300.299125
+    },
+    {
+      "input": "I need a refund",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I need a refund"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129260,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-HgCfuMGH83XBWJibu7Gku9mp5JQHQiYQ",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 25.647,
+          "prompt_per_token_ms": 3.205875,
+          "prompt_per_second": 311.92732093422234,
+          "predicted_n": 14,
+          "predicted_ms": 237.771,
+          "predicted_per_token_ms": 18.29007692307692,
+          "predicted_per_second": 54.6744556737365
+        }
+      },
+      "status": 200,
+      "ms": 265.9922499999998
+    },
+    {
+      "input": "I forgot my password",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I forgot my password"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"access\"\n}"
+            }
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 38
+          }
+        },
+        "id": "chatcmpl-9uvnKe8gmOoVSZo9y4GwOr82xZ0N8y06",
+        "timings": {
+          "cache_n": 38,
+          "prompt_n": 8,
+          "prompt_ms": 25.676,
+          "prompt_per_token_ms": 3.2095,
+          "prompt_per_second": 311.575011684063,
+          "predicted_n": 14,
+          "predicted_ms": 212.076,
+          "predicted_per_token_ms": 16.31353846153846,
+          "predicted_per_second": 61.298779682755246
+        }
+      },
+      "status": 200,
+      "ms": 240.28591599999982
+    },
+    {
+      "input": "Please cancel this charge",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "Please cancel this charge"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"billing\"\n}"
+            }
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 46,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 37
+          }
+        },
+        "id": "chatcmpl-rvKU50eHN36mf45VZmqL8pZtQys9sAjK",
+        "timings": {
+          "cache_n": 37,
+          "prompt_n": 9,
+          "prompt_ms": 35.283,
+          "prompt_per_token_ms": 3.9203333333333337,
+          "prompt_per_second": 255.08035031034774,
+          "predicted_n": 14,
+          "predicted_ms": 214.453,
+          "predicted_per_token_ms": 16.496384615384617,
+          "predicted_per_second": 60.619343166101665
+        }
+      },
+      "status": 200,
+      "ms": 253.35441700000047
+    },
+    {
+      "input": "I cannot sign in",
+      "legacy": false,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 30,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "access",
+                    "billing"
+                  ]
+                }
+              },
+              "required": [
+                "route"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the support ticket. Use billing for payments, refunds, charges. Use access for login, sign-in or password issues. Output JSON."
+          },
+          {
+            "role": "user",
+            "content": "I cannot sign in"
+          }
+        ]
+      },
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"route\": \"access\"\n}"
+            }
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 46,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 37
+          }
+        },
+        "id": "chatcmpl-CnTUlHaYgesVYyRrZE9VJGxnQh6O2Vmn",
+        "timings": {
+          "cache_n": 37,
+          "prompt_n": 9,
+          "prompt_ms": 35.445,
+          "prompt_per_token_ms": 3.9383333333333335,
+          "prompt_per_second": 253.91451544646634,
+          "predicted_n": 16,
+          "predicted_ms": 265.365,
+          "predicted_per_token_ms": 17.691,
+          "predicted_per_second": 56.525917133005485
+        }
+      },
+      "status": 200,
+      "ms": 303.694125
+    },
+    {
+      "input": "I need a refund",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI need a refund:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " billing",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        },
+        "id": "chatcmpl-rXs7nHPWK9baXLWYKezVyuZshTtHUPwf",
+        "timings": {
+          "cache_n": 23,
+          "prompt_n": 4,
+          "prompt_ms": 23.977,
+          "prompt_per_token_ms": 5.99425,
+          "prompt_per_second": 166.82654210284855,
+          "predicted_n": 2,
+          "predicted_ms": 15.598,
+          "predicted_per_token_ms": 15.598,
+          "predicted_per_second": 64.11078343377356
+        }
+      },
+      "status": 200,
+      "ms": 41.22766700000011
+    },
+    {
+      "input": "I forgot my password",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI forgot my password:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " access",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        },
+        "id": "chatcmpl-nlBFqBlGo5demUS6s5YAJg6synzWYPEs",
+        "timings": {
+          "cache_n": 23,
+          "prompt_n": 4,
+          "prompt_ms": 22.929,
+          "prompt_per_token_ms": 5.73225,
+          "prompt_per_second": 174.45156788346637,
+          "predicted_n": 2,
+          "predicted_ms": 15.03,
+          "predicted_per_token_ms": 15.03,
+          "predicted_per_second": 66.53359946773121
+        }
+      },
+      "status": 200,
+      "ms": 38.563624999999774
+    },
+    {
+      "input": "Please cancel this charge",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nPlease cancel this charge:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " billing",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 22
+          }
+        },
+        "id": "chatcmpl-DgCYToYD3qlAUiRSrOwQV6HzfJDbfeWC",
+        "timings": {
+          "cache_n": 22,
+          "prompt_n": 5,
+          "prompt_ms": 22.351,
+          "prompt_per_token_ms": 4.4702,
+          "prompt_per_second": 223.7036374211445,
+          "predicted_n": 2,
+          "predicted_ms": 14.919,
+          "predicted_per_token_ms": 14.919,
+          "predicted_per_second": 67.02862122126147
+        }
+      },
+      "status": 200,
+      "ms": 37.78941699999996
+    },
+    {
+      "input": "I cannot sign in",
+      "legacy": true,
+      "request": {
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "temperature": 0,
+        "max_tokens": 6,
+        "stop": [
+          "\n"
+        ],
+        "prompt": "Classify each ticket with one word, billing or access.\nInvoice missing: billing\nLogin failed: access\nI cannot sign in:"
+      },
+      "body": {
+        "choices": [
+          {
+            "text": " access",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "created": 1798129261,
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "system_fingerprint": "b12973-59b716523",
+        "object": "text_completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 27,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 22
+          }
+        },
+        "id": "chatcmpl-etgDj2YaoUOyVmypf4F1n9F8clKhomN5",
+        "timings": {
+          "cache_n": 22,
+          "prompt_n": 5,
+          "prompt_ms": 22.466,
+          "prompt_per_token_ms": 4.4932,
+          "prompt_per_second": 222.55853289415114,
+          "predicted_n": 2,
+          "predicted_ms": 14.97,
+          "predicted_per_token_ms": 14.97,
+          "predicted_per_second": 66.8002672010688
+        }
+      },
+      "status": 200,
+      "ms": 37.94733299999916
+    }
+  ]
+}

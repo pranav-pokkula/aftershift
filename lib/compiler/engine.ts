@@ -51,7 +51,7 @@ export function compile(b: Brief, input: unknown) {
     throw Error("Unsupported capability");
   return p;
 }
-export function dependencies(b: Brief) {
+export function dependencies(b: Brief, applications?: string[]) {
   const graph = manifest.parse({
     schemaVersion: 1,
     organization: "Student portfolio",
@@ -61,7 +61,11 @@ export function dependencies(b: Brief) {
       kind:
         id === b.id
           ? "provider"
-          : b.edges.some(([, to]) => to === id)
+          : (
+                applications
+                  ? !applications.includes(id)
+                  : b.edges.some(([, to]) => to === id)
+              )
             ? "capability"
             : "application",
     })),

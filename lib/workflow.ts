@@ -24,8 +24,26 @@ import {
 } from "./intelligence";
 import { digest, candidates, execute } from "./rehearsal";
 
+import {
+  applyChange,
+  prepare,
+  restore,
+  replay,
+  type Certificate,
+} from "./compiler/certificate";
+import { ticket, examples } from "./compiler/tickets";
 const live = z.union([z.boolean(), z.literal("replay")]).default(false);
 export const command = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("compileTickets") }),
+  z.strictObject({
+    type: z.literal("applyTickets"),
+    seal: z.string().length(64),
+  }),
+  z.strictObject({ type: z.literal("restoreTickets") }),
+  z.strictObject({
+    type: z.literal("probeTicket"),
+    index: z.number().int().min(0).max(3),
+  }),
   z.strictObject({
     type: z.literal("scenario"),
     id: z.enum(["retirement", "schema", "quota"]),
@@ -129,6 +147,8 @@ export type Phase =
   | "Cancelled"
   | "Superseded";
 export type State = {
+  certificate?: Certificate;
+  ticketProbe?: { input: string; route: string | null; status: number };
   kind: "demo" | "customer";
   pilot?: {
     started: number;
@@ -304,6 +324,7 @@ export async function advance(
   request: Command,
   version: number,
   modelLimit?: string,
+  scope = "local",
 ) {
   let eventSource: Scan["events"][number] | undefined;
   if (request.type === "investigateEvent") {
@@ -330,7 +351,62 @@ export async function advance(
   const steps: { phase: string; observedAt: string }[] = [];
   const checkpoint = (phase: string) =>
     steps.push({ phase, observedAt: clock() });
+  if (s.certificate?.applied && !s.certificate.restoration)
+    requireThat(
+      !["reset", "scenario", "compileTickets"].includes(cmd.type),
+      "Restore the ticket configuration first.",
+    );
   switch (cmd.type) {
+    case "compileTickets":
+    case "applyTickets":
+    case "restoreTickets":
+    case "probeTicket": {
+      requireThat(
+        s.kind === "demo" && !original.pilot?.active,
+        "Finish the active investigation in the demo first.",
+      );
+      delete s.ticketProbe;
+      if (cmd.type === "compileTickets") {
+        s.certificate = await prepare(version + 1, scope);
+        for (const phase of [
+          "Impact traced",
+          "Reader rejected",
+          "Reader repaired",
+          "Independent checks passed",
+        ])
+          checkpoint(phase);
+        detail =
+          "Rehearsed a historical API migration on recorded HTTP responses.";
+      } else {
+        const c = s.certificate;
+        requireThat(c, "Rehearse the migration first.");
+        if (cmd.type === "applyTickets") {
+          requireThat(
+            !c.applied &&
+              c.evidence.scope === scope &&
+              version === c.evidence.version &&
+              cmd.seal === c.seal,
+            "Approval expired. Rehearse again.",
+          );
+          s.certificate = await applyChange(c, version, cmd.seal);
+          detail =
+            "Installed the chat reader in the ticket sandbox. All four routes passed.";
+        } else if (cmd.type === "restoreTickets") {
+          requireThat(c.applied && !c.restoration, "No active ticket change.");
+          s.certificate = await restore(c);
+          detail =
+            "Restored the legacy reader and reset the retirement simulation.";
+        } else {
+          requireThat(c.applied, "Approve the sandbox change before probing.");
+          const input = examples[cmd.index].input;
+          const { route, status } = await ticket(c.active, input, replay);
+          s.ticketProbe = { input, route, status };
+          detail = "Probed the installed ticket configuration.";
+        }
+      }
+      mode = "recorded HTTP · deterministic compiler";
+      break;
+    }
     case "reset":
       s = fresh(s.kind);
       detail = "Reset isolated workspace.";
