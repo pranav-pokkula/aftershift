@@ -1,0 +1,4 @@
+60b1ec7af6380a3393f1337ea2f913d36ba2733c5e93012f4efb18afdd31f585  lib/semantic/adapter.ts
+bc8b4d651098298d75a18eab352ec80aeae59f813b29e6c9dbbaf4c4d859ec95  lib/semantic/planner.ts
+a41fe381d5d76eacb9051602e0e45a25cdf43578afafc8d514c3b96912619f7e  scripts/semantic-eval.ts
+199ee5b26995d5c2c305a37388fdaf3905589c999e75ebf58b24039bb9667016  evaluation/semantic/protocol.md
