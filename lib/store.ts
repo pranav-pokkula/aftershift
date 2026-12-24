@@ -163,7 +163,8 @@ async function mutateOwned(
           "Live inference is unavailable. Choose deterministic execution.",
         );
       let modelLease: { key: string; owner: number } | null = null;
-      const hosted = live && modelLabel() === "Gemini";
+      const hosted =
+        live && (step.type === "repair" || modelLabel() === "Gemini");
       const reserved = hosted ? 2 : live ? 1 : 0;
       if (hosted) {
         // Each slot outlives the route deadline. A terminated request cannot strand a slot.
@@ -212,7 +213,7 @@ async function mutateOwned(
     if (
       e instanceof ModelLimit &&
       !modelLimit &&
-      ["autopilot", "continue"].includes(input.command.type)
+      ["autopilot", "continue", "repair"].includes(input.command.type)
     )
       return mutateOwned(ownerHash, input, e.message);
     throw e;

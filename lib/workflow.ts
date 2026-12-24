@@ -32,8 +32,19 @@ import {
   type Certificate,
 } from "./compiler/certificate";
 import { ticket, examples } from "./compiler/tickets";
+import { prepareRepair, transition, type Repair } from "./semantic/recovery";
 const live = z.union([z.boolean(), z.literal("replay")]).default(false);
 export const command = z.discriminatedUnion("type", [
+  z.strictObject({
+    type: z.literal("repair"),
+    limited: z.boolean(),
+    live: z.boolean(),
+  }),
+  z.strictObject({
+    type: z.literal("installRepair"),
+    seal: z.string().length(64),
+  }),
+  z.strictObject({ type: z.literal("undoRepair") }),
   z.strictObject({ type: z.literal("compileTickets") }),
   z.strictObject({
     type: z.literal("applyTickets"),
@@ -147,6 +158,7 @@ export type Phase =
   | "Cancelled"
   | "Superseded";
 export type State = {
+  repair?: Repair;
   certificate?: Certificate;
   ticketProbe?: { input: string; route: string | null; status: number };
   kind: "demo" | "customer";
@@ -356,7 +368,51 @@ export async function advance(
       !["reset", "scenario", "compileTickets"].includes(cmd.type),
       "Restore the ticket configuration first.",
     );
+  if (s.repair?.status === "applied")
+    requireThat(
+      !["scenario", "reset", "repair"].includes(cmd.type),
+      "Restore the payment reader on the home page first.",
+    );
   switch (cmd.type) {
+    case "repair":
+    case "installRepair":
+    case "undoRepair": {
+      requireThat(
+        s.kind === "demo" && !original.pilot?.active,
+        "Finish the demo investigation before changing a payment reader.",
+      );
+      if (cmd.type === "repair") {
+        s.repair = await prepareRepair(
+          version + 1,
+          scope,
+          cmd.limited,
+          cmd.live,
+          modelLimit,
+        );
+        mode = s.repair.evidence.claim?.plan
+          ? "live Gemini + deterministic checks"
+          : "deterministic";
+        detail = s.repair.evidence.safe
+          ? "Verified the payment adapter against both sandbox consumers."
+          : "No unambiguous payment adapter. Approval withheld.";
+      } else {
+        requireThat(s.repair, "Rehearse the payment reader first.");
+        try {
+          s.repair = transition(s.repair, scope, version, cmd);
+        } catch {
+          throw new UserError(
+            "Approval expired or checks failed. Refresh and rehearse again.",
+            409,
+          );
+        }
+        detail =
+          cmd.type === "installRepair"
+            ? "Activated the verified sandbox payment reader."
+            : "Restored the original payment reader. Partial capture is still enabled.";
+      }
+      checkpoint(s.repair.status);
+      break;
+    }
     case "compileTickets":
     case "applyTickets":
     case "restoreTickets":
