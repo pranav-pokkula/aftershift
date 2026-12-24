@@ -199,7 +199,7 @@ export default function Home() {
                 </h1>
                 <p>
                   {ready
-                    ? claim?.plan && e.search.attempts.length
+                    ? claim?.plan && e?.search.attempts.length
                       ? "Gemini’s proposal failed example " +
                         (e.search.attempts[0].row + 1) +
                         ". AFTERSHIFT switched to the captured amount and verified both apps on three more purchases."
