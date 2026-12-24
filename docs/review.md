@@ -1,5 +1,11 @@
 # Judge and owner verification
 
+1. Open the [payment demo](https://aftershift-nine.vercel.app/) signed out. Check $42 collected, $80 on the receipt and an incorrect reward. Find a fix. Check whether a live model proposal was used, rejected or unavailable.
+2. Remove the partial tests. Approval must disappear. Add them back. Approve only the sandbox, reload, move the slider across $60 and roll back.
+3. Verify the downloaded evidence following the [guide](repair.md). Try Square and the failed repeat on OpenWeather in the comparison. The recordings and the live demo have different inputs.
+
+## Historical migration
+
 1. Open the [Command Center](https://aftershift-nine.vercel.app/workspace?start=compiler) signed out. Confirm the historical label and identify Desk and Inbox.
 2. Rehearse. Check the rejected text field, proposed message content and independent tickets. Approve only the sandbox change. Refresh, route a password ticket and restore.
 3. Expand the certificate, download and run `node --import tsx scripts/verify-certificate.ts /path/to/continuity.json`. Confirm the restored configuration still needed a service reset. Move the capacity budget from nine to eight to see a blocked plan.

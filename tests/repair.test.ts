@@ -22,6 +22,7 @@ const right = [{ ...original[0], path: "amount_captured" }];
 test("full payment approvals are refused until the distinguishing payment is added", async () => {
   const weak = await prepareRepair(2, "demo", true, false);
   assert.equal(weak.evidence.safe, null);
+  assert.equal(weak.evidence.search.accepted, null);
   assert.deepEqual(weak.evidence.search.ambiguous, ["total"]);
   assert.throws(() =>
     transition(weak, "demo", 2, { type: "installRepair", seal: weak.seal }),

@@ -1,0 +1,96 @@
+[
+  {
+    "module": "recovery",
+    "defect": "stale approvals",
+    "killed": true,
+    "failed": [
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage",
+      "API disallows user supplied claims, active resets, customer writes and cross-version approval"
+    ]
+  },
+  {
+    "module": "recovery",
+    "defect": "approval mismatch",
+    "killed": true,
+    "failed": [
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage"
+    ]
+  },
+  {
+    "module": "recovery",
+    "defect": "workspace mismatch",
+    "killed": true,
+    "failed": [
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage"
+    ]
+  },
+  {
+    "module": "recovery",
+    "defect": "edited postcheck",
+    "killed": true,
+    "failed": [
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage"
+    ]
+  },
+  {
+    "module": "recovery",
+    "defect": "leave candidate installed on undo",
+    "killed": true,
+    "failed": [
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage"
+    ]
+  },
+  {
+    "module": "recovery",
+    "defect": "hide outage",
+    "killed": true,
+    "failed": [
+      "wrong model plan is revised, outages and malformed responses are visible"
+    ]
+  },
+  {
+    "module": "adapter",
+    "defect": "accept ambiguous sources",
+    "killed": false,
+    "failed": []
+  },
+  {
+    "module": "adapter",
+    "defect": "read inherited paths",
+    "killed": true,
+    "failed": [
+      "numeric drift, foreign paths and ambiguous transforms fail closed"
+    ]
+  },
+  {
+    "module": "adapter",
+    "defect": "use wrong monetary scale",
+    "killed": true,
+    "failed": [
+      "full payment approvals are refused until the distinguishing payment is added",
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage",
+      "API disallows user supplied claims, active resets, customer writes and cross-version approval",
+      "wrong model plan is revised, outages and malformed responses are visible",
+      "frozen challenges reproduce feasibility, user export requires unique operations"
+    ]
+  },
+  {
+    "module": "charge",
+    "defect": "award cutoff error",
+    "killed": true,
+    "failed": [
+      "full payment approvals are refused until the distinguishing payment is added",
+      "approval binds workspace, input, mapping, version and observations, restore preserves the outage",
+      "API disallows user supplied claims, active resets, customer writes and cross-version approval",
+      "wrong model plan is revised, outages and malformed responses are visible"
+    ]
+  },
+  {
+    "module": "local",
+    "defect": "unsafe same-source export",
+    "killed": true,
+    "failed": [
+      "numeric drift, foreign paths and ambiguous transforms fail closed"
+    ]
+  }
+]

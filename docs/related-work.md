@@ -32,3 +32,7 @@ The [Zyrelyx gallery](https://zyrelyx-global-ai-hackathon.devpost.com/project-ga
 | Migration service combining a gateway, code recipes and contract CI | The tools above | Wider real API coverage and mergeable patches | Whether shared quotas, negative cases and restored behavior are checked before crossing an approval boundary |
 
 For a student maintaining several services, the adoption hypothesis is that a shared impact map and tested migration reduce triage time. A team with private repositories, production secrets and existing contract CI would need account isolation, deployment integration, more adapter coverage and operator trials before relying on this release.
+
+## Response matching
+
+[Magneto](https://arxiv.org/abs/2412.08194) investigates combining a smaller retrieval model and a larger model for schema matching. [Schema Matching with Large Language Models](https://arxiv.org/abs/2407.11852) explores LLM-based matching. This project has a different, smaller operational scope. Matching orders a bounded list of executable conversions. Examples, a veto on unresolved alternatives, app-specific checks and versioned rollback determine what the operator can do next. None of these individual techniques is claimed as new. We did not compare against research systems, managed integration products or a human on these data. The [paired comparison](../evaluation/semantic/results.md) tests one lexical matcher and one model only.

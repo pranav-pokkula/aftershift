@@ -1,0 +1,410 @@
+[
+  {
+    "index": 0,
+    "width": 1440,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 1373,
+    "mode": "Live Gemini · 0.8s · Verified preview",
+    "recoveryMs": 2765,
+    "local": "passed",
+    "elapsedMs": 2978,
+    "observed": {
+      "receiptDigest": "04615058bb952710e0f70bcf7be9351733c3ce99f00980e005ed5e395564ecbf",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 1,
+    "width": 375,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "ambiguity": "blocked",
+    "previewMs": 1323,
+    "mode": "Live Gemini · 0.7s · Verified preview",
+    "recoveryMs": 3195,
+    "elapsedMs": 3295,
+    "observed": {
+      "receiptDigest": "090bf29270da930b2cc9262476cd3e34ff4b6adc91b8298073a1d5b203a34c72",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 2,
+    "width": 1024,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 1350,
+    "mode": "Live Gemini · 0.6s · Verified preview",
+    "recoveryMs": 2280,
+    "ticket": "restored",
+    "elapsedMs": 3924,
+    "observed": {
+      "receiptDigest": "567860fd473837ab0503664a46c4d2f06a5a8f7129ab11c836cb00a12238dc7c",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 3,
+    "width": 390,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 1853,
+    "mode": "Live Gemini · 1.1s · Verified preview",
+    "recoveryMs": 2618,
+    "local": "passed",
+    "elapsedMs": 2807,
+    "observed": {
+      "receiptDigest": "f8ac26b40028cc5e265ed4d6d2ff2cce92f28278b651129b61886dc553c6fbe7",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 4,
+    "width": 1280,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "ambiguity": "blocked",
+    "previewMs": 2857,
+    "mode": "Live Gemini · 2.5s · Verified preview",
+    "recoveryMs": 4834,
+    "elapsedMs": 4910,
+    "observed": {
+      "receiptDigest": "ae1cc8d74de4f96237fcab91301d2ea3c03fa209cfa9a7421789107f47d2b256",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 5,
+    "width": 820,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 1377,
+    "mode": "Live Gemini · 0.8s · Verified preview",
+    "recoveryMs": 2336,
+    "ticket": "restored",
+    "elapsedMs": 3646,
+    "observed": {
+      "receiptDigest": "44eb5d4f4523c3b1e4641559fc0ac483ec45c24b48f478ae77d567b666405644",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 6,
+    "width": 360,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 3337,
+    "mode": "Live Gemini · 2.0s · Verified preview",
+    "recoveryMs": 4339,
+    "local": "passed",
+    "elapsedMs": 4590,
+    "observed": {
+      "receiptDigest": "d823bdd676f0f0f62e4e286a36d7a6eb7952bc6dbad560fe940ede046a587761",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 7,
+    "width": 1366,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "ambiguity": "blocked",
+    "previewMs": 1821,
+    "mode": "Live Gemini · 1.6s · Verified preview",
+    "recoveryMs": 3224,
+    "elapsedMs": 3303,
+    "observed": {
+      "receiptDigest": "d2a3dac41320780d3d6659f3b64620b1e96acadf1aa5a1900f8b538627980734",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 8,
+    "width": 412,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 2900,
+    "mode": "Live Gemini · 2.1s · Verified preview",
+    "recoveryMs": 4082,
+    "ticket": "restored",
+    "elapsedMs": 5360,
+    "observed": {
+      "receiptDigest": "f57a38d09d47504eccf569af2b0f38a3af9c71cfe334c99bb4cabb8f13f8d690",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  },
+  {
+    "index": 9,
+    "width": 1440,
+    "api": [
+      200,
+      200,
+      201,
+      200,
+      200,
+      200,
+      200
+    ],
+    "errors": [],
+    "liveRequested": true,
+    "passed": true,
+    "previewMs": 843,
+    "mode": "Live Gemini · 0.5s · Verified preview",
+    "recoveryMs": 1754,
+    "local": "passed",
+    "elapsedMs": 1941,
+    "observed": {
+      "receiptDigest": "b0a0e101586855abf180f2bf784fe402d675fc7c563811c82691e9f0ac208e88",
+      "provider": "gemini-3.5-flash-lite",
+      "proposal": {
+        "op": "centsToUnits",
+        "key": "total",
+        "path": "amount"
+      },
+      "reason": "",
+      "attemptsRejected": 1,
+      "verified": {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      },
+      "checksPassed": 3,
+      "restoredFailures": 3
+    }
+  }
+]

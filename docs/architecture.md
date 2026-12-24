@@ -1,5 +1,7 @@
 # How a recovery is verified
 
+The [payment adapter and consumer checks](repair.md) use a version-bound demo command with a typed search, ambiguous result veto and held-out consumer probes. The browser lab evaluates supplied examples in the tab. The hosted model receives only the server-defined case for this flow.
+
 The [Continuity Compiler](compiler.md) uses this same transaction boundary for isolated ticket configuration, evidence and rollback. The following graph shows the general portfolio investigation.
 
 AFTERSHIFT runs as one Next.js application. The browser sends typed commands to a session-scoped route. PostgreSQL holds a versioned JSON checkpoint, normalized graph, monetary inventory, rehearsal assertions, approval seals, operation keys and an append-oriented audit history. Relations and constraints are in the numbered SQL migrations. Each successful action stores its measured workflow checkpoints. Notices, evaluated alternatives, constraint reasons, model provenance, evaluated budgets and approved pre-change evidence remain queryable by workspace and version. Imports and notices retain their provenance in the checkpoint. UTC timestamps identify when observations were made.

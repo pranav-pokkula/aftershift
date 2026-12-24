@@ -1,6 +1,20 @@
 # AFTERSHIFT
 
-**When an API changes, which apps break and which repair can you trust?**
+**Paid $42. Receipt says $80. The API returned 200 OK.**
+
+[Try the live repair](https://aftershift-nine.vercel.app/) · [Inspect every model trial](https://aftershift-nine.vercel.app/#study) · [Run your own contract](docs/repair.md) · [Release checks](docs/first-release.md)
+
+One checkout reader feeds a receipt and a rewards app. When partial payments arrive, both trust the wrong field. Ask Gemini for a fix. AFTERSHIFT tests the proposal, rules out alternatives and checks three more purchases before you can switch the sandbox reader. Remove the partial tests and see why approval disappears even when every remaining test passes.
+
+![Signed-out checkout with incorrect receipt and reward](docs/payment.jpg)
+
+Live Gemini sees the fixed demo schema and notice. The displayed fallback runs deterministic search. No money moves. Approval changes a session in PostgreSQL, and rollback exposes the original bug again. Try synthetic data privately in the browser or use the [CLI](docs/repair.md) in a test pipeline.
+
+[Ten public walkthroughs](docs/first-release.md) exposed a useful failure. Gemini answered every time and picked the wrong amount every time. The partial payment test rejected it in every session. The solver repaired all ten before approval.
+
+In a [frozen study](evaluation/semantic/results.md), the first model proposal matched 13/13 feasible contracts versus 9/13 for a lexical matcher. A repeat fell to 10/13 after three request errors. Both verified systems recovered all 13 and withheld three unsupported changes. The first comparison was inconclusive statistically (paired p = 0.125). The separate payment demo is outside the study.
+
+## Try a historical model retirement
 
 AFTERSHIFT traces shared dependencies, rehearses a bounded repair, and asks for approval before changing an isolated application. Open the [Continuity Command Center](https://aftershift-nine.vercel.app/workspace?start=compiler) without an account. Two student projects lose their shared ticket router. The first replacement returns HTTP 200 and both apps still fail. Inspect the rejected reader, the Gemini proposal and the four application checks. Approve the sandbox change, probe a ticket, restore and download the certificate.
 

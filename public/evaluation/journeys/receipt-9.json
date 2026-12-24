@@ -1,0 +1,369 @@
+{
+  "evidence": {
+    "version": 1,
+    "scope": "9d5377fc96cfa5fb0eb7eada6f3375b6fbc930086cadc2baef5b0d576ebda7ca",
+    "limited": false,
+    "claim": {
+      "plan": [
+        {
+          "op": "centsToUnits",
+          "key": "total",
+          "path": "amount"
+        }
+      ],
+      "invalid": false,
+      "telemetry": {
+        "mode": "live",
+        "model": "gemini-3.5-flash-lite",
+        "usage": {
+          "serviceTier": "standard",
+          "totalTokenCount": 327,
+          "promptTokenCount": 309,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 309
+            }
+          ],
+          "candidatesTokenCount": 18
+        },
+        "routing": "Routine or bulk lane",
+        "attempts": 1,
+        "latencyMs": 517,
+        "transport": "hosted",
+        "validation": "schema accepted",
+        "providerVersion": "gemini-3.5-flash-lite"
+      },
+      "requestHash": "b2bd93960a6d5eb03fc9a4ccdec3de4d8cdf474657bb546aa2b08cf763085897"
+    },
+    "reason": "",
+    "task": {
+      "id": "partial-capture-v1",
+      "source": "https://docs.stripe.com/api/charges/object",
+      "provider": "Stripe Charge · USD only",
+      "notice": "A checkout integration now allows partial capture. Read each Charge for a completed purchase. Output the payment before any refunds. The changed behavior is a hypothetical integration change.",
+      "fields": [
+        {
+          "path": "amount",
+          "meaning": "Total initially intended for collection, in cents.",
+          "type": "number"
+        },
+        {
+          "path": "amount_captured",
+          "meaning": "Funds collected in cents. May fall short of the original authorization.",
+          "type": "number"
+        },
+        {
+          "path": "amount_refunded",
+          "meaning": "Cents subsequently returned to the buyer.",
+          "type": "number"
+        }
+      ],
+      "targets": [
+        {
+          "key": "total",
+          "requirement": "Total in US dollars that the buyer actually paid at checkout, before returns.",
+          "type": "number"
+        }
+      ],
+      "examples": [
+        {
+          "body": {
+            "amount": 2000,
+            "amount_captured": 2000,
+            "amount_refunded": 0
+          },
+          "expected": {
+            "total": 20
+          }
+        },
+        {
+          "body": {
+            "amount": 6500,
+            "amount_captured": 6500,
+            "amount_refunded": 0
+          },
+          "expected": {
+            "total": 65
+          }
+        },
+        {
+          "body": {
+            "amount": 8000,
+            "amount_captured": 4200,
+            "amount_refunded": 0
+          },
+          "expected": {
+            "total": 42
+          }
+        },
+        {
+          "body": {
+            "amount": 9017,
+            "amount_captured": 7015,
+            "amount_refunded": 350
+          },
+          "expected": {
+            "total": 70.15
+          }
+        }
+      ]
+    },
+    "original": [
+      {
+        "key": "total",
+        "path": "amount",
+        "op": "centsToUnits"
+      }
+    ],
+    "baseline": [
+      {
+        "actual": {
+          "total": 20
+        },
+        "failed": [],
+        "passed": true
+      },
+      {
+        "actual": {
+          "total": 65
+        },
+        "failed": [],
+        "passed": true
+      },
+      {
+        "actual": {
+          "total": 80
+        },
+        "failed": [
+          "total"
+        ],
+        "passed": false
+      },
+      {
+        "actual": {
+          "total": 90.17
+        },
+        "failed": [
+          "total"
+        ],
+        "passed": false
+      }
+    ],
+    "search": {
+      "attempts": [
+        {
+          "plan": [
+            {
+              "key": "total",
+              "path": "amount",
+              "op": "centsToUnits"
+            }
+          ],
+          "row": 2,
+          "failed": [
+            "total"
+          ]
+        }
+      ],
+      "probes": 15,
+      "plan": [
+        {
+          "key": "total",
+          "path": "amount_captured",
+          "op": "centsToUnits"
+        }
+      ],
+      "ambiguous": [],
+      "survivors": [
+        [
+          {
+            "key": "total",
+            "path": "amount_captured",
+            "op": "centsToUnits"
+          }
+        ]
+      ],
+      "accepted": [
+        {
+          "key": "total",
+          "path": "amount_captured",
+          "op": "centsToUnits"
+        }
+      ]
+    },
+    "witness": {
+      "rows": [
+        2
+      ],
+      "possible": 15,
+      "excluded": 14
+    },
+    "checks": [
+      {
+        "body": {
+          "amount": 7100,
+          "amount_captured": 5999,
+          "amount_refunded": 0
+        },
+        "expected": {
+          "receipt": "59.99",
+          "perk": false
+        },
+        "actual": {
+          "receipt": "59.99",
+          "perk": false
+        },
+        "passed": true
+      },
+      {
+        "body": {
+          "amount": 7300,
+          "amount_captured": 6000,
+          "amount_refunded": 0
+        },
+        "expected": {
+          "receipt": "60.00",
+          "perk": true
+        },
+        "actual": {
+          "receipt": "60.00",
+          "perk": true
+        },
+        "passed": true
+      },
+      {
+        "body": {
+          "amount": 8500,
+          "amount_captured": 25,
+          "amount_refunded": 0
+        },
+        "expected": {
+          "receipt": "0.25",
+          "perk": false
+        },
+        "actual": {
+          "receipt": "0.25",
+          "perk": false
+        },
+        "passed": true
+      }
+    ],
+    "safe": [
+      {
+        "key": "total",
+        "path": "amount_captured",
+        "op": "centsToUnits"
+      }
+    ]
+  },
+  "seal": "eed02e37a5c59015457045770ece495800eb279310a64644e38a68e8195b00ca",
+  "status": "restored",
+  "active": [
+    {
+      "key": "total",
+      "path": "amount",
+      "op": "centsToUnits"
+    }
+  ],
+  "postcheck": [
+    {
+      "body": {
+        "amount": 7100,
+        "amount_captured": 5999,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "59.99",
+        "perk": false
+      },
+      "actual": {
+        "receipt": "59.99",
+        "perk": false
+      },
+      "passed": true
+    },
+    {
+      "body": {
+        "amount": 7300,
+        "amount_captured": 6000,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "60.00",
+        "perk": true
+      },
+      "actual": {
+        "receipt": "60.00",
+        "perk": true
+      },
+      "passed": true
+    },
+    {
+      "body": {
+        "amount": 8500,
+        "amount_captured": 25,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "0.25",
+        "perk": false
+      },
+      "actual": {
+        "receipt": "0.25",
+        "perk": false
+      },
+      "passed": true
+    }
+  ],
+  "afterRollback": [
+    {
+      "body": {
+        "amount": 7100,
+        "amount_captured": 5999,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "59.99",
+        "perk": false
+      },
+      "actual": {
+        "receipt": "71.00",
+        "perk": true
+      },
+      "passed": false
+    },
+    {
+      "body": {
+        "amount": 7300,
+        "amount_captured": 6000,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "60.00",
+        "perk": true
+      },
+      "actual": {
+        "receipt": "73.00",
+        "perk": true
+      },
+      "passed": false
+    },
+    {
+      "body": {
+        "amount": 8500,
+        "amount_captured": 25,
+        "amount_refunded": 0
+      },
+      "expected": {
+        "receipt": "0.25",
+        "perk": false
+      },
+      "actual": {
+        "receipt": "85.00",
+        "perk": true
+      },
+      "passed": false
+    }
+  ]
+}
