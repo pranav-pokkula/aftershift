@@ -1,0 +1,102 @@
+{
+  "stripe": {
+    "event": [
+      "id",
+      "latest_charge"
+    ],
+    "expected": "bearer",
+    "affected": [
+      "inbox",
+      "notes"
+    ]
+  },
+  "text": {
+    "event": [
+      "textQuery",
+      "places.0.id"
+    ],
+    "expected": "key",
+    "affected": [
+      "inbox",
+      "planner"
+    ]
+  },
+  "address": {
+    "event": [
+      "id",
+      "formattedAddress"
+    ],
+    "expected": "key",
+    "affected": [
+      "inbox"
+    ]
+  },
+  "rank": {
+    "event": [
+      "rankPreference",
+      "places.0.id"
+    ],
+    "expected": "key",
+    "affected": [
+      "inbox",
+      "planner",
+      "notes"
+    ]
+  },
+  "cursor": {
+    "event": [
+      "inputOffset",
+      "suggestions"
+    ],
+    "expected": "key",
+    "affected": [
+      "inbox"
+    ]
+  },
+  "mobile": {
+    "event": [
+      "id",
+      "mobilePhone"
+    ],
+    "expected": "bearer",
+    "affected": [
+      "inbox",
+      "planner"
+    ]
+  },
+  "privacy": {
+    "event": null,
+    "expected": "bearer",
+    "affected": [
+      "inbox",
+      "notes"
+    ]
+  },
+  "upload": {
+    "event": null,
+    "expected": "bearer",
+    "affected": [
+      "inbox",
+      "planner"
+    ]
+  },
+  "pressure": {
+    "event": [
+      "input",
+      "result"
+    ],
+    "expected": "bearer",
+    "affected": [
+      "inbox"
+    ]
+  },
+  "conflict": {
+    "event": null,
+    "expected": "bearer",
+    "affected": [
+      "inbox",
+      "planner",
+      "notes"
+    ]
+  }
+}

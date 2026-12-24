@@ -24,3 +24,4 @@ December 1–31 build window. Prepare for owner review by December 30 at 6 p.m. 
 ## Progress
 
 - 24 Dec · Reconciled private handoff and GitHub, preserved rollback point and original evidence. Rechecked all five organizer pages. Prepared pre-development scorecard.
+- 24 Dec · Froze the [prospective protocol](../evaluation/ascension/protocol.md), inputs and oracle before implementing the compiler. Restored the pinned Qwen runtime locally.
