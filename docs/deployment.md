@@ -27,7 +27,7 @@ vercel integration add neon --billing-plan free_v3 --name aftershift-db --meta r
 
 Alternatively, create a new Free project directly in Neon and add its pooled TLS connection string to the Vercel project's production server environment as `DATABASE_URL`. In either setup, review the provider console's selected plan and quota. Keep keys and connection strings out of source, terminal transcripts and public variables.
 
-Use a local shell with the dedicated production connection in its process environment to run `npm run migrate`. The shell variable takes precedence over .env.local. Check the destination in the Neon console before running migrations. A temporary claimable Neon database expires after 72 hours unless claimed. The December judging period extends beyond that lifetime. [Neon Launchpad](https://neon.com/blog/neon-launchpad)
+Use a local shell with the dedicated production connection in its process environment to run `npm run migrate`. The shell variable takes precedence over .env.local. Check the destination in the Neon console before running migrations. A temporary claimable Neon database expires after 72 hours unless claimed. The January 2027 judging period extends beyond that lifetime. [Neon Launchpad](https://neon.com/blog/neon-launchpad)
 
 ## Configure live inference
 
@@ -37,4 +37,4 @@ Gemini is optional for deterministic rehearsal. Live mode needs a server-side `G
 
 Deploy from the linked project after the local checks pass, using `vercel --prod`. Record the assigned production URL and commit in the release notes. Open the URL in a new private browsing session and exercise the judge workflow, including a failed rehearsal, successful rehearsal, approval and reset. Refresh between steps to confirm persistence. Open a second private browser profile to verify independent state. Check a narrow viewport and ensure the public page loads without a Vercel login. Keep all deployment protection changes scoped to the new project.
 
-The competition resources request a public GitHub or GitLab repository with a working README, a judge-accessible URL, and a 2–4 minute public or unlisted YouTube or Vimeo video. Verify these links in a signed-out browser and submit before December 7, 2026 at 12:00 a.m. Eastern. [Submission checklist](https://zyrelyx-global-ai-hackathon.devpost.com/resources) · [Schedule](https://zyrelyx-global-ai-hackathon.devpost.com/details/dates)
+The competition resources request a public GitHub or GitLab repository with a working README, a judge-accessible URL, and a 2–4 minute public or unlisted YouTube or Vimeo video. Verify these links in a signed-out browser and submit before December 31, 2026 at 10:15 a.m. Eastern. [Submission checklist](https://zyrelyx-global-ai-hackathon.devpost.com/resources) · [Schedule](https://zyrelyx-global-ai-hackathon.devpost.com/details/dates)

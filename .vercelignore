@@ -9,3 +9,5 @@ playwright-report
 node_modules
 .next
 *.tsbuildinfo
+
+/AFTERSHIFT.mp4
