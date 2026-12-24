@@ -25,3 +25,4 @@ December 1–31 build window. Prepare for owner review by December 30 at 6 p.m. 
 
 - 24 Dec · Reconciled private handoff and GitHub, preserved rollback point and original evidence. Rechecked all five organizer pages. Prepared pre-development scorecard.
 - 24 Dec · Froze the [prospective protocol](../evaluation/ascension/protocol.md), inputs and oracle before implementing the compiler. Restored the pinned Qwen runtime locally.
+- Pre-run correction · Type checking found a shifted column during serialization (auth string in expected, mapping in event). Restored mappings and event labels and renewed hashes before any inference or scoring. Inputs and protocol unchanged. The initial oracle at 9cc47fd is invalid.

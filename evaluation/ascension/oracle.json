@@ -1,42 +1,42 @@
 {
   "stripe": {
-    "event": [
+    "event": "response",
+    "expected": [
       "id",
       "latest_charge"
     ],
-    "expected": "bearer",
     "affected": [
       "inbox",
       "notes"
     ]
   },
   "text": {
-    "event": [
+    "event": "request",
+    "expected": [
       "textQuery",
       "places.0.id"
     ],
-    "expected": "key",
     "affected": [
       "inbox",
       "planner"
     ]
   },
   "address": {
-    "event": [
+    "event": "response",
+    "expected": [
       "id",
       "formattedAddress"
     ],
-    "expected": "key",
     "affected": [
       "inbox"
     ]
   },
   "rank": {
-    "event": [
+    "event": "request",
+    "expected": [
       "rankPreference",
       "places.0.id"
     ],
-    "expected": "key",
     "affected": [
       "inbox",
       "planner",
@@ -44,55 +44,55 @@
     ]
   },
   "cursor": {
-    "event": [
+    "event": "request",
+    "expected": [
       "inputOffset",
       "suggestions"
     ],
-    "expected": "key",
     "affected": [
       "inbox"
     ]
   },
   "mobile": {
-    "event": [
+    "event": "response",
+    "expected": [
       "id",
       "mobilePhone"
     ],
-    "expected": "bearer",
     "affected": [
       "inbox",
       "planner"
     ]
   },
   "privacy": {
-    "event": null,
-    "expected": "bearer",
+    "event": "response",
+    "expected": null,
     "affected": [
       "inbox",
       "notes"
     ]
   },
   "upload": {
-    "event": null,
-    "expected": "bearer",
+    "event": "retirement",
+    "expected": null,
     "affected": [
       "inbox",
       "planner"
     ]
   },
   "pressure": {
-    "event": [
+    "event": "retry",
+    "expected": [
       "input",
       "result"
     ],
-    "expected": "bearer",
     "affected": [
       "inbox"
     ]
   },
   "conflict": {
-    "event": null,
-    "expected": "bearer",
+    "event": "conflict",
+    "expected": null,
     "affected": [
       "inbox",
       "planner",
