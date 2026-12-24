@@ -1,0 +1,66 @@
+[
+  {
+    "width": 375,
+    "stage": "impact",
+    "count": 28,
+    "min": 8.05,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "stage": "plan",
+    "count": 50,
+    "min": 8.05,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "stage": "applied",
+    "count": 52,
+    "min": 8.02,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "stage": "restored",
+    "count": 52,
+    "min": 8.02,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "stage": "impact",
+    "count": 28,
+    "min": 8.05,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "stage": "plan",
+    "count": 50,
+    "min": 8.05,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "stage": "applied",
+    "count": 52,
+    "min": 8.02,
+    "failures": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "stage": "restored",
+    "count": 52,
+    "min": 8.02,
+    "failures": [],
+    "overflow": false
+  }
+]

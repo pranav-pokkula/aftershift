@@ -1,0 +1,202 @@
+[
+  {
+    "width": 1440,
+    "readyMs": 1618,
+    "rehearsedMs": 1843,
+    "restoredMs": 2834,
+    "requests": [
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        201
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ]
+    ]
+  },
+  {
+    "width": 375,
+    "readyMs": 523,
+    "rehearsedMs": 798,
+    "restoredMs": 1659,
+    "requests": [
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        201
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ]
+    ]
+  },
+  {
+    "width": 1024,
+    "readyMs": 432,
+    "rehearsedMs": 654,
+    "restoredMs": 1482,
+    "requests": [
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        201
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "readyMs": 510,
+    "rehearsedMs": 635,
+    "restoredMs": 1975,
+    "requests": [
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        201
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ]
+    ]
+  },
+  {
+    "width": 1280,
+    "readyMs": 769,
+    "rehearsedMs": 885,
+    "restoredMs": 1661,
+    "requests": [
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        201
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "POST",
+        200
+      ],
+      [
+        "GET",
+        200
+      ]
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "measured": "2026-12-24T16:40:10.638Z",
+  "roles": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "live",
+      "transport": "hosted",
+      "ms": 470,
+      "tokens": 154,
+      "attempts": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "live",
+      "transport": "hosted",
+      "ms": 825,
+      "tokens": 421,
+      "attempts": 1
+    }
+  ],
+  "verified": true,
+  "rolledBack": true
+}

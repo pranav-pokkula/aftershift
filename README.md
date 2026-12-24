@@ -1,14 +1,20 @@
 # AFTERSHIFT
 
-**Change is inevitable. Failure doesn't have to be.**
+**When an API changes, which apps break and which repair can you trust?**
 
-Built for developers and software teams, AFTERSHIFT traces a vendor change through a software portfolio and runs a proposed replacement against the application's behavioral contract. The judge workspace uses a fictional studio, real graph traversal, executable provider simulators and an isolated PostgreSQL session.
+AFTERSHIFT traces shared dependencies, rehearses a bounded repair, and asks for approval before changing an isolated application. Open the [Continuity Command Center](https://aftershift-nine.vercel.app/workspace?start=compiler) without an account. Two student projects lose their shared ticket router. The first replacement returns HTTP 200 and both apps still fail. Inspect the rejected reader, the Gemini proposal and the four application checks. Approve the sandbox change, probe a ticket, restore and download the certificate.
 
-[Explore the live demo](https://aftershift-nine.vercel.app/workspace?start=demo) · [Create a workspace](https://aftershift-nine.vercel.app/workspace?start=customer) · [Owner verification guide](docs/review.md) · [Editable demo film](media/README.md)
+![Rehearsal in the signed-out Command Center](docs/command.jpg)
 
-![Ternworks software portfolio and dependency atlas](media/gallery/atlas.jpg)
+The incident reproduces a historical OpenAI retirement. Chat migration is a lab choice. The hosted demo reruns application code against recorded Qwen HTTP responses and a recorded Gemini proposal. The [local experiment](scripts/ticket-http.ts) actually changes a temporary reader configuration, calls both llama.cpp interfaces and restores it. No customer traffic moves. The old reader still fails until the simulated outage ends.
 
-## Try one disruption
+[Compiler specification and reproduction](docs/compiler.md) · [Evaluation and fault tests](docs/ascension-results.md) · [Architecture](docs/architecture.md) · [Competition review](docs/ascension.md) · [Owner checks](docs/review.md)
+
+In the first ten tasks, catalog rules, rehearsed rules and the compiler each matched 10 decisions. Local Qwen alone and with optional tools each matched four. A later Gemini tool run matched ten. We found no model accuracy lift. The cases share a controlled mapping interface and four related source pages. See [raw observations](public/evaluation/ascension.json).
+
+## Explore the portfolio workspace
+
+[Run the original synthetic demo](https://aftershift-nine.vercel.app/workspace?start=demo) · [Inspect a public repository](https://aftershift-nine.vercel.app/workspace?start=customer) · [Previous film sources](media/README.md)
 
 Choose **Run Autopilot** in the seeded workspace. Aster Route v1 is retiring. Follow two dependency paths, inspect Meridian’s failed routing assertion and see Relay pass. Select **Approve workspace change** to redirect the isolated graph and repeat the contract. Download the Continuity Receipt, reload, then roll back. The quota scenario and fault controls in Changes demonstrate blocked outcomes.
 
@@ -29,9 +35,9 @@ flowchart LR
   V --> DB[(PostgreSQL checkpoint and receipt)]
 ```
 
-Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The featured judge action revalidates recorded Qwen outputs against the exact input and uses separately labeled deterministic fallback when a model claim fails grounding. Simulated adapters execute on every investigation. The manual controls also support deterministic execution, live loopback Qwen and a configurable hosted Gemini adapter. Gemini 3.5 Flash-Lite serves routine work, with measured live interpreter and planner results. Gemini 3.8 Flash also served both roles on synthetic inputs. The live reference application switched between Gemini and Qwen under the same independent assertions. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
+Next.js App Router, strict TypeScript, Zod and PostgreSQL form a modular monolith. The interpreter and planner support bounded structured model requests. The synthetic Autopilot action revalidates recorded Qwen outputs against the exact input and uses separately labeled deterministic fallback when a model claim fails grounding. Simulated adapters execute on every investigation. The manual controls also support deterministic execution, live loopback Qwen and a configurable hosted Gemini adapter. Gemini 3.5 Flash-Lite serves routine work, with measured live interpreter and planner results. Gemini 3.8 Flash also served both roles on synthetic inputs. The live reference application switched between Gemini and Qwen under the same independent assertions. Actual adapter responses determine assertion results. PostgreSQL transactions, operation IDs and version-bound approval prevent stale or duplicate commits. [Engineering and security model](docs/architecture.md)
 
-## New validation
+## Earlier validation
 
 On 44 frozen operating conditions, rules with executable rehearsal and full Autopilot each matched 38 decisions. Static rules matched 34 and standalone Qwen matched 23. A separately labeled source-rule repair raised both rehearsal arms to 44/44 on the same cases. In the real-provider reference app Gemini passed six checks and Qwen passed five. The browser-close test proves the database-backed investigation reaches the approval gate independently. [Methods, five-arm results, scalability and limitations](docs/engineering-validation.md)
 
@@ -69,6 +75,6 @@ The browser suite uses port 3100 or TEST_URL. Public repository discovery needs 
 
 ## Scope and credits
 
-Workspace rehearsals use four fictional adapters and enforce routing.v1. Contract Studio adds versioned classification, extraction and HTTP requirements. Anonymous sessions expire after 24 hours. Approvals and rollback affect AFTERSHIFT's own rehearsal state. Real model behavior is measured separately in the reference application. Repository discovery samples a bounded file allowlist. Change Radar samples three official SDK release feeds and the Gemini API changelog and deprecation schedule. Private repository OAuth and fleet-wide continuous monitoring remain outside the current scope.
+Workspace rehearsals use four fictional adapters and enforce routing.v1. Contract Studio adds versioned classification, extraction and HTTP requirements. Anonymous sessions expire after 24 hours. Approvals and rollback affect the isolated graph or ticket reader. Real model behavior is measured separately in the reference application. Repository discovery samples a bounded file allowlist. Change Radar samples three official SDK release feeds and the Gemini API changelog and deprecation schedule. Private repository OAuth and fleet-wide continuous monitoring remain outside the current scope.
 
 Codex assisted with brainstorming, architecture, implementation, tests, documentation and presentation. The owner supplied the product brief and authorized the release. Human final review and submission are owner actions. [Third-party credits](docs/notices.md)

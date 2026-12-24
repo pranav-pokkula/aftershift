@@ -1,6 +1,12 @@
 # Judge and owner verification
 
-1. Open the [judge workspace](https://aftershift-nine.vercel.app/workspace?start=demo) in a fresh private window. **Run Autopilot** starts the seeded investigation. The Qwen response is recorded. The contract runs now.
+1. Open the [Command Center](https://aftershift-nine.vercel.app/workspace?start=compiler) signed out. Confirm the historical label and identify Desk and Inbox.
+2. Rehearse. Check the rejected text field, proposed message content and independent tickets. Approve only the sandbox change. Refresh, route a password ticket and restore.
+3. Expand the certificate, download and run `node --import tsx scripts/verify-certificate.ts /path/to/continuity.json`. Confirm the restored configuration still needed a service reset. Move the capacity budget from nine to eight to see a blocked plan.
+
+## Additional portfolio checks
+
+1. Open the [portfolio workspace](https://aftershift-nine.vercel.app/workspace?start=demo) in a fresh private window. **Run Autopilot** starts the seeded investigation. The Qwen response is recorded. The contract runs now.
 2. Inspect the execution timeline and application paths. Folio Desk and Postbox depend on Aster Route. Ledger Lane uses Basin Store. Expand Meridian under **Candidate evidence** to inspect the nested response that failed the flat routing contract.
 3. Review Relay and select **Approve workspace change**. Check the repeated contract, two redirected dependencies and exported Continuity Receipt. Reload and select **Roll back workspace change**.
 4. Open **Evaluation lab**. Compare all five approaches and inspect the observed Gemini and Qwen responses. Run the 107-case reference suite. Inspect raw model, contract and cost evidence separately.

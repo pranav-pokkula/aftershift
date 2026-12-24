@@ -1,0 +1,460 @@
+{
+  "post": [
+    {
+      "app": "desk",
+      "pass": true,
+      "input": "I need a refund",
+      "actual": "billing",
+      "status": 200,
+      "expected": "billing"
+    },
+    {
+      "app": "inbox",
+      "pass": true,
+      "input": "I forgot my password",
+      "actual": "access",
+      "status": 200,
+      "expected": "access"
+    },
+    {
+      "app": "desk",
+      "pass": true,
+      "input": "Please cancel this charge",
+      "actual": "billing",
+      "status": 200,
+      "expected": "billing"
+    },
+    {
+      "app": "inbox",
+      "pass": true,
+      "input": "I cannot sign in",
+      "actual": "access",
+      "status": 200,
+      "expected": "access"
+    }
+  ],
+  "seal": "1e62377efb86efe1d3ad11e4a8b1c78fc985be96fb0cce90a031d404ff09302f",
+  "active": {
+    "api": "completions",
+    "version": "legacy",
+    "read": "choices.0.text"
+  },
+  "applied": {
+    "auth": "none",
+    "read": "choices.0.message.content",
+    "retry": false,
+    "write": "messages",
+    "target": "next"
+  },
+  "evidence": {
+    "plan": {
+      "checks": [
+        [
+          {
+            "app": "desk",
+            "pass": false,
+            "input": "I need a refund",
+            "actual": null,
+            "status": 502,
+            "expected": "billing"
+          },
+          {
+            "app": "inbox",
+            "pass": false,
+            "input": "I forgot my password",
+            "actual": null,
+            "status": 502,
+            "expected": "access"
+          }
+        ],
+        [
+          {
+            "app": "desk",
+            "pass": true,
+            "input": "I need a refund",
+            "actual": "billing",
+            "status": 200,
+            "expected": "billing"
+          },
+          {
+            "app": "inbox",
+            "pass": true,
+            "input": "I forgot my password",
+            "actual": "access",
+            "status": 200,
+            "expected": "access"
+          }
+        ]
+      ],
+      "trials": [
+        {
+          "patch": {
+            "auth": "none",
+            "read": "choices.0.text",
+            "retry": false,
+            "write": "messages",
+            "target": "next"
+          },
+          "failure": {
+            "slot": "read",
+            "observed": "HTTP 200. Missing choices.0.text. Observed choices.0.message.content as a string."
+          }
+        },
+        {
+          "patch": {
+            "auth": "none",
+            "read": "choices.0.message.content",
+            "retry": false,
+            "write": "messages",
+            "target": "next"
+          },
+          "failure": null
+        }
+      ],
+      "planner": "model + deterministic corroboration",
+      "accepted": {
+        "auth": "none",
+        "read": "choices.0.message.content",
+        "retry": false,
+        "write": "messages",
+        "target": "next"
+      }
+    },
+    "tool": "Qwen HTTP recording · Gemini proposal replay · deterministic corroboration",
+    "model": {
+      "local": [
+        {
+          "decision": {
+            "event": "request",
+            "patch": null
+          },
+          "inputHash": "e2990c0a4f747206cfb16138320490427332231925bb1a38e2655f5d3040b6df",
+          "telemetry": {
+            "mode": "live",
+            "model": "qwen2.5-1.5b-instruct-q4_k_m",
+            "usage": {
+              "total_tokens": 359,
+              "prompt_tokens": 315,
+              "completion_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 93
+              }
+            },
+            "latencyMs": 1035,
+            "transport": "loopback",
+            "validation": "local inference, schema accepted"
+          }
+        }
+      ],
+      "hosted": {
+        "type": "repair",
+        "decision": {
+          "event": "retirement",
+          "patch": {
+            "auth": "none",
+            "read": "choices.0.message.content",
+            "retry": false,
+            "write": "messages",
+            "target": "next"
+          }
+        },
+        "inputHash": "e2990c0a4f747206cfb16138320490427332231925bb1a38e2655f5d3040b6df",
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "usage": {
+            "serviceTier": "standard",
+            "totalTokenCount": 352,
+            "promptTokenCount": 317,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 317
+              }
+            ],
+            "candidatesTokenCount": 35
+          },
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "latencyMs": 781,
+          "transport": "hosted",
+          "validation": "schema accepted",
+          "providerVersion": "gemini-3.5-flash-lite"
+        }
+      }
+    },
+    "paths": [
+      {
+        "node": "desk",
+        "path": [
+          "desk",
+          "router",
+          "text-davinci-003"
+        ],
+        "direct": false
+      },
+      {
+        "node": "inbox",
+        "path": [
+          "inbox",
+          "router",
+          "text-davinci-003"
+        ],
+        "direct": false
+      }
+    ],
+    "scope": "3c28cd05355d5b424967247fce6c9e1550ae98fa61c0b731c3d4d65c031b8291",
+    "engine": "compiler.v1",
+    "format": "continuity/1",
+    "limits": [
+      "Historical simulation",
+      "Fixed ticket inputs",
+      "No external account or production traffic",
+      "Rollback restores configuration. Legacy service must also be available."
+    ],
+    "outage": [
+      {
+        "app": "desk",
+        "pass": false,
+        "input": "I need a refund",
+        "actual": null,
+        "status": 410,
+        "expected": "billing"
+      },
+      {
+        "app": "inbox",
+        "pass": false,
+        "input": "I forgot my password",
+        "actual": null,
+        "status": 410,
+        "expected": "access"
+      },
+      {
+        "app": "desk",
+        "pass": false,
+        "input": "Please cancel this charge",
+        "actual": null,
+        "status": 410,
+        "expected": "billing"
+      },
+      {
+        "app": "inbox",
+        "pass": false,
+        "input": "I cannot sign in",
+        "actual": null,
+        "status": 410,
+        "expected": "access"
+      }
+    ],
+    "policy": "Only an exact mapping with all four routes verified. Approval is limited to the isolated ticket configuration.",
+    "source": {
+      "event": "retirement",
+      "source": "https://openai.com/index/gpt-4-api-general-availability/",
+      "blocked": false,
+      "history": "Controlled replay of the model retirement. Chat is a project choice.",
+      "affected": "text-davinci-003",
+      "evidence": "OpenAI retired text-davinci-003 on 2024-01-04. The documented replacement was gpt-3.5-turbo-instruct.",
+      "provider": "OpenAI",
+      "unknowns": [
+        "Current hosted API availability and behavior on other inputs are untested."
+      ],
+      "effective": "2024-01-04",
+      "migration": {
+        "claim": "Replace a string prompt with role and content messages.",
+        "source": "https://help.openai.com/en/articles/7042661-moving-from-completions-to-chat-completions-in-the-openai-api"
+      },
+      "sourceHash": "9ad3a12931a54cf166d36288f48a989c067c2de3d74b7f83e809e739e360a47c",
+      "requirement": "Keep both applications returning a billing or access route. This lab permits only Chat Completions after retirement.",
+      "compatibility": "Inspect the actual response before accepting a reader."
+    },
+    "version": 1,
+    "working": [
+      {
+        "app": "desk",
+        "pass": true,
+        "input": "I need a refund",
+        "actual": "billing",
+        "status": 200,
+        "expected": "billing"
+      },
+      {
+        "app": "inbox",
+        "pass": true,
+        "input": "I forgot my password",
+        "actual": "access",
+        "status": 200,
+        "expected": "access"
+      },
+      {
+        "app": "desk",
+        "pass": true,
+        "input": "Please cancel this charge",
+        "actual": "billing",
+        "status": 200,
+        "expected": "billing"
+      },
+      {
+        "app": "inbox",
+        "pass": true,
+        "input": "I cannot sign in",
+        "actual": "access",
+        "status": 200,
+        "expected": "access"
+      }
+    ],
+    "contract": {
+      "output": "HTTP 200 with the exact expected route",
+      "version": "ticket-route.v1",
+      "examples": [
+        {
+          "app": "desk",
+          "input": "I need a refund",
+          "expected": "billing"
+        },
+        {
+          "app": "inbox",
+          "input": "I forgot my password",
+          "expected": "access"
+        },
+        {
+          "app": "desk",
+          "input": "Please cancel this charge",
+          "expected": "billing"
+        },
+        {
+          "app": "inbox",
+          "input": "I cannot sign in",
+          "expected": "access"
+        }
+      ]
+    },
+    "inputHash": "ccf88af756bb2398603127eb9f7df87f8f87917cd095190dd280d9db117f925a",
+    "repository": "pranav-pokkula/aftershift@fc787d2 · ticket-fixture-v1",
+    "sourceHash": "c94493ee16317d6681b387ae584b584e09e964a1862b9dd2604d5fb2a06240df",
+    "captureHash": "8a7a96ba1f62086054051a82245a7af02797bcd5c473236c4e178575a38d7b2a",
+    "independent": [
+      {
+        "app": "desk",
+        "pass": true,
+        "input": "Please cancel this charge",
+        "actual": "billing",
+        "status": 200,
+        "expected": "billing"
+      },
+      {
+        "app": "inbox",
+        "pass": true,
+        "input": "I cannot sign in",
+        "actual": "access",
+        "status": 200,
+        "expected": "access"
+      }
+    ],
+    "corroboration": {
+      "claims": {
+        "reader": "Observed Qwen chat JSON in the associated HTTP capture",
+        "request": [
+          2
+        ],
+        "retirement": [
+          0,
+          1
+        ],
+        "replacement": [
+          0,
+          1
+        ]
+      },
+      "documents": [
+        {
+          "hash": "c532eeb904350727cf602b09e2364cc6b6f6f5a48793ad1233ebd5b4a40b6d13",
+          "source": "https://openai.com/index/gpt-4-api-general-availability/",
+          "excerpt": "text-davinci-003`) will need to manually upgrade their integration by January 4, 2024 by specifying `gpt-3.5-turbo-instruct"
+        },
+        {
+          "hash": "6f4534dc6c96048afd31ed4fff0de388b5cbe192216cfee47a6f7b98250af18b",
+          "source": "https://developers.openai.com/api/docs/deprecations",
+          "excerpt": "Jan 4, 2024 | text-davinci-003 | gpt-3.5-turbo-instruct | Jul 6, 2023"
+        },
+        {
+          "hash": "7c289be56772509be04c05160f1177f9b15ab50dfc0b48d92e355783fe5dbcb1",
+          "source": "https://help.openai.com/en/articles/7042661-moving-from-completions-to-chat-completions-in-the-openai-api",
+          "excerpt": "Instead of sending a single prompt string, you send a list of message objects as your input."
+        }
+      ],
+      "effective": "2024-01-04",
+      "affectedVersion": "text-davinci-003"
+    }
+  },
+  "restoration": {
+    "configHash": "eba3004663e15ef536cc5deba3d1ea83f2083fb9217f2c5d057bb4c5115d2dd7",
+    "whileRetired": [
+      {
+        "app": "desk",
+        "input": "I need a refund",
+        "expected": "billing",
+        "actual": null,
+        "status": 410,
+        "pass": false
+      },
+      {
+        "app": "inbox",
+        "input": "I forgot my password",
+        "expected": "access",
+        "actual": null,
+        "status": 410,
+        "pass": false
+      },
+      {
+        "app": "desk",
+        "input": "Please cancel this charge",
+        "expected": "billing",
+        "actual": null,
+        "status": 410,
+        "pass": false
+      },
+      {
+        "app": "inbox",
+        "input": "I cannot sign in",
+        "expected": "access",
+        "actual": null,
+        "status": 410,
+        "pass": false
+      }
+    ],
+    "afterServiceReset": [
+      {
+        "app": "desk",
+        "input": "I need a refund",
+        "expected": "billing",
+        "actual": "billing",
+        "status": 200,
+        "pass": true
+      },
+      {
+        "app": "inbox",
+        "input": "I forgot my password",
+        "expected": "access",
+        "actual": "access",
+        "status": 200,
+        "pass": true
+      },
+      {
+        "app": "desk",
+        "input": "Please cancel this charge",
+        "expected": "billing",
+        "actual": "billing",
+        "status": 200,
+        "pass": true
+      },
+      {
+        "app": "inbox",
+        "input": "I cannot sign in",
+        "expected": "access",
+        "actual": "access",
+        "status": 200,
+        "pass": true
+      }
+    ]
+  }
+}

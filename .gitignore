@@ -11,3 +11,6 @@ playwright-report/
 brag-output*/
 .vercel
 next-env.d.ts
+
+# Owner-only review film
+/AFTERSHIFT.mp4
