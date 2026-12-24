@@ -199,7 +199,11 @@ export default function Home() {
                 </h1>
                 <p>
                   {ready
-                    ? "Read the captured amount instead of the authorization. Three unseen purchases passed both app checks, including the $60 rewards cutoff."
+                    ? claim?.plan && e.search.attempts.length
+                      ? "Gemini’s proposal failed example " +
+                        (e.search.attempts[0].row + 1) +
+                        ". AFTERSHIFT switched to the captured amount and verified both apps on three more purchases."
+                      : "Read the captured amount instead of the authorization. Three unseen purchases passed both app checks, including the $60 rewards cutoff."
                     : applied
                       ? "The sandbox now uses the new reader. Drag the amount across $60 to test both apps. Reload to check persistence."
                       : blocked
@@ -369,8 +373,9 @@ export default function Home() {
                   {!e
                     ? "The model gets descriptions and units. Expected answers stay hidden."
                     : e.search.attempts.length
-                      ? e.search.attempts.length +
-                        " failed attempts. The search removed mappings contradicted by the examples."
+                      ? "Example " +
+                        (e.search.attempts[0].row + 1) +
+                        " rejected the first mapping. The search removed every option that failed the same check."
                       : claim?.plan
                         ? "Gemini’s first mapping matched the supplied examples."
                         : "Deterministic search checked the supplied examples."}
@@ -437,6 +442,16 @@ export default function Home() {
                         : ""}
                   </div>
                 ))}
+                {e.search.attempts.map(({ plan, row }, i) => (
+                  <div className="check" key={i}>
+                    Rejected on #{row + 1} · {plan[0].path} · {plan[0].op}
+                  </div>
+                ))}
+                {e.safe && (
+                  <div className="check">
+                    Verified · {e.safe[0].path} · {e.safe[0].op}
+                  </div>
+                )}
                 <p>Model context when enabled</p>
                 <pre>
                   {JSON.stringify(
