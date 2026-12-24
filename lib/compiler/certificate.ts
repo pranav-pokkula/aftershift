@@ -1,3 +1,6 @@
+import { corroborate } from "./evidence";
+import hosted from "../../public/evaluation/asc-hosted.json";
+import { compile } from "./engine";
 import capture from "../../public/evaluation/ticket-http.json";
 import {
   brief,
@@ -30,9 +33,18 @@ const interrupted: Call = (text, old) =>
       })
     : replay(text, false);
 export async function prepare(version: number, scope = "local") {
+  const corroboration = corroborate(brief);
   const working = await verify(initial, replay);
   const outage = await verify(initial, interrupted);
-  const plan = await synthesize(interrupted);
+  const repair = hosted[0];
+  const plan = await synthesize(interrupted, async (p, f) => {
+    if (
+      repair.inputHash !== digest([brief, p, f]) ||
+      repair.decision?.event !== sourceFacts.event
+    )
+      throw Error("Repair evidence mismatch");
+    return compile(brief, repair.decision.patch);
+  });
   if (
     !working.every((r) => r.pass) ||
     !outage.every((r) => r.status === 410) ||
@@ -45,17 +57,18 @@ export async function prepare(version: number, scope = "local") {
   const evidence = {
     format: "continuity/1",
     scope,
-    repository: "aftershift/ticket-fixture-v1",
+    repository: "pranav-pokkula/aftershift@fc787d2 · ticket-fixture-v1",
     engine: "compiler.v1",
     version,
     contract,
     paths,
     source: sourceFacts,
+    corroboration,
     sourceHash: digest(sourceFacts),
     inputHash: digest(brief),
     captureHash: digest(capture),
-    model: capture.evidence.advice,
-    tool: "Qwen HTTP recording · deterministic replay",
+    model: { local: capture.evidence.advice, hosted: repair },
+    tool: "Qwen HTTP recording · Gemini proposal replay · deterministic corroboration",
     working,
     outage,
     plan,

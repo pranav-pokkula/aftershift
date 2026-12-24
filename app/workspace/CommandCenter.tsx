@@ -148,7 +148,7 @@ export default function CommandCenter({
                 : active
                   ? "Chat reader installed in this isolated session. All four tickets passed after the change."
                   : ready
-                    ? "Authorize the new request and response mapping for this session only. No external traffic changes."
+                    ? "The old reader failed. The repaired mapping passed all four checks. Authorize it for this session only."
                     : c
                       ? "Workspace changed. Rehearse again before approval."
                       : "Try the chat interface, check the response and repair the adapter. No customer systems change."}
@@ -178,8 +178,8 @@ export default function CommandCenter({
         </section>
         {error && <p role="alert">{error}</p>}
         <p className="cc-caption">
-          Recorded local Qwen HTTP responses · Checks run now · Deterministic
-          repair · No live outage
+          Recorded Qwen responses and Gemini repair · Checks run now · No live
+          outage
         </p>
         {c && e && (
           <>
@@ -188,8 +188,9 @@ export default function CommandCenter({
                 <h2>Why the first reader failed</h2>
                 <p>
                   Chat accepted the request. Both apps returned 502 because the
-                  reader looked for a missing text field. The compiler followed
-                  the observed message path and parsed the route as JSON.
+                  reader looked for a missing text field. Gemini proposed the
+                  observed message path. The compiler checked it and parsed the
+                  route as JSON.
                 </p>
                 <pre>
                   <span>− prompt → choices[0].text</span>
@@ -256,9 +257,9 @@ export default function CommandCenter({
             <details>
               <summary>Inspect the failure and recovery certificate</summary>
               <p>
-                {e.plan.trials[0].failure?.observed} Qwen declined a repair. The
-                deterministic planner repaired the response mapping within two
-                attempts.
+                {e.plan.trials[0].failure?.observed} Qwen declined a repair.
+                Gemini suggested the same mapping as the deterministic planner.
+                Two rehearsal attempts were sufficient.
               </p>
               <p>Approval seal · {c.seal}</p>
               <button onClick={download}>Download certificate</button>{" "}

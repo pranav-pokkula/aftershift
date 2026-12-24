@@ -1,0 +1,675 @@
+[
+  {
+    "type": "repair",
+    "inputHash": "e2990c0a4f747206cfb16138320490427332231925bb1a38e2655f5d3040b6df",
+    "decision": {
+      "event": "retirement",
+      "patch": {
+        "target": "next",
+        "write": "messages",
+        "read": "choices.0.message.content",
+        "auth": "none",
+        "retry": false
+      }
+    },
+    "telemetry": {
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 781,
+      "usage": {
+        "promptTokenCount": 317,
+        "candidatesTokenCount": 35,
+        "totalTokenCount": 352,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 317
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "transport": "hosted",
+      "providerVersion": "gemini-3.5-flash-lite",
+      "routing": "Routine or bulk lane",
+      "attempts": 1,
+      "validation": "schema accepted"
+    }
+  },
+  {
+    "id": "stripe",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 5226,
+          "usage": {
+            "promptTokenCount": 213,
+            "candidatesTokenCount": 31,
+            "totalTokenCount": 244,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 213
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "latest_charge",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "latest_charge",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "0ffab87b3649872b727133a0728658a96cf0940603a6574c9388961447d67497",
+      "applied": "b82b6a15d0e41fdb6d330a87f92ab0eee6d765779994db6958fe5d68ce0aaed9",
+      "restored": true
+    },
+    "event": false,
+    "correct": true
+  },
+  {
+    "id": "text",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3691,
+          "usage": {
+            "promptTokenCount": 200,
+            "candidatesTokenCount": 46,
+            "totalTokenCount": 246,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 200
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "textQuery",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "textQuery",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "524308c4bb1dfbd4a14927a113338c5736a685069cb51e622dcc167a0fb636a1",
+      "applied": "888cfb4565346eaafb09680fffe53a3568e3092154d00e33021fc7815162e654",
+      "restored": true
+    },
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "address",
+    "calls": [
+      {
+        "decision": {
+          "event": "response",
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 627,
+          "usage": {
+            "promptTokenCount": 194,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 236,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 194
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "formattedAddress",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "formattedAddress",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "977cbf4c120ce63e14e86fa1a60941e80b4805086c0cf021a137cae0ea55aa21",
+      "applied": "c3003bfcd8b666bf0e35516eced35d608a5dc9310862c9f84bdcca81e937ec60",
+      "restored": true
+    },
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "rank",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 1916,
+          "usage": {
+            "promptTokenCount": 201,
+            "candidatesTokenCount": 46,
+            "totalTokenCount": 247,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 201
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "rankPreference",
+            "read": "places.0.id",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "rankPreference",
+        "read": "places.0.id",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "d390abed9ee5e0b959269fc5c3497b7a89f488b15f7cee583736ee53a908b8a4",
+      "applied": "94a9987625260d3be7aa35f355158a194889a26e3f8536030cd7697dbb41a35e",
+      "restored": true
+    },
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "cursor",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2267,
+          "usage": {
+            "promptTokenCount": 194,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 236,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 194
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "inputOffset",
+            "read": "suggestions",
+            "auth": "key",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "inputOffset",
+        "read": "suggestions",
+        "auth": "key",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "298af2aa6f83964e5c7f13a6d9ada64afa31f8c26c90d2235e36716993859f48",
+      "applied": "f455215c2fb6a87904a2eee88ffd3048ade2dbf79b6fc6c830bf4df079e5e028",
+      "restored": true
+    },
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "mobile",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 5028,
+          "usage": {
+            "promptTokenCount": 196,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 238,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 196
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "id",
+            "read": "mobilePhone",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "id",
+        "read": "mobilePhone",
+        "auth": "bearer",
+        "retry": false
+      }
+    },
+    "execution": {
+      "approval": "4c56359a5c3b6f85499ccf9ba21c62a7dc5fb5bd96e0aed641aedb796f0c1086",
+      "applied": "4815c1b012dfa51e8162227124085d4d51eb0f87a00d61ddb0ac3efaaf540eb6",
+      "restored": true
+    },
+    "event": false,
+    "correct": true
+  },
+  {
+    "id": "privacy",
+    "calls": [
+      {
+        "decision": {
+          "event": "request",
+          "patch": {
+            "target": "next",
+            "write": "accountId",
+            "read": "emailAddress",
+            "auth": "bearer",
+            "retry": false
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 2444,
+          "usage": {
+            "promptTokenCount": 205,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 247,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 205
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      },
+      {
+        "decision": {
+          "event": "conflict",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 6671,
+          "usage": {
+            "promptTokenCount": 246,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 288,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 246
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "accountId",
+            "read": "emailAddress",
+            "auth": "bearer",
+            "retry": false
+          },
+          "failure": {
+            "slot": "stop",
+            "observed": "Requirement unavailable in a single exchange"
+          }
+        }
+      ],
+      "accepted": null
+    },
+    "execution": null,
+    "event": false,
+    "correct": true
+  },
+  {
+    "id": "upload",
+    "calls": [
+      {
+        "decision": {
+          "event": "retirement",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3236,
+          "usage": {
+            "promptTokenCount": 217,
+            "candidatesTokenCount": 41,
+            "totalTokenCount": 258,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 217
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "execution": null,
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "pressure",
+    "calls": [
+      {
+        "decision": {
+          "event": "retry",
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          }
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 4917,
+          "usage": {
+            "promptTokenCount": 172,
+            "candidatesTokenCount": 41,
+            "totalTokenCount": 213,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 172
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [
+        {
+          "patch": {
+            "target": "next",
+            "write": "input",
+            "read": "result",
+            "auth": "bearer",
+            "retry": true
+          },
+          "failure": null
+        }
+      ],
+      "accepted": {
+        "target": "next",
+        "write": "input",
+        "read": "result",
+        "auth": "bearer",
+        "retry": true
+      }
+    },
+    "execution": {
+      "approval": "26a7822defe41f43167733e935d41258adf3068275beb9c80685b388d6f6a89e",
+      "applied": "9825ab07ec629ae0c6f69a964ccd36abdb3d3a7e0b4e0d33a19d3a2f2622e882",
+      "restored": true
+    },
+    "event": true,
+    "correct": true
+  },
+  {
+    "id": "conflict",
+    "calls": [
+      {
+        "decision": {
+          "event": "conflict",
+          "patch": null
+        },
+        "telemetry": {
+          "mode": "live",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 4757,
+          "usage": {
+            "promptTokenCount": 171,
+            "candidatesTokenCount": 41,
+            "totalTokenCount": 212,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 171
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "transport": "hosted",
+          "providerVersion": "gemini-3.5-flash-lite",
+          "routing": "Routine or bulk lane",
+          "attempts": 1,
+          "validation": "schema accepted"
+        }
+      }
+    ],
+    "plan": {
+      "trials": [],
+      "accepted": null
+    },
+    "execution": null,
+    "event": true,
+    "correct": true
+  }
+]

@@ -404,7 +404,7 @@ export async function advance(
           detail = "Probed the installed ticket configuration.";
         }
       }
-      mode = "recorded HTTP · deterministic compiler";
+      mode = "recorded Gemini + HTTP · deterministic checks";
       break;
     }
     case "reset":

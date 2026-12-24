@@ -200,7 +200,7 @@ export async function synthesize(
         digest(grounded) === digest(compile(brief, advice))
       ) {
         planner = "model + deterministic corroboration";
-        return grounded;
+        return compile(brief, advice);
       }
       return grounded;
     },

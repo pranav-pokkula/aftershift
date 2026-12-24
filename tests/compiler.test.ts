@@ -1,3 +1,4 @@
+import { corroborate, bulletin } from "../lib/compiler/evidence";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -54,6 +55,10 @@ test("seal, version, phase, scope, assertions and evidence are immutable", async
   );
 });
 test("malformed plans and uncorroborated responses stop", async () => {
+  const altered = structuredClone(bulletin);
+  altered[1].excerpt = altered[1].excerpt.replace("2024", "2025");
+  assert.throws(() => corroborate(brief, altered));
+  assert.throws(() => corroborate(brief, bulletin.slice(1)));
   const p = rules(brief).patch!;
   for (const invalid of [
     null,

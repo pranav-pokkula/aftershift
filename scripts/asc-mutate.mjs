@@ -13,6 +13,7 @@ for (const path of [
   "lib",
   "tests/compiler.test.ts",
   "public/evaluation/ticket-http.json",
+  "public/evaluation/asc-hosted.json",
 ])
   cpSync(path, join(dir, path), { recursive: true });
 function run() {

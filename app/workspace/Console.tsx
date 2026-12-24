@@ -31,7 +31,8 @@ async function workspaceRequest(
   kind: State["kind"],
   data?: unknown,
   resume = false,
-) {
+  retry = true,
+): Promise<View> {
   const res = await fetch(
     "/api/workspace?kind=" + kind + (resume ? "&resume=1" : ""),
     {
@@ -46,7 +47,18 @@ async function workspaceRequest(
         : {}),
     },
   );
-  const body = await res.json();
+  if (
+    retry &&
+    res.status === 503 &&
+    (resume || (data as { type?: string })?.type === "open")
+  ) {
+    await res.body?.cancel();
+    await new Promise((r) => setTimeout(r, 1800));
+    return workspaceRequest(kind, data, resume, false);
+  }
+  const body = await res
+    .json()
+    .catch(() => ({ error: "Service unavailable. Please retry." }));
   if (!res.ok) throw Error(body.error || "Could not reach the workspace.");
   return body as View;
 }
@@ -91,7 +103,8 @@ export default function Console({
       V(data);
       U(String(data.state.budget / 100));
       O(data.state.graph.organization);
-      if (!compiler && data.state.pilot) T("Autopilot");
+      if (data.state.pilot?.active || (!compiler && data.state.pilot))
+        T("Autopilot");
       if (data.state.pilot?.active)
         await api({ type: "resumeInvestigation", workspace: data.id });
     } catch (e) {
@@ -142,7 +155,12 @@ export default function Console({
         if (disposed) return;
         V((old) => (!old || data.version >= old.version ? data : old));
         if (data.state.pilot?.active && data.version === v?.version) {
-          if (++unchanged >= 45) {
+          if (++unchanged === 40 || unchanged === 95)
+            await workspaceRequest(kind, {
+              type: "resumeInvestigation",
+              workspace: data.id,
+            });
+          if (unchanged >= 115) {
             E("The last checkpoint is saved. Retry to resume investigation.");
             return;
           }

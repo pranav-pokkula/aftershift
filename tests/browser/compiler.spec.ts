@@ -79,3 +79,32 @@ test("duplicate opens, stale seal, simultaneous approval and cross-session denia
     409,
   );
 });
+test("lost open response retries identically and quota denial stops", async ({
+  page,
+}) => {
+  let calls = 0,
+    first = "";
+  await page.route("**/api/workspace?kind=demo", async (r) => {
+    if (r.request().postDataJSON()?.type !== "open") return r.continue();
+    calls++;
+    if (calls === 1) {
+      first = r.request().postData()!;
+      return r.fulfill({ status: 503, json: { error: "Transient" } });
+    }
+    expect(r.request().postData()).toBe(first);
+    return r.fulfill({
+      status: 429,
+      json: { error: "Session creation limit reached." },
+    });
+  });
+  await page.goto("/workspace?start=compiler");
+  await expect(page.getByText("Session creation limit reached.")).toBeVisible({
+    timeout: 10000,
+  });
+  expect(calls).toBe(2);
+  await page.unrouteAll();
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(
+    page.getByRole("button", { name: "Rehearse migration" }),
+  ).toBeVisible();
+});
