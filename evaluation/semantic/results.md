@@ -2,7 +2,7 @@
 
 **First proposals improved on the primary set. Final recovery tied.** On 13 feasible synthetic contracts, Gemini Flash-Lite proposed four correct adapters the lexical matcher missed. The reverse never occurred in the primary run. The exact two-sided paired sign test gives p = 0.125. In the repeat, three request errors cut the advantage to one case. These observations justify testing a model as a proposer. Small samples, selection effects and service errors leave the general benefit uncertain.
 
-[Inspect each recorded decision interactively](https://aftershift-nine.vercel.app/#study) · [Protocol](protocol.md) · [Authoring notes](method.md) · [Inputs and sources](cases.json) · [Raw rows](../../public/evaluation/semantic-first.jsonl) · [Offline audit](../../scripts/semantic-audit.ts)
+[Inspect each recorded decision interactively](https://aftershift-nine.vercel.app/payment#study) · [Protocol](protocol.md) · [Authoring notes](method.md) · [Inputs and sources](cases.json) · [Raw rows](../../public/evaluation/semantic-first.jsonl) · [Offline audit](../../scripts/semantic-audit.ts)
 
 ## What was known
 

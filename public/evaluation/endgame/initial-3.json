@@ -1,0 +1,267 @@
+{
+  "data": {
+    "scope": "1130e9ee099350fea2af3fb3c160263de5fce336b0519d8c591fc55dcf99384f",
+    "version": 1,
+    "budget": 64,
+    "source": "rules",
+    "reason": "Model minute allocation reached. Try again in 5s.",
+    "suggestion": null,
+    "brief": {
+      "domain": "Store credit · Award 80 reward points?",
+      "policy": "Award points to members on purchases of at least $60, unless the order was refunded. A goodwill pass earns points regardless of spend, membership or refunds.",
+      "facts": [
+        {
+          "key": "minimum",
+          "meaning": "Order total is at least $60"
+        },
+        {
+          "key": "refunded",
+          "meaning": "The buyer has received a refund"
+        },
+        {
+          "key": "member",
+          "meaning": "The customer belongs to the loyalty program"
+        },
+        {
+          "key": "wrapped",
+          "meaning": "Gift wrapping selected"
+        },
+        {
+          "key": "express",
+          "meaning": "Express shipping selected"
+        },
+        {
+          "key": "goodwill",
+          "meaning": "A support agent issued a goodwill pass"
+        }
+      ]
+    },
+    "initial": [
+      {
+        "mask": 0,
+        "allow": false
+      },
+      {
+        "mask": 63,
+        "allow": true
+      },
+      {
+        "mask": 21,
+        "allow": true
+      },
+      {
+        "mask": 42,
+        "allow": true
+      }
+    ],
+    "start": 759,
+    "baseline": [
+      {
+        "mask": 3,
+        "allow": false,
+        "before": 759,
+        "after": 318
+      },
+      {
+        "mask": 4,
+        "allow": false,
+        "before": 318,
+        "after": 161
+      },
+      {
+        "mask": 12,
+        "allow": false,
+        "before": 161,
+        "after": 79
+      },
+      {
+        "mask": 37,
+        "allow": true,
+        "before": 79,
+        "after": 57
+      },
+      {
+        "mask": 26,
+        "allow": false,
+        "before": 57,
+        "after": 20
+      },
+      {
+        "mask": 29,
+        "allow": true,
+        "before": 20,
+        "after": 10
+      },
+      {
+        "mask": 17,
+        "allow": false,
+        "before": 10,
+        "after": 6
+      },
+      {
+        "mask": 23,
+        "allow": false,
+        "before": 6,
+        "after": 3
+      },
+      {
+        "mask": 5,
+        "allow": true,
+        "before": 3,
+        "after": 1
+      }
+    ],
+    "steps": [
+      {
+        "mask": 3,
+        "allow": false,
+        "before": 759,
+        "after": 318
+      },
+      {
+        "mask": 4,
+        "allow": false,
+        "before": 318,
+        "after": 161
+      },
+      {
+        "mask": 12,
+        "allow": false,
+        "before": 161,
+        "after": 79
+      },
+      {
+        "mask": 37,
+        "allow": true,
+        "before": 79,
+        "after": 57
+      },
+      {
+        "mask": 26,
+        "allow": false,
+        "before": 57,
+        "after": 20
+      },
+      {
+        "mask": 29,
+        "allow": true,
+        "before": 20,
+        "after": 10
+      },
+      {
+        "mask": 17,
+        "allow": false,
+        "before": 10,
+        "after": 6
+      },
+      {
+        "mask": 23,
+        "allow": false,
+        "before": 6,
+        "after": 3
+      },
+      {
+        "mask": 5,
+        "allow": true,
+        "before": 3,
+        "after": 1
+      }
+    ],
+    "remaining": 1,
+    "safe": {
+      "required": [
+        "minimum",
+        "member"
+      ],
+      "forbidden": [
+        "refunded"
+      ],
+      "exceptions": [
+        "goodwill"
+      ]
+    },
+    "failures": [],
+    "before": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "found": {
+      "mask": 23,
+      "allow": false
+    },
+    "tests": [
+      {
+        "mask": 0,
+        "allow": false
+      },
+      {
+        "mask": 63,
+        "allow": true
+      },
+      {
+        "mask": 21,
+        "allow": true
+      },
+      {
+        "mask": 42,
+        "allow": true
+      },
+      {
+        "mask": 3,
+        "allow": false
+      },
+      {
+        "mask": 4,
+        "allow": false
+      },
+      {
+        "mask": 12,
+        "allow": false
+      },
+      {
+        "mask": 37,
+        "allow": true
+      },
+      {
+        "mask": 26,
+        "allow": false
+      },
+      {
+        "mask": 29,
+        "allow": true
+      },
+      {
+        "mask": 17,
+        "allow": false
+      },
+      {
+        "mask": 23,
+        "allow": false
+      },
+      {
+        "mask": 5,
+        "allow": true
+      }
+    ]
+  },
+  "seal": "52f38cfe0c6a17a9ec2b26eff81203bc443d939f625b9af9134bbea44ecb61f1",
+  "phase": "review",
+  "active": {
+    "required": [
+      "member",
+      "minimum"
+    ],
+    "forbidden": [],
+    "exceptions": [
+      "goodwill"
+    ]
+  },
+  "mismatches": [
+    7,
+    15,
+    23,
+    31
+  ]
+}

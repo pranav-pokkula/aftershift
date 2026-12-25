@@ -1,0 +1,98 @@
+{
+  "brief": {
+    "domain": "Store credit · Award 80 reward points?",
+    "policy": "Award points to members on purchases of at least $60, unless the order was refunded. A goodwill pass earns points regardless of spend, membership or refunds.",
+    "facts": [
+      {
+        "key": "minimum",
+        "meaning": "Order total is at least $60"
+      },
+      {
+        "key": "refunded",
+        "meaning": "The buyer has received a refund"
+      },
+      {
+        "key": "member",
+        "meaning": "The customer belongs to the loyalty program"
+      },
+      {
+        "key": "wrapped",
+        "meaning": "Gift wrapping selected"
+      },
+      {
+        "key": "express",
+        "meaning": "Express shipping selected"
+      },
+      {
+        "key": "goodwill",
+        "meaning": "A support agent issued a goodwill pass"
+      }
+    ]
+  },
+  "rule": {
+    "required": [
+      "minimum",
+      "member"
+    ],
+    "forbidden": [
+      "refunded"
+    ],
+    "exceptions": [
+      "goodwill"
+    ]
+  },
+  "examples": [
+    {
+      "mask": 0,
+      "allow": false
+    },
+    {
+      "mask": 63,
+      "allow": true
+    },
+    {
+      "mask": 21,
+      "allow": true
+    },
+    {
+      "mask": 42,
+      "allow": true
+    },
+    {
+      "mask": 3,
+      "allow": false
+    },
+    {
+      "mask": 4,
+      "allow": false
+    },
+    {
+      "mask": 12,
+      "allow": false
+    },
+    {
+      "mask": 37,
+      "allow": true
+    },
+    {
+      "mask": 26,
+      "allow": false
+    },
+    {
+      "mask": 29,
+      "allow": true
+    },
+    {
+      "mask": 17,
+      "allow": false
+    },
+    {
+      "mask": 23,
+      "allow": false
+    },
+    {
+      "mask": 5,
+      "allow": true
+    }
+  ]
+}

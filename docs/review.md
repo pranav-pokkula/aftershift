@@ -1,6 +1,12 @@
 # Judge and owner verification
 
-1. Open the [payment demo](https://aftershift-nine.vercel.app/) signed out. Check $42 collected, $80 on the receipt and an incorrect reward. Find a fix. Check whether a live model proposal was used, rejected or unavailable.
+1. Open [Rewards](https://aftershift-nine.vercel.app/). A refunded $80 order still earns points. Choose **Find missing tests**. Read the source label and the first question.
+2. Choose **Limit to one check**. Approval disappears. Finish testing and export the regression tests. Approve in the sandbox and reload. Refunds should earn zero until you toggle **Goodwill pass**. Turn it off and roll back. The bug returns.
+3. [Check the receipts](endgame.md) or explore [the study](https://aftershift-nine.vercel.app/#study). Look at departure in run one. A wrong proposal needed six extra answers.
+
+## Payment reader
+
+1. Open the [payment demo](https://aftershift-nine.vercel.app/payment) signed out. Check $42 collected, $80 on the receipt and an incorrect reward. Find a fix. Check whether a live model proposal was used, rejected or unavailable.
 2. Remove the partial tests. Approval must disappear. Add them back. Approve only the sandbox, reload, move the slider across $60 and roll back.
 3. Verify the downloaded evidence following the [guide](repair.md). Try Square and the failed repeat on OpenWeather in the comparison. The recordings and the live demo have different inputs.
 

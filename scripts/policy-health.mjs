@@ -125,6 +125,22 @@ try {
         }
         row.extraCycles = 4;
       }
+      if (index === 9 && live) {
+        row.freshSeries = [row.source];
+        for (let n = 0; n < 2; n++) {
+          await sleep(Math.max(0, next - Date.now()));
+          next = Date.now() + 18000;
+          await btn("Request fresh Gemini analysis").click();
+          await btn("Approve in sandbox").waitFor();
+          const record = await save("fresh" + n);
+          row.freshSeries.push(await status());
+          assert.equal(record.data.scope, initial.data.scope);
+          assert.equal(record.data.source, "live");
+          await btn("Approve in sandbox").click();
+          await btn("Roll back policy").click();
+          await p.getByText("Bug reproduced.").waitFor();
+        }
+      }
       assert(row.api.every((x) => x < 400) && !row.errors.length);
       row.passed = true;
     } catch (e) {

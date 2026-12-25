@@ -1,6 +1,6 @@
 # Reversible response adapters
 
-[Open the payment sandbox](https://aftershift-nine.vercel.app/) · [Compare all 16 study cases](https://aftershift-nine.vercel.app/#study) · [Study, uncertainty and failures](../evaluation/semantic/results.md) · [Historical HTTP experiment](compiler.md)
+[Open the payment sandbox](https://aftershift-nine.vercel.app/payment) · [Compare all 16 study cases](https://aftershift-nine.vercel.app/payment#study) · [Study, uncertainty and failures](../evaluation/semantic/results.md) · [Historical HTTP experiment](compiler.md)
 
 A store authorizes $80 and collects $42. Its shared response reader uses the authorization. A receipt overstates the purchase and a rewards app grants an unearned benefit. This scenario uses synthetic USD inputs and field semantics from the [Stripe Charge object](https://docs.stripe.com/api/charges/object). The integration change is fictional. The demo never connects to a payment account.
 
@@ -62,5 +62,5 @@ Optional `node --env-file=.env.local --import tsx scripts/adapter.ts suggest con
 
 ## Operational limits
 
-The judge lane caps routine hosted requests at four per minute and 160 per rolling day, with a token budget, shared slots, provider cooldown and up to one transient retry. Each workspace reserves two calls per hosted action against a limit of four. Fresh session admission is capped at 40 per network bucket per hour. A venue sharing one address may hit this limit. The local browser lab and comparison still work without a session. A failed database blocks saved approvals. No availability promise, real merchant integration or arbitrary source patching is implied. Test more currencies, optional data, nulls, rounding and schema versions before considering any real integration.
+The judge lane caps routine hosted requests at four per minute and 160 per rolling day, with a token budget, shared slots, provider cooldown and up to one transient retry. Each workspace admits four actual attempts per rolling minute across tiers. Reusing a valid suggestion skips inference. [Quota diagnosis and repeat tests](endgame.md) Fresh session admission is capped at 40 per network bucket per hour. A venue sharing one address may hit this limit. The local browser lab and comparison still work without a session. A failed database blocks saved approvals. No availability promise, real merchant integration or arbitrary source patching is implied. Test more currencies, optional data, nulls, rounding and schema versions before considering any real integration.
 

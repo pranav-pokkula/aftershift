@@ -25,6 +25,11 @@ jobs:
       - run: npm ci
       - run: npm run migrate
       - run: npm run verify
+      - name: Replay policy trials and public session receipts offline
+        run: |
+          node --import tsx scripts/policy-audit.ts
+          node --import tsx scripts/policy-control.ts
+          node --import tsx scripts/verify-policy-runs.ts
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
         env:

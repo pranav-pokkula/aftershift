@@ -1,8 +1,24 @@
 # AFTERSHIFT
 
+**All four tests pass. A refunded order still earns points. Which test is missing?**
+
+[Try the refund case](https://aftershift-nine.vercel.app/) · [Inspect the paired study](https://aftershift-nine.vercel.app/#study) · [Use your own policy](docs/endgame.md) · [Review the release](docs/review.md)
+
+AFTERSHIFT finds tests that distinguish plausible rules before a software change. Gemini reads a policy. A solver uses its guess to choose a question. A separate reference answers it. Only observed answers eliminate candidates. An operator can approve a unique, verified rule in a PostgreSQL sandbox and undo it after reload.
+
+![Refunded order earning 80 points despite passing all existing tests](docs/rewards.jpg)
+
+Try **Find missing tests**, then **Limit to one check**. Even a correct suggestion cannot unlock approval while competing rules still fit. Finish testing, export regression tests and check the goodwill exception after approval.
+
+**Does AI help?** Across [18 supported synthetic policies](evaluation/policy/results.md), Gemini-guided search used 107 additional answers, against 179 for balanced search and 173 for text matching. A repeat needed 95. All methods eventually recovered all 18. The measured improvement is fewer questions. This assumes reliable answers and a bounded six-flag policy.
+
+[Ten signed-out production sessions](docs/endgame.md) completed the workflow. Nine first requests used live Gemini and one used labeled balanced search at the shared minute limit. Cached suggestions are marked. The [offline replay](scripts/verify-policy-runs.ts) checks downloaded evidence and regression tests.
+
+## Earlier payment study
+
 **Paid $42. Receipt says $80. The API returned 200 OK.**
 
-[Try the live repair](https://aftershift-nine.vercel.app/) · [Inspect every model trial](https://aftershift-nine.vercel.app/#study) · [Run your own contract](docs/repair.md) · [Release checks](docs/first-release.md)
+[Try the live repair](https://aftershift-nine.vercel.app/payment) · [Inspect every model trial](https://aftershift-nine.vercel.app/payment#study) · [Run your own contract](docs/repair.md) · [Release checks](docs/first-release.md)
 
 One checkout reader feeds a receipt and a rewards app. When partial payments arrive, both trust the wrong field. Ask Gemini for a fix. AFTERSHIFT tests the proposal, rules out alternatives and checks three more purchases before you can switch the sandbox reader. Remove the partial tests and see why approval disappears even when every remaining test passes.
 
@@ -10,7 +26,7 @@ One checkout reader feeds a receipt and a rewards app. When partial payments arr
 
 Live Gemini sees the fixed demo schema and notice. The displayed fallback runs deterministic search. No money moves. Approval changes a session in PostgreSQL, and rollback exposes the original bug again. Try synthetic data privately in the browser or use the [CLI](docs/repair.md) in a test pipeline.
 
-[Ten public walkthroughs](docs/first-release.md) exposed a useful failure. Gemini answered every time and picked the wrong amount every time. The partial payment test rejected it in every session. The solver repaired all ten before approval.
+[Ten public walkthroughs on the previous build](docs/first-release.md) exposed a useful failure. Gemini answered every time and picked the wrong amount every time. The partial payment test rejected it in every session. The solver repaired all ten before approval.
 
 In a [frozen study](evaluation/semantic/results.md), the first model proposal matched 13/13 feasible contracts versus 9/13 for a lexical matcher. A repeat fell to 10/13 after three request errors. Both verified systems recovered all 13 and withheld three unsupported changes. The first comparison was inconclusive statistically (paired p = 0.125). The separate payment demo is outside the study.
 

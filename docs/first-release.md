@@ -1,6 +1,6 @@
 # Release review · December 24, 2026
 
-**Competitive, with material weaknesses remaining.** The most persuasive moment came during filming. Gemini selected the full authorization on the second live request. The partial capture test caught it. The corrected proposal survived independent consumer checks. A model can be wrong and the sandbox can still recover. [Try the failure](https://aftershift-nine.vercel.app/) · [Architecture](repair.md) · [Study](../evaluation/semantic/results.md) · [Competitor review](first-place-landscape.md)
+**Competitive, with material weaknesses remaining.** The most persuasive moment came during filming. Gemini selected the full authorization on the second live request. The partial capture test caught it. The corrected proposal survived independent consumer checks. A model can be wrong and the sandbox can still recover. [Try the failure](https://aftershift-nine.vercel.app/payment) · [Architecture](repair.md) · [Study](../evaluation/semantic/results.md) · [Competitor review](first-place-landscape.md)
 
 ## Release gates
 
