@@ -1,158 +1,67 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { charge, consumers, sample, original } from "../lib/semantic/charge";
-import type { View } from "../lib/store";
-import { ContractLab, download } from "./ContractLab";
+import { useState } from "react";
+import { Brand, useSandbox, useInferencePreference } from "./Sandbox";
+import { download } from "./ContractLab";
+import { legacy, rewards, labels, describeMask } from "../lib/policy/demo";
+import { encode, seed, type Rule } from "../lib/policy/search";
 import "./landing.css";
-import { Study } from "./Study";
-
-const repository = "https://github.com/pranav-pokkula/aftershift";
-const ledger = "/workspace?start=compiler";
-async function request(data?: object): Promise<View | null> {
-  const res = await fetch(
-    "/api/workspace?kind=demo" + (data ? "" : "&resume=1"),
-    {
-      cache: "no-store",
-      signal: AbortSignal.timeout(28000),
-      ...(data
-        ? {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-          }
-        : {}),
-    },
-  );
-  const body = await res.json();
-  if (!res.ok) throw Error(body?.error || "Unable to load the sandbox.");
-  return body;
-}
-const amount = (n: number) => "$" + (n / 100).toFixed(2);
-function Brand() {
+import "./policy.css";
+import Results from "./Results";
+const repo = "https://github.com/pranav-pokkula/aftershift";
+function explain(p: Rule) {
   return (
-    <a className="brand" href="/">
-      <svg width="35" height="32" viewBox="0 0 36 33" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M1 28l10-23h6L7 28z M11 28l10-23h6L17 28z M21 28l7-16 7 16z"
-        />
-      </svg>
-      AFTERSHIFT
-    </a>
+    [...p.required, ...p.forbidden.map((k) => "NOT " + k)].join(" AND ") +
+    (p.exceptions.length ? " OR " + p.exceptions.join(" OR ") : "")
   );
 }
-
+const old = encode(rewards, legacy).answers;
 export default function Home() {
-  const [v, set] = useState<View | null>(null),
-    [busy, wait] = useState(""),
-    [error, fail] = useState(""),
-    [paid, change] = useState(4200),
-    [live, toggle] = useState(true);
-  const lock = useRef(false),
-    key = useRef("");
-  useEffect(() => {
-    let stale = false;
-    void request()
-      .then((data) => {
-        if (!stale && !lock.current) set((old) => old ?? data);
-      })
-      .catch(() => {});
-    return () => {
-      stale = true;
-    };
-  }, []);
-  const r = v?.state.repair,
-    e = r?.evidence,
-    claim = e?.claim,
-    applied = r?.status === "applied",
-    restored = r?.status === "restored",
-    blocked = !!e && !e.safe,
-    ready = r?.status === "prepared" && !blocked && v?.version === e?.version;
-  const preview = ready && e?.safe ? e.safe : (r?.active ?? original);
-  const actual = consumers(preview, charge(8000, paid));
-  const receipt = actual.receipt === (paid / 100).toFixed(2),
-    perk = actual.perk === paid >= 6000;
-  async function send(command: {
-    type: string;
-    seal?: string;
-    limited?: boolean;
-    live?: boolean;
-  }) {
-    if (lock.current) return;
-    lock.current = true;
-    wait(
-      command.type === "repair"
-        ? command.live
-          ? "Asking Gemini…"
-          : "Checking readings…"
-        : command.type === "installRepair"
-          ? "Running postchecks…"
-          : "Restoring…",
-    );
-    fail("");
-    try {
-      let current = v ?? (await request());
-      if (!current) {
-        key.current ||= crypto.randomUUID();
-        current = await request({
-          type: "open",
-          kind: "demo",
-          requestId: key.current,
-        });
-        key.current = "";
-      }
-      if (!current) throw Error("Opening failed. Please retry.");
-      set(current);
-      const data = await request({
-        workspace: current.id,
-        version: current.version,
-        operation: crypto.randomUUID(),
-        command,
-      });
-      set(data);
-      change(4200);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      fail(
-        /fetch|abort|timeout|JSON|network|load failed/i.test(message)
-          ? "Connection interrupted. Check the saved state below or refresh before retrying."
-          : message,
-      );
-      try {
-        set(await request());
-      } catch {}
-    } finally {
-      wait("");
-      lock.current = false;
-    }
-  }
-  const run = (limited = false) => send({ type: "repair", live, limited });
-  const result = applied
-    ? "Installed in sandbox"
-    : restored
-      ? "Original reader restored"
-      : blocked
-        ? "Approval blocked"
-        : ready
-          ? "Verified preview"
-          : r
-            ? "Review expired"
-            : "Original reader";
+  const { v, busy, error, send } = useSandbox();
+  const [mask, setMask] = useState(7),
+    [live, toggle] = useInferencePreference("aftershift-page");
+  const r = v?.state.policy,
+    d = r?.data,
+    saved = v?.state.savedPolicy,
+    active = r?.phase === "active",
+    restored = r?.phase === "restored",
+    blocked = d && !d.safe,
+    ready = !!d?.safe && r?.phase === "review" && v?.version === d.version;
+  const reader = ready ? d.safe! : (r?.active ?? legacy);
+  const after = encode(rewards, reader).answers[mask],
+    before = old[mask];
+  const amount = mask & 1 ? 80 : 40;
+  const run = async (budget = 64, fresh = false) => {
+    if (await send({ type: "discoverPolicy", budget, live, fresh })) setMask(7);
+  };
+  const action = async () => {
+    if (active || ready) {
+      if (
+        await send(
+          active
+            ? { type: "restorePolicy" }
+            : { type: "activatePolicy", seal: r!.seal },
+        )
+      )
+        setMask(7);
+    } else await run();
+  };
+  const source =
+    d?.source === "live"
+      ? "Live Gemini · " +
+        ((d.suggestion?.telemetry.latencyMs ?? 0) / 1000).toFixed(1) +
+        "s"
+      : d?.source === "cached"
+        ? "Cached Gemini · no new request"
+        : "Balanced search · no model suggestion";
   return (
-    <div className="shift">
+    <div className="shift end">
       <div className="wrap">
         <header>
           <Brand />
           <nav aria-label="Main">
-            <a
-              onClick={() =>
-                document.querySelector("#lab details")?.setAttribute("open", "")
-              }
-              href="#lab"
-            >
-              Test your JSON
-            </a>
-            <a href={ledger}>Explore live demo</a>
+            <a href="#study">AI study</a>
+            <a href="/payment">Payment lab</a>
+            <a href="/workspace?start=compiler">Explore live demo</a>
             <a href="/workspace?start=customer">Workspace ↗</a>
           </nav>
         </header>
@@ -160,57 +69,70 @@ export default function Home() {
           <section className="incident">
             <article>
               <div className="label">
-                <b>200 OK</b> Payment API &nbsp; / &nbsp; Simulation
+                <b>4 / 4 tests pass</b> &nbsp; Rewards sandbox
               </div>
               <div aria-live="polite">
                 <h1>
-                  {ready ? (
+                  {active ? (
                     <>
-                      One fix.
+                      Refunds fixed.
                       <br />
-                      <i>Two apps pass.</i>
+                      <i>Try an exception.</i>
                     </>
-                  ) : applied ? (
+                  ) : ready ? (
                     <>
-                      Both apps
+                      One rule left.
                       <br />
-                      <i>are in sync.</i>
+                      <i>64 checks pass.</i>
                     </>
                   ) : blocked ? (
                     <>
-                      Two fields.
+                      Still ambiguous.
                       <br />
-                      <i>No verdict.</i>
+                      <i>Approval blocked.</i>
                     </>
                   ) : restored ? (
                     <>
-                      Old code.
+                      Rule restored.
                       <br />
-                      <i>{paid === 8000 ? "Bug hidden." : "Same bug."}</i>
+                      <i>Bug reproduced.</i>
                     </>
                   ) : (
                     <>
-                      Paid ${paid / 100}.<br />
+                      Tests pass.
+                      <br />
                       <i>
-                        {paid === 8000 ? "Bug hidden." : "Receipt says $80."}
+                        Refunds still
+                        <br />
+                        earn points.
                       </i>
                     </>
                   )}
                 </h1>
                 <p>
-                  {ready
-                    ? claim?.plan && e?.search.attempts.length
-                      ? "Gemini’s proposal failed example " +
-                        (e.search.attempts[0].row + 1) +
-                        ". AFTERSHIFT switched to the captured amount and verified both apps on three more purchases."
-                      : "Read the captured amount instead of the authorization. Three unseen purchases passed both app checks, including the $60 rewards cutoff."
-                    : applied
-                      ? "The sandbox now uses the new reader. Drag the amount across $60 to test both apps. Reload to check persistence."
+                  {active
+                    ? "The new rule is installed. Switch on a goodwill pass to honor an exception, or reload to check persistence."
+                    : ready
+                      ? d.source === "rules"
+                        ? "Balanced search identified the missing refund check after " +
+                          d.steps.length +
+                          " questions. All 64 orders passed before approval."
+                        : "AFTERSHIFT found the missing refund check. It asked the simulated store " +
+                          d.steps.length +
+                          " questions. Balanced search needed " +
+                          d.baseline.length +
+                          ". Both reached the same rule."
                       : blocked
-                        ? "Full payments make two fields look identical. Even a passing proposal needs more evidence. Add a partial payment to separate them."
+                        ? d.remaining +
+                          " rules still fit after " +
+                          d.steps.length +
+                          (d.steps.length === 1
+                            ? " extra check."
+                            : " extra checks.") +
+                          " Keep testing before changing the rewards app."
                         : restored
-                          ? "Rollback restored the old reader. Partial payments are still enabled, so the receipt and rewards bug returns."
-                          : "Checkout now collects partial payments. Two apps still use the full authorization. AFTERSHIFT tests an AI repair before you switch either app."}
+                          ? "The original rule is back. It passes all four old tests but disagrees with the store on four refunded orders."
+                          : "A store issues points after a full refund. AFTERSHIFT reads the policy, finds the missing tests and verifies a repair before you switch rules."}
                 </p>
               </div>
               {v?.state.pilot?.active ? (
@@ -218,279 +140,315 @@ export default function Home() {
                   Finish the active investigation →
                 </a>
               ) : (
-                <div className="actions">
-                  <button
-                    className="go"
-                    disabled={!!busy}
-                    onClick={() =>
-                      applied
-                        ? send({ type: "undoRepair" })
-                        : ready
-                          ? send({ type: "installRepair", seal: r.seal })
-                          : run()
-                    }
-                  >
-                    {busy ||
-                      (applied
-                        ? "Roll back reader"
-                        : ready
-                          ? "Approve in sandbox"
-                          : blocked
-                            ? "Add partial payments"
-                            : live
-                              ? "Find a fix with Gemini"
-                              : "Find a fix with rules")}{" "}
-                    <span aria-hidden="true">→</span>
-                  </button>
-                  {!applied && !ready && (
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={live}
+                <>
+                  <div className="actions">
+                    <button className="go" onClick={action} disabled={!!busy}>
+                      {busy ||
+                        (active
+                          ? "Roll back policy"
+                          : ready
+                            ? "Approve in sandbox"
+                            : blocked
+                              ? "Finish testing"
+                              : live
+                                ? saved
+                                  ? "Reuse Gemini & retest"
+                                  : "Find missing tests"
+                                : "Run balanced search")}{" "}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    {ready ? (
+                      <button
+                        className="link"
+                        onClick={() => run(1)}
                         disabled={!!busy}
-                        onChange={(ev) => toggle(ev.target.checked)}
-                      />{" "}
-                      Live AI
-                    </label>
-                  )}
-                  {ready && (
+                      >
+                        Limit to one check
+                      </button>
+                    ) : (
+                      !active && (
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={live}
+                            disabled={!!busy}
+                            onChange={(ev) => toggle(ev.target.checked)}
+                          />
+                          Use Gemini
+                        </label>
+                      )
+                    )}
+                  </div>
+                  <div className="fine" role="status">
+                    {busy ||
+                      (d
+                        ? (d.reason ? d.reason + " " : "") +
+                          source +
+                          " · " +
+                          (active
+                            ? "installed"
+                            : ready
+                              ? "preview"
+                              : blocked
+                                ? "withheld"
+                                : restored
+                                  ? "restored"
+                                  : "approval expired")
+                        : live
+                          ? "Gemini sees the store policy and six field descriptions."
+                          : "No inference request. Each test splits the remaining rules.")}
+                  </div>
+                  {saved && !active && live && (
                     <button
                       className="link"
                       disabled={!!busy}
-                      onClick={() =>
-                        send({ type: "repair", limited: true, live: false })
-                      }
+                      onClick={() => run(64, true)}
                     >
-                      Remove partial tests
+                      Request fresh Gemini analysis
                     </button>
                   )}
-                </div>
+                </>
               )}
-              <div className="fine" role="status">
-                {busy ||
-                  (e
-                    ? (claim?.plan
-                        ? "Live Gemini · " +
-                          (claim.telemetry.latencyMs / 1000).toFixed(1) +
-                          "s · "
-                        : "") +
-                      (e.reason ? e.reason + " " : "") +
-                      (!claim?.plan ? "Rules only · " : "") +
-                      result
-                    : live
-                      ? "Gemini sees the demo schema and notice only. Rules take over if unavailable."
-                      : "Local rules on the server. No model request.")}
-              </div>
-              {error && <p role="alert">{error}</p>}
+              {error && (
+                <p role="alert">
+                  {error} <a href="/">Refresh</a>
+                </p>
+              )}
             </article>
-            <section
-              className="board"
-              aria-label="Interactive payment simulator"
-            >
+            <section className="board" aria-label="Order simulator">
               <div className="meta">
-                <span>Checkout / USD</span>
-                <strong>{result}</strong>
+                <span>Test order / USD</span>
+                <strong>
+                  {active
+                    ? "Installed"
+                    : ready
+                      ? "Verified preview"
+                      : restored
+                        ? "Rolled back"
+                        : "Original rule"}
+                </strong>
               </div>
-              <div className="track">
-                <div>
-                  <small>Authorized</small>
-                  <b>$80.00</b>
+              <div className="pass">
+                <div className="stamp" aria-hidden="true">
+                  ✦
                 </div>
-                <div>
-                  <small>Collected</small>
-                  <b>{amount(paid)}</b>
+                <small>
+                  {mask & 4 ? "Member" : "Guest"} &nbsp; / &nbsp; Order $
+                  {amount}
+                </small>
+                <output aria-label="Points awarded">
+                  {after ? "+80" : "0"} <span>points</span>
+                </output>
+                <div className="tear" />
+                <div className="passbottom">
+                  <b>{mask & 2 ? "Refunded in full" : "Kept purchase"}</b>
+                  <span>
+                    {mask & 32
+                      ? "Goodwill pass"
+                      : mask & 2 && after
+                        ? "Check refund rule"
+                        : mask & 2
+                          ? "No reward"
+                          : "Standard policy"}
+                  </span>
                 </div>
               </div>
-              <input
-                aria-label="Amount collected in cents"
-                type="range"
-                min={100}
-                max={8000}
-                step={100}
-                value={paid}
-                onChange={(ev) => change(+ev.target.value)}
-                aria-valuetext={amount(paid)}
-              />
-              <div className="wire">
-                <svg
-                  viewBox="0 0 400 56"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path d="M200 0V26H96Q88 26 88 34V56M200 26H304Q312 26 312 34V56" />
-                </svg>
-                <code>{preview[0].path} ÷ 100</code>
-              </div>
-              <div className="prints">
-                <div className="slip">
-                  <small>Receipt app</small>
-                  <output>{"$" + actual.receipt}</output>
-                  <em className={receipt ? "good" : ""}>
-                    {receipt ? "✓ Matches" : "Expected " + amount(paid)}
-                  </em>
-                  <div className="bars" />
-                </div>
-                <div className="reward">
-                  <small>Rewards app</small>
-                  <output>{actual.perk ? "Unlocked" : "Locked"}</output>
-                  <em className={perk ? "good" : ""}>
-                    {perk ? "✓ Correct" : "Should be locked"}
-                  </em>
-                  <div className="rule">★ &nbsp; $60 minimum</div>
-                </div>
+              <div className="switches">
+                {labels.map((t, i) => (
+                  <button
+                    key={t}
+                    aria-pressed={!!(mask & (1 << i))}
+                    onClick={() => setMask(mask ^ (1 << i))}
+                  >
+                    <span aria-hidden="true">
+                      {mask & (1 << i) ? "✓" : "+"}
+                    </span>
+                    {t}
+                  </button>
+                ))}
               </div>
               <div className="hint">
-                ↔ &nbsp; Drag the slider to test another payment
+                {before !== after
+                  ? "Original " +
+                    (before ? "80" : "0") +
+                    " points → verified " +
+                    (after ? "80" : "0") +
+                    " points"
+                  : "Toggle any condition to test a different order."}{" "}
+                <button className="link" onClick={() => setMask(7)}>
+                  Reset
+                </button>
               </div>
             </section>
           </section>
-          <section className="trail">
+          <section className="trail" id="evidence">
             <div className="meta">
-              <h2>{e ? "Repair evidence" : "What failed?"}</h2>
-              <a href={sample.source} target="_blank" rel="noreferrer">
-                Stripe Charge reference ↗
-              </a>
+              <h2>{d ? "Why this rule?" : "What the four tests miss"}</h2>
+              <a href={repo + "/blob/main/docs/endgame.md"}>How it works ↗</a>
             </div>
-            <div className="cells">
-              <div>
-                <small>01 / Original</small>
-                <b>amount → $80</b>
-                <p>
-                  The authorization still looks valid. Both apps trust it when
-                  only $42 was collected.
-                </p>
-              </div>
-              <div>
-                <small>
-                  02 / {claim?.plan ? "Gemini proposal" : "Candidate"}
-                </small>
-                <b>
-                  {claim?.plan?.[0]?.path ??
-                    e?.search.plan?.[0]?.path ??
-                    "Read the right field"}
-                </b>
-                <p>
-                  {!e
-                    ? "The model gets descriptions and units. Expected answers stay hidden."
-                    : e.search.attempts.length
-                      ? "Example " +
-                        (e.search.attempts[0].row + 1) +
-                        " rejected the first mapping. The search removed every option that failed the same check."
-                      : claim?.plan
-                        ? "Gemini’s first mapping matched the supplied examples."
-                        : "Deterministic search checked the supplied examples."}
-                </p>
-              </div>
-              <div>
-                <small>03 / Verification</small>
-                <b>
-                  {blocked
-                    ? "2 possible sources"
-                    : e
-                      ? e.witness.excluded +
-                        " of " +
-                        e.witness.possible +
-                        " options ruled out"
-                      : "Try to disprove it"}
-                </b>
-                <p>
-                  {blocked
-                    ? "Two full charges pass either way. Approval stays locked."
-                    : e
-                      ? "Example " +
-                        (e.witness.rows[0] + 1) +
-                        " alone separates the accepted mapping from every alternative."
-                      : "Check every allowed field and conversion. Hold approval if two readings still fit."}
-                </p>
-              </div>
-            </div>
-            {!blocked && !ready && !applied && (
-              <button
-                className="link"
-                disabled={!!busy}
-                onClick={() => run(true)}
-              >
-                Try with full payments only →
-              </button>
-            )}
-            {e && r && (
-              <details>
-                <summary>Inspect tests, model input and rollback</summary>
-                <p>
-                  Frozen examples are independent of the slider. The sandbox
-                  changes only this session’s payment reader. No money moves.
-                </p>
-                {e.task.examples.map(({ body, expected }, i) => (
-                  <div className="check" key={i}>
-                    #{i + 1} · {String(body.amount)} authorized /{" "}
-                    {String(body.amount_captured)} captured (¢) · expected $
-                    {expected?.total} · original{" "}
-                    {e.baseline[i].passed ? "passed" : "failed"}
+            <p className="policyText">“{rewards.policy}”</p>
+            {d ? (
+              <>
+                <div className="cells">
+                  <div>
+                    <small>01 / Existing coverage</small>
+                    <b>{d.start} rules fit</b>
+                    <p>
+                      Four passing tests leave a refund loophole. The model
+                      cannot see the reference answers.
+                    </p>
                   </div>
-                ))}
-                {e.checks.map(({ expected, passed }, i) => (
-                  <div className="check" key={i}>
-                    Held out · ${expected.receipt} /{" "}
-                    {expected.perk ? "reward" : "no reward"} ·{" "}
-                    {passed ? "passed" : "failed"}
-                    {r.status === "restored"
-                      ? " · restored reader " +
-                        (r.afterRollback[i].passed ? "passed" : "failed")
-                      : r.status === "applied"
-                        ? " · postcheck " +
-                          (r.postcheck[i].passed ? "passed" : "failed")
-                        : ""}
+                  <div>
+                    <small>02 / New tests</small>
+                    <b>
+                      {d.steps.length} additional{" "}
+                      {d.steps.length === 1 ? "question" : "questions"}
+                    </b>
+                    <p>
+                      {d.found
+                        ? "A refunded member order with no goodwill pass reveals the mistake."
+                        : "The reference sandbox answers one yes or no question per test."}
+                    </p>
                   </div>
-                ))}
-                {e.search.attempts.map(({ plan, row }, i) => (
-                  <div className="check" key={i}>
-                    Rejected on #{row + 1} · {plan[0].path} · {plan[0].op}
+                  <div>
+                    <small>03 / Decision</small>
+                    <b>
+                      {d.safe
+                        ? "64 / 64 outcomes match"
+                        : d.remaining + " candidates remain"}
+                    </b>
+                    <p>
+                      {d.safe
+                        ? "An independent check covers every combination of six flags. No real accounts change."
+                        : "A plausible suggestion cannot authorize a switch."}
+                    </p>
                   </div>
-                ))}
-                {e.safe && (
-                  <div className="check">
-                    Verified · {e.safe[0].path} · {e.safe[0].op}
-                  </div>
-                )}
-                <p>Model context when enabled</p>
-                <pre>
-                  {JSON.stringify(
-                    {
-                      provider: sample.provider,
-                      notice: sample.notice,
-                      fields: sample.fields,
-                      targets: sample.targets,
-                    },
-                    null,
-                    2,
+                </div>
+                <div className="proof">
+                  <small>Old rule</small>
+                  <code>{explain(legacy)}</code>
+                  {d.suggestion?.plan && (
+                    <>
+                      <small>Model proposal</small>
+                      <code>{explain(d.suggestion.plan)}</code>
+                    </>
                   )}
-                </pre>
-                <button onClick={() => download("aftershift-repair.json", r)}>
-                  Download repair evidence
-                </button>
-              </details>
+                  {d.safe && (
+                    <>
+                      <small>Verified rule</small>
+                      <code>{explain(d.safe)}</code>
+                    </>
+                  )}
+                </div>
+                <h3>Replay the questions</h3>
+                <p>
+                  Each row shows the true flags. All other flags are off. Choose
+                  an order to try it above.
+                </p>
+                {d.steps.map((s) => (
+                  <div className="probe" key={s.mask}>
+                    <button
+                      className="link"
+                      onClick={() => {
+                        setMask(s.mask);
+                        document
+                          .querySelector(".board")
+                          ?.scrollIntoView({ block: "center" });
+                      }}
+                    >
+                      {describeMask(s.mask).join(" + ") || "No flags"}
+                    </button>
+                    <span>
+                      {s.allow ? "Award" : "Deny"}
+                      {old[s.mask] !== s.allow ? " · old rule fails" : ""}
+                    </span>
+                    <b>
+                      {s.before} → {s.after}
+                    </b>
+                  </div>
+                ))}
+                <p>
+                  The reference service is a synthetic store function. In the
+                  same simulation, balanced search reaches one rule after{" "}
+                  {d.baseline.length} extra labels. The final exhaustive check
+                  runs separately.
+                </p>
+                <div className="actions">
+                  <button onClick={() => download("aftershift-policy.json", r)}>
+                    Download evidence
+                  </button>
+                  {d.safe && (
+                    <button
+                      className="link"
+                      onClick={() =>
+                        download("reward-tests.json", {
+                          brief: rewards,
+                          rule: d.safe,
+                          examples: d.tests,
+                        })
+                      }
+                    >
+                      Export regression tests
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="cells">
+                <div>
+                  <small>01 / Ambiguity</small>
+                  <b>759 possible rules</b>
+                  <p>
+                    Four examples pass even when the refund check is missing.
+                  </p>
+                </div>
+                <div>
+                  <small>02 / Investigation</small>
+                  <b>Ask better questions</b>
+                  <p>
+                    Gemini suggests a rule. AFTERSHIFT selects orders that can
+                    disprove it using a simulated reference service.
+                  </p>
+                </div>
+                <div>
+                  <small>03 / Approval</small>
+                  <b>Check every combination</b>
+                  <p>
+                    All 64 orders must match before installation. Only this
+                    sandbox changes.
+                  </p>
+                </div>
+              </div>
             )}
+            <details>
+              <summary>See the original tests</summary>
+              {seed.map((m) => (
+                <div key={m} className="check">
+                  {describeMask(m).join(" + ") || "No flags"} →{" "}
+                  {old[m] ? "Award" : "Deny"}
+                </div>
+              ))}
+            </details>
           </section>
-          <ContractLab />
-          <section className="trail" id="study">
-            <h2>How much does AI help?</h2>
+          <Results />
+          <section className="trail">
+            <h2>Try your own contract</h2>
             <p>
-              On 13 feasible tasks Gemini got 13 right on its first try, then 10
-              in a repeat with three request errors. Rules alone got 9. After
-              search and verification, both recovered all 13 and withheld all
-              three unsupported changes. This small study cannot establish a
-              general advantage.
+              Run six-flag policy discovery from the command line or test your
+              JSON response mappings in a private browser tab.
             </p>
-            <Study />
-            <a href={repository + "/blob/main/evaluation/semantic/results.md"}>
-              Inspect the paired study ↗
-            </a>
+            <div className="actions">
+              <a href={repo + "/blob/main/docs/endgame.md"}>Policy CLI ↗</a>
+              <a href="/payment#lab">Open JSON lab →</a>
+              <a href="/payment#study">Earlier adapter study →</a>
+            </div>
           </section>
         </main>
         <footer>
           <Brand />
-          <a href={ledger}>Ticket migration →</a>
-          <a href={repository}>GitHub ↗</a>
+          <a href="/payment">Payment lab →</a>
+          <a href="/workspace?start=customer">Workspace ↗</a>
+          <a href={repo}>GitHub ↗</a>
         </footer>
       </div>
     </div>

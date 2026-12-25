@@ -21,7 +21,14 @@ function verifyApps(p: Plan) {
     };
   });
 }
-type Proposal = Awaited<ReturnType<typeof propose>>;
+export type Proposal = Awaited<ReturnType<typeof propose>>;
+export function reusablePayment(a?: Proposal | null) {
+  return !!(
+    a?.plan &&
+    !a.invalid &&
+    a.requestHash === digest([instruction, context(sample)])
+  );
+}
 function proof(
   version: number,
   scope: string,
@@ -96,9 +103,10 @@ export async function prepareRepair(
   live: boolean,
   limit?: string,
   ask = propose,
+  cached = false,
 ) {
   let claim: Proposal | null = null;
-  let reason = limit ?? "";
+  let reason = limit ?? (cached ? "Reused an earlier matching proposal." : "");
   if (live && !limit) {
     try {
       claim = await ask(sample);

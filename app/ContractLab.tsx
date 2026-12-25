@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sample } from "../lib/semantic/charge";
 import { inspect } from "../lib/semantic/local";
 import { execute } from "../lib/semantic/adapter";
@@ -19,6 +19,10 @@ export function ContractLab() {
     [error, fail] = useState(""),
     [body, update] = useState(""),
     [output, show] = useState("");
+  useEffect(() => {
+    if (location.hash === "#lab")
+      document.querySelector("#lab details")?.setAttribute("open", "");
+  }, []);
   function run() {
     fail("");
     show("");

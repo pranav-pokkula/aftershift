@@ -51,7 +51,7 @@ try {
     }
     const start = performance.now();
     try {
-      await p.goto(base);
+      await p.goto(base + "/payment");
       await button("Find a fix with Gemini").waitFor();
       await check("original");
       if (index % 3 === 1) {

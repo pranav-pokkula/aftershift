@@ -3,6 +3,7 @@ import {
   geminiModels,
   quotaGate,
   reserveRequest,
+  localAttempt,
   QuotaStop,
 } from "./model-quota";
 import { z } from "zod";
@@ -208,6 +209,7 @@ export async function structured<T>(
       model = recording.model;
     const jsonSchema = z.toJSONSchema(schema);
     delete jsonSchema.$schema;
+    await localAttempt();
     const resp = await fetch("http://127.0.0.1:48763/v1/chat/completions", {
       method: "POST",
       headers: { "content-type": "application/json" },

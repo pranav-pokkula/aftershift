@@ -7,6 +7,7 @@ import { z } from "zod";
 import {
   command,
   nextCommand,
+  reuseModel,
   advance,
   fresh,
   UserError,
@@ -157,15 +158,22 @@ async function mutateOwned(
       if (row.version !== input.version)
         throw new UserError("Stale workspace version. Refresh and retry.", 409);
       const step = nextCommand(row.state, input.command);
-      const live = !modelLimit && "live" in step && step.live === true;
+      const live =
+        !modelLimit &&
+        "live" in step &&
+        step.live === true &&
+        !reuseModel(row.state, step);
       if (live && !modelEnabled())
         throw new ModelLimit(
           "Live inference is unavailable. Choose deterministic execution.",
         );
       let modelLease: { key: string; owner: number } | null = null;
       const hosted =
-        live && (step.type === "repair" || modelLabel() === "Gemini");
-      const reserved = hosted ? 2 : live ? 1 : 0;
+        live &&
+        (step.type === "discoverPolicy" ||
+          step.type === "repair" ||
+          modelLabel() === "Gemini");
+
       if (hosted) {
         // Each slot outlives the route deadline. A terminated request cannot strand a slot.
         for (const slot of [0, 1]) {
@@ -188,17 +196,9 @@ async function mutateOwned(
           );
       }
       const quota = await c.query(
-        "UPDATE aftershift_workspaces SET model_calls=model_calls+$2,request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND (NOT $3 OR model_calls+$2<=4) AND version<500 RETURNING id",
-        [row.id, reserved, live],
+        "UPDATE aftershift_workspaces SET request_count=CASE WHEN window_start<now()-interval '1 minute' THEN 1 ELSE request_count+1 END,window_start=CASE WHEN window_start<now()-interval '1 minute' THEN now() ELSE window_start END WHERE id=$1 AND (window_start<now()-interval '1 minute' OR request_count<60) AND version<500 RETURNING id",
+        [row.id],
       );
-      if (!quota.rowCount && live) {
-        const calls = await c.query(
-          "SELECT model_calls FROM aftershift_workspaces WHERE id=$1",
-          [row.id],
-        );
-        if (calls.rows[0].model_calls + reserved > 4)
-          throw new ModelLimit("Workspace inference limit reached.", 429);
-      }
       if (!quota.rowCount)
         throw new UserError(
           "Workspace request or inference quota reached. Try later or choose deterministic mode.",
@@ -213,7 +213,14 @@ async function mutateOwned(
     if (
       e instanceof ModelLimit &&
       !modelLimit &&
-      ["autopilot", "continue", "repair"].includes(input.command.type)
+      [
+        "autopilot",
+        "continue",
+        "repair",
+        "discoverPolicy",
+        "plan",
+        "notice",
+      ].includes(input.command.type)
     )
       return mutateOwned(ownerHash, input, e.message);
     throw e;
@@ -222,6 +229,7 @@ async function mutateOwned(
   const out = await quotaContext
     .run(
       {
+        workspace: input.workspace,
         lane: process.env.VERCEL
           ? snapshot.row.state.kind === "demo"
             ? "judge"

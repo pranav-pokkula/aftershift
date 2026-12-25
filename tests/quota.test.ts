@@ -30,6 +30,36 @@ test(
       scoped.searchParams.set("options", "-c search_path=" + schema);
       process.env.DATABASE_URL = scoped.toString();
       const m = geminiModels.routine;
+      const scopedAttempt = (id: string) =>
+        quotaContext.run({ lane: "lab", workspace: id }, () =>
+          quotaGate.reserve(m, 1000),
+        );
+      const attempts = await Promise.allSettled(
+        Array.from({ length: 7 }, () => scopedAttempt("same")),
+      );
+      assert.equal(attempts.filter((a) => a.status === "fulfilled").length, 4);
+      await assert.rejects(scopedAttempt("same"), /Workspace busy/);
+      await scopedAttempt("other");
+      assert.equal(
+        (
+          await admin.query(
+            "SELECT count(*)::int n FROM " + schema + ".aftershift_admissions",
+          )
+        ).rows[0].n,
+        10,
+      );
+      await admin.query(
+        "UPDATE " +
+          schema +
+          ".aftershift_admissions SET expires_at=expires_at-interval '65 seconds'",
+      );
+      await scopedAttempt("same");
+      await admin.query(
+        "UPDATE " +
+          schema +
+          ".aftershift_admissions SET expires_at=expires_at-interval '25 hours'",
+      );
+
       const reserve = () =>
         quotaContext.run({ lane: "lab" }, () => quotaGate.reserve(m, 1000));
       const simultaneous = await Promise.allSettled(

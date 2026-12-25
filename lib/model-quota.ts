@@ -11,6 +11,7 @@ type Lane = "judge" | "customer" | "lab";
 export const quotaContext = new AsyncLocalStorage<{
   lane: Lane;
   bulk?: boolean;
+  workspace?: string;
   target?: Model;
 }>();
 export function chooseModel(
@@ -53,6 +54,30 @@ function prefix(model: Model) {
     24,
   );
 }
+// A workspace can use four actual attempts in a sliding minute, across tiers.
+// The per-provider quotas below are global, independent and unchanged.
+export async function workspaceAttempt(c: import("pg").PoolClient, id: string) {
+  const prefix = digest("aftershift-workspace-window/v1/" + id).slice(0, 24);
+  await c.query("SELECT pg_advisory_xact_lock(hashtext($1))", [prefix]);
+  const result = await c.query(
+    "SELECT count(*)::int AS used, ceil(extract(epoch from min(expires_at)-now()))::int AS seconds FROM aftershift_admissions WHERE bucket BETWEEN $1 AND $2 AND expires_at>now()",
+    [prefix + "0".repeat(40), prefix + "f".repeat(40)],
+  );
+  const { used, seconds } = result.rows[0];
+  if (used >= 4)
+    throw new QuotaStop(
+      seconds * 1000,
+      "Workspace busy. Try fresh inference in " + seconds + "s.",
+    );
+  await c.query(
+    "INSERT INTO aftershift_admissions VALUES($1,now()+interval '60 seconds',1)",
+    [prefix + randomBytes(20).toString("hex")],
+  );
+}
+export async function localAttempt() {
+  const id = quotaContext.getStore()?.workspace;
+  if (id) await transaction((c) => workspaceAttempt(c, id));
+}
 export const quotaGate = {
   async reserve(model: Model, estimatedTokens: number) {
     const budget =
@@ -64,6 +89,8 @@ export const quotaGate = {
     const key = prefix(model),
       cooldown = digest("aftershift-provider-cooldown/" + model);
     await transaction(async (c) => {
+      const workspace = quotaContext.getStore()?.workspace;
+      if (workspace) await workspaceAttempt(c, workspace);
       await c.query("SELECT pg_advisory_xact_lock(hashtext($1))", [key]);
       const pause = await c.query(
         "SELECT 1 FROM aftershift_admissions WHERE bucket=$1 AND expires_at>now()",
@@ -87,7 +114,9 @@ export const quotaGate = {
       if (row.minute >= budget[0] || row.tokens + estimatedTokens > budget[1])
         throw new QuotaStop(
           Math.max(100, Math.ceil(Number(row.wait)) + 100),
-          "Model minute allocation reached.",
+          "Model minute allocation reached. Try again in " +
+            Math.max(1, Math.ceil(Number(row.wait) / 1000)) +
+            "s.",
         );
       await c.query(
         "INSERT INTO aftershift_admissions VALUES($1,now()+interval '24 hours',$2)",

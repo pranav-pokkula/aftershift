@@ -7,7 +7,7 @@ for (const width of [360, 1280])
       width,
     async ({ page }) => {
       await page.setViewportSize({ width, height: 850 });
-      await page.goto("/");
+      await page.goto("/payment");
       const button = (name: string) => page.getByRole("button", { name });
       await page.getByLabel("Live AI").uncheck();
       await button("Try with full").click();
@@ -53,7 +53,7 @@ for (const width of [360, 1280])
 test("replay compares distinct proposals, repeat failures and refusals without a model", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/payment");
   const section = page.locator("#study");
   await expect(section).toContainText("0 / 3 examples passed");
   await expect(section).toContainText("18");

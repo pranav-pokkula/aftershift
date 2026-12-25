@@ -32,11 +32,36 @@ import {
   type Certificate,
 } from "./compiler/certificate";
 import { ticket, examples } from "./compiler/tickets";
-import { prepareRepair, transition, type Repair } from "./semantic/recovery";
+import {
+  discover as discoverPolicy,
+  reusable,
+  switchPolicy,
+  type Audit,
+  type Suggestion,
+} from "./policy/session";
+import {
+  prepareRepair,
+  transition,
+  type Repair,
+  reusablePayment,
+  type Proposal,
+} from "./semantic/recovery";
 const live = z.union([z.boolean(), z.literal("replay")]).default(false);
 export const command = z.discriminatedUnion("type", [
   z.strictObject({
+    type: z.literal("discoverPolicy"),
+    live: z.boolean(),
+    budget: z.number().int().min(1).max(64),
+    fresh: z.boolean().optional(),
+  }),
+  z.strictObject({
+    type: z.literal("activatePolicy"),
+    seal: z.string().length(64),
+  }),
+  z.strictObject({ type: z.literal("restorePolicy") }),
+  z.strictObject({
     type: z.literal("repair"),
+    fresh: z.boolean().optional(),
     limited: z.boolean(),
     live: z.boolean(),
   }),
@@ -158,6 +183,10 @@ export type Phase =
   | "Cancelled"
   | "Superseded";
 export type State = {
+  policy?: Audit;
+  savedPolicy?: Suggestion;
+  savedPayment?: Proposal;
+  paymentReused?: boolean;
   repair?: Repair;
   certificate?: Certificate;
   ticketProbe?: { input: string; route: string | null; status: number };
@@ -307,6 +336,13 @@ const binding = (s: State, version: number) =>
 type Command = z.infer<typeof command>;
 type StepCommand = Exclude<Command, { type: "autopilot" | "continue" }>;
 
+export function reuseModel(s: State, c: StepCommand) {
+  if (c.type === "repair")
+    return c.live && !c.fresh && reusablePayment(s.savedPayment);
+  if (c.type === "discoverPolicy")
+    return c.live && !c.fresh && reusable(s.savedPolicy);
+  return false;
+}
 export function nextCommand(s: State, cmd: Command): StepCommand {
   if (cmd.type === "autopilot") {
     requireThat(
@@ -371,9 +407,53 @@ export async function advance(
   if (s.repair?.status === "applied")
     requireThat(
       !["scenario", "reset", "repair"].includes(cmd.type),
-      "Restore the payment reader on the home page first.",
+      "Restore the payment reader at /payment first.",
+    );
+  if (s.policy?.phase === "active")
+    requireThat(
+      !["reset", "scenario", "discoverPolicy"].includes(cmd.type),
+      "Restore the rewards policy on the home page first.",
     );
   switch (cmd.type) {
+    case "discoverPolicy":
+    case "activatePolicy":
+    case "restorePolicy": {
+      requireThat(
+        s.kind === "demo" && !original.pilot?.active,
+        "Finish the demo investigation first.",
+      );
+      if (cmd.type === "discoverPolicy") {
+        s.policy = await discoverPolicy(
+          scope,
+          version + 1,
+          cmd.budget,
+          cmd.live,
+          reuseModel(s, cmd) ? s.savedPolicy : undefined,
+          modelLimit,
+        );
+        if (s.policy.data.suggestion) s.savedPolicy = s.policy.data.suggestion;
+        mode = s.policy.data.source;
+        detail = s.policy.data.safe
+          ? "Identified one rewards rule and verified all 64 decisions."
+          : "Multiple rules remain. Approval blocked.";
+      } else {
+        requireThat(s.policy, "Test the policy first.");
+        try {
+          s.policy = switchPolicy(s.policy, scope, version, cmd);
+        } catch {
+          throw new UserError(
+            "Policy evidence expired or incomplete. Test again.",
+            409,
+          );
+        }
+        detail =
+          cmd.type === "activatePolicy"
+            ? "Installed the rewards rule in this sandbox."
+            : "Restored the previous rewards rule.";
+      }
+      checkpoint(s.policy.phase);
+      break;
+    }
     case "repair":
     case "installRepair":
     case "undoRepair": {
@@ -382,16 +462,23 @@ export async function advance(
         "Finish the demo investigation before changing a payment reader.",
       );
       if (cmd.type === "repair") {
+        s.paymentReused = reuseModel(s, cmd);
         s.repair = await prepareRepair(
           version + 1,
           scope,
           cmd.limited,
           cmd.live,
           modelLimit,
+          s.paymentReused ? async () => s.savedPayment! : undefined,
+          s.paymentReused,
         );
-        mode = s.repair.evidence.claim?.plan
-          ? "live Gemini + deterministic checks"
-          : "deterministic";
+        if (s.repair.evidence.claim?.plan)
+          s.savedPayment = s.repair.evidence.claim;
+        mode = s.paymentReused
+          ? "cached Gemini + new checks"
+          : s.repair.evidence.claim?.plan
+            ? "live Gemini + deterministic checks"
+            : "deterministic";
         detail = s.repair.evidence.safe
           ? "Verified the payment adapter against both sandbox consumers."
           : "No unambiguous payment adapter. Approval withheld.";
@@ -656,7 +743,7 @@ export async function advance(
         s.graph,
         modelLimit ? false : cmd.live,
       ).catch((error) => {
-        if (!automated || !cmd.live) throw error;
+        if (cmd.live !== true) throw error;
         return {
           facts: identify(source, s.graph),
           telemetry: {
@@ -755,7 +842,7 @@ export async function advance(
         },
         modelLimit ? false : cmd.live,
       ).catch((error) => {
-        if (!automated || !cmd.live) throw error;
+        if (cmd.live !== true) throw error;
         return {
           ids: catalog.map((p) => p.id),
           assumptions: [],
