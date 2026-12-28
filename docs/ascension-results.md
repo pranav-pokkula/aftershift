@@ -1,10 +1,12 @@
 # Experiments and fault report · December 24, 2026
 
+Historical Ascension experiment. See the [Endgame policy study](../evaluation/policy/results.md) for the submission release's primary comparison.
+
 [Pre-run protocol](../evaluation/ascension/protocol.md) · [Source inventory](../evaluation/ascension/inputs.json) · [Expected results](../evaluation/ascension/oracle.json) · [Scoring code](../scripts/asc-eval.ts) · [Raw outcomes](../public/evaluation/ascension.json) · [Computed summary](../public/evaluation/asc-summary.json)
 
 ## First pass
 
-Inputs and protocol were committed at 9cc47fd. The first oracle serialized the auth field into the expected answer column and the mapping into event. Type checking caught it before inference. Commit 7d75ed3 froze the corrected labels, hashes and runner. The author saw all tasks while developing rules. This is a first-run controlled test on new cases with potential author leakage. It is weaker than independently held-out confirmation.
+Inputs and protocol were committed at 9cc47fd. The first oracle serialized the auth field into the expected answer column and the mapping into event. Type checking caught it before inference. Commit 7d75ed3 froze the corrected labels, hashes and runner. The AI-assisted development process had access to all tasks while developing rules. The frozen protocol's description of paraphrases refers to the scenario text. No independently human-authored case set was established. This is a first-run controlled test on new cases with potential author leakage. It is weaker than independently held-out confirmation.
 
 Eight provider documents are distinct, including four related Places guides, plus two synthetic notices. Each task pairs a short paraphrase with synthetic fields, one contract, a graph and a local HTTP-shaped fixture. No claim of eight live migrations. The development ticket case is excluded. The oracle drives both scoring and simulated behavior. The planner sees only the brief and, on an eligible failed proposal, a bounded observation. Ground truth is absent from model prompts. No external repository code runs.
 

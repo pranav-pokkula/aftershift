@@ -4,7 +4,7 @@
 2. Choose **Limit to one check**. Approval disappears. Finish testing and export the regression tests. Approve in the sandbox and reload. Refunds should earn zero until you toggle **Goodwill pass**. Turn it off and roll back. The bug returns.
 3. [Check the receipts](endgame.md) or explore [the study](https://aftershift-nine.vercel.app/#study). Look at departure in run one. A wrong proposal needed six extra answers.
 
-## Payment reader
+## Earlier payment workflow
 
 1. Open the [payment demo](https://aftershift-nine.vercel.app/payment) signed out. Check $42 collected, $80 on the receipt and an incorrect reward. Find a fix. Check whether a live model proposal was used, rejected or unavailable.
 2. Remove the partial tests. Approval must disappear. Add them back. Approve only the sandbox, reload, move the slider across $60 and roll back.
@@ -29,6 +29,6 @@ For live hosted inference choose **Run with live Gemini** on Overview. For the c
 
 ## Owner submission steps
 
-Confirm student status, age of majority, residence eligibility, Devpost registration, one team of at most four, and one project per participant. Check that core code, creative assets and prompts originated in the Dec 1–31, 2026 sprint. Review third-party credits and describe the actual AI assistance and human contributions. The public rules describe originality and disclosure. They do not specify an additional coding-assistant prohibition. The authenticated form is the owner's final check for event-specific fields. [Rules](https://zyrelyx-global-ai-hackathon.devpost.com/rules) · [Eligibility and rubric](https://zyrelyx-global-ai-hackathon.devpost.com/)
+Confirm student status, age of majority, residence eligibility, Devpost registration, one team of at most four, and one project per participant. Check that core code, creative assets and prompts originated in the Dec 1–31, 2026 sprint. List Pranav Pokkula as creator, project lead and sole human participant. Keep the development assistance and third-party disclosures. Check the authenticated form for event-specific fields. [Credits](notices.md) · [Rules](https://zyrelyx-global-ai-hackathon.devpost.com/rules) · [Eligibility and rubric](https://zyrelyx-global-ai-hackathon.devpost.com/)
 
 Review the final local film with sound and captions. Upload to YouTube or Vimeo with public or unlisted visibility, paste the link into the prepared Devpost draft and open the video, repository and app while signed out. The organizer targets 2–4 minutes. Owner review target is December 30 at 6 p.m. Eastern. The official deadline is December 31, 2026 at 10:15 a.m. Eastern. Submit personally and retain the Devpost confirmation. [Media checklist](https://zyrelyx-global-ai-hackathon.devpost.com/resources) · [Schedule](https://zyrelyx-global-ai-hackathon.devpost.com/details/dates)

@@ -1,5 +1,7 @@
 # Ascension release record
 
+Historical record of the December 24 Ascension build. See [Endgame](endgame.md) for the submission release.
+
 ## Baseline before implementation · 24 December 2026
 
 GitHub main and the local checkout matched [1d4f852](https://github.com/pranav-pokkula/aftershift/commit/1d4f852dae1c4bcac062897b2e8d77dc76c2eb8d). Vercel production was READY at dpl_5TdatCAAf4VZ9NLErYRdKdyEG7uR. Verified a full private Git bundle before editing. Preserved the untracked film (SHA-256 aa25fd2c5066aca173334fb2a98c6a4bdbf4146283301ff86da4c42940dfc0d7), engineering handoff, earlier archives and raw evaluations. Baseline npm test yielded 23 passes and one skipped PostgreSQL integration check.

@@ -14,6 +14,12 @@ Try **Find missing tests**, then **Limit to one check**. Even a correct suggesti
 
 [Ten signed-out production sessions](docs/endgame.md) completed the workflow. Nine first requests used live Gemini and one used labeled balanced search at the shared minute limit. Cached suggestions are marked. The [offline replay](scripts/verify-policy-runs.ts) checks downloaded evidence and regression tests.
 
+## Creator and Development Methodology
+
+**Pranav Pokkula** is the creator, project lead and sole human participant in this solo Zyrelyx Global AI Hackathon entry. A computer science student maintaining multiple software projects, he initiated AFTERSHIFT, set its vision and requirements, and directed collaborative brainstorming. He challenged design decisions, set competition objectives, requested comparative experiments and stronger verification, reviewed development progress and decided which improvements to pursue and what to release.
+
+ChatGPT and Codex contributed as AI development assistants across brainstorming, architecture, implementation, automated testing, research, documentation and media production. Separate AI agents authored synthetic cases and expected labels for the policy and response-adapter studies. Automated checks produced the reported verification evidence. In the running application, Gemini can propose a rule and the solver can select questions and check the answers. Applying a change requires explicit sandbox approval. [Development and third-party credits](docs/notices.md)
+
 ## Earlier payment study
 
 **Paid $42. Receipt says $80. The API returned 200 OK.**
@@ -73,11 +79,11 @@ On 44 frozen operating conditions, rules with executable rehearsal and full Auto
 
 Choose **Run with live Gemini** on Overview for a synthetic hosted run. **Changes** contains Change Radar, the What If simulator and concurrent disruption controls. **Rehearsals** contains Contract Studio. The **Evaluation lab** exposes individual five-arm decisions and the actual model migration responses.
 
-## Executed evidence
+## Historical portfolio evidence
 
 The reference suite passed **107 of 107 labeled cases**. Across the impact fixtures, there were 36 true positives, zero false positives and zero false negatives. Five reference adapter runs produced two passes and three expected failures. These measurements describe the published synthetic cases. The Evaluation Lab runs the suite on demand. [Raw case outcomes and traversal timings](public/evaluation/results.json)
 
-In a separately frozen **16-case confirmation**, static rules matched 14 decisions, local Qwen alone matched 6, and full Autopilot matched 16. Removing behavioral rehearsal yielded 9. Seven cases had a feasible replacement. All seven were approved by the test harness, reverified, and rolled back. The bounded classifier’s provider and event were corroborated in 13/16 cases. This synthetic evaluation uses a single contract and team-authored labels. The initial 24-case run missed two retirement paraphrases. The release fixed the source rules before the confirmation experiment. [Methods, tradeoffs and raw evidence](docs/experiments.md) · [Related work](docs/related-work.md)
+In a separately frozen **16-case confirmation**, static rules matched 14 decisions, local Qwen alone matched 6, and full Autopilot matched 16. Removing behavioral rehearsal yielded 9. Seven cases had a feasible replacement. All seven were approved by the test harness, reverified, and rolled back. The bounded classifier’s provider and event were corroborated in 13/16 cases. This synthetic evaluation uses a single contract and labels created within the AI-assisted project. The initial 24-case run missed two retirement paraphrases. The release fixed the source rules before the confirmation experiment. [Methods, tradeoffs and raw evidence](docs/experiments.md) · [Related work](docs/related-work.md)
 
 The regression suite covers failed, stale and repeated approval, rollback, structured import, billing uncertainty and an isolated GitHub API fixture. Playwright additionally exercises a live public repository, separate cookie jars, concurrent duplicate requests, mobile navigation and the full judge flow.
 
@@ -107,4 +113,4 @@ The browser suite uses port 3100 or TEST_URL. Public repository discovery needs 
 
 Workspace rehearsals use four fictional adapters and enforce routing.v1. Contract Studio adds versioned classification, extraction and HTTP requirements. Anonymous sessions expire after 24 hours. Approvals and rollback affect the isolated graph or ticket reader. Real model behavior is measured separately in the reference application. Repository discovery samples a bounded file allowlist. Change Radar samples three official SDK release feeds and the Gemini API changelog and deprecation schedule. Private repository OAuth and fleet-wide continuous monitoring remain outside the current scope.
 
-Codex assisted with brainstorming, architecture, implementation, tests, documentation and presentation. The owner supplied the product brief and authorized the release. Human final review and submission are owner actions. [Third-party credits](docs/notices.md)
+See the [development and third-party credits](docs/notices.md) and the [Endgame release checks](docs/endgame.md).

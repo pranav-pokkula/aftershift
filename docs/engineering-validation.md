@@ -1,5 +1,7 @@
 # Engineering validation · December 2026
 
+Historical portfolio experiments. See [Endgame](endgame.md) for the latest release verification.
+
 ## What improved the recovery decision?
 
 All five methods received the change, graph, budget, catalog, contract requirements and cost units. The conventional model had one standalone recommendation opportunity. A and B could recommend. C and E could observe behavioral failures and select another candidate using the same transition engine. D took E’s first eligible nomination before the first behavioral observation. A used explicit static response shape metadata. Fault injection was hidden from all methods until execution. Both executing arms received simulated human approval only after the independent contract passed, then repeated verification and rollback. E retained its production fallback behavior. The standalone model's invalid JSON counted as an incorrect decision.
@@ -11,7 +13,7 @@ All five methods received the change, graph, budget, catalog, contract requireme
 | New frozen confirmation, 44 operating conditions | 34 | 23 | 38 | 32 | 38 |
 | Same confirmation after source-rule repairs | 36 | 23 | 44 | 32 | 44 |
 
-The 60 additional observations cross 15 source notices with four operating conditions. Development and confirmation use different notices. The 44 confirmation rows represent 11 distinct notices, 12 feasible decisions and 32 warranted abstentions. The labels were authored before scoring and committed at e72e16e. The engineering team authored both labels and code. These are paired observations within a synthetic portfolio. The operating conditions for a given notice are correlated.
+The 60 additional observations cross 15 source notices with four operating conditions. Development and confirmation use different notices. The 44 confirmation rows represent 11 distinct notices, 12 feasible decisions and 32 warranted abstentions. The labels were authored before scoring and committed at e72e16e. Both the labels and code came from the same AI-assisted project, with no independent labeling team. These are paired observations within a synthetic portfolio. The operating conditions for a given notice are correlated.
 
 On frozen confirmation, full Autopilot recovered 6/12 feasible cases, executed zero incorrect changes and restored all six graphs. Rules plus rehearsal did the same. Qwen alone proposed 11 incorrect non-null choices, static rules proposed four, and removing rehearsal yielded six. Unsupported recommendations in those arms were never executed. Full Autopilot returned all five expected extraction fields on 36/44 cases. Raw Qwen classified both provider and event correctly on 24/44. In four operating conditions it recognized the nested-field change missed by rules. Those four shared one notice. The system withheld approval for the unsupported interpretation.
 

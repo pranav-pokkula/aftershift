@@ -1,5 +1,7 @@
 # Find the missing test
 
+Endgame is the submission release of AFTERSHIFT, created and led by Pranav Pokkula as the sole human participant. ChatGPT and Codex assisted development. The measurements below come from automated checks and synthetic policy experiments. [Development methodology](../README.md#creator-and-development-methodology)
+
 [Live sandbox](https://aftershift-nine.vercel.app/) · [Paired study](../evaluation/policy/results.md) · [Public session records](../public/evaluation/endgame) · [Earlier payment workflow](repair.md) · [Architecture](architecture.md)
 
 A refunded $80 order still earns 80 points. Four examples pass under **759 different policies**, including the defective one. The demo asks which other orders would settle the question. Try **Find missing tests**. Then **Limit to one check**. A plausible interpretation alone is insufficient to approve a change.

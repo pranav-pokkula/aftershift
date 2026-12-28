@@ -1,5 +1,7 @@
 # Continuity Compiler v1
 
+The ticket compiler remains available in Endgame. This page documents the earlier Ascension workflow and its recorded experiments. [Endgame walkthrough](endgame.md)
+
 The release implements a bounded recovery mechanism for project-owned HTTP ticket applications. It integrates with the existing command envelope, PostgreSQL workspace and optimistic concurrency checks. This is an engineering contribution, with no claim of academic novelty.
 
 ```mermaid

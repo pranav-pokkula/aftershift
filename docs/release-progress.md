@@ -1,6 +1,8 @@
 # Competition release record
 
-Baseline and rollback source is 2aadb05ff481df8df5e753eb1318e03ad57ad9d8 on local and public main. Existing Vercel deployment dpl_8KSKsDjVB4ZsgoSqtBZHv4BZ4ErZ and .private/film/AFTERSHIFT.mp4 are the stable checkpoints. Rechecked SHA-256 a9b2eeb2588f04a3f3b230d83f7c3e10aa11c03cdf3ce36351ab4fe825d0a507 and 174.9 s H.264/AAC/subtitle streams.
+The entries below record successive releases. The current application is the [Endgame build](endgame.md).
+
+The original baseline and rollback source was 2aadb05ff481df8df5e753eb1318e03ad57ad9d8 on local and public main. Existing Vercel deployment dpl_8KSKsDjVB4ZsgoSqtBZHv4BZ4ErZ and .private/film/AFTERSHIFT.mp4 are the stable checkpoints. Rechecked SHA-256 a9b2eeb2588f04a3f3b230d83f7c3e10aa11c03cdf3ce36351ab4fe825d0a507 and 174.9 s H.264/AAC/subtitle streams.
 
 Dec 5 ET. Baseline npm run verify passed format, types, 11 regression tests, 107 reference labels, production build. Median traversal of 4,097 nodes was 0.985 ms. All seven anonymous production browser workflows passed in 14.7 s. The shortest manual workflow showing a failed candidate and a passing alternative requires five clicks from Overview to a recommendation, then approval and rollback. The historical capture adds optional failure injection and inspection. No usability participants.
 
@@ -29,6 +31,11 @@ The 197.7-second replacement film passed full video/audio decode, 24 caption com
 
 ## December 25 · Policy discovery
 
-- Preserved 0805be0 and the prior deployment. Froze search at 084e798, then recorded the separate author’s cases at 2a135e9. [Paired study and post-hoc control](../evaluation/policy/results.md) retain both complete runs and the allocation failure.
+- Preserved 0805be0 and the prior deployment. Froze search at 084e798, then recorded the separate AI agent’s cases at 2a135e9. [Paired study and post-hoc control](../evaluation/policy/results.md) retain both complete runs and the allocation failure.
 - Replaced two-at-a-time lifetime reservations with one admission per attempt in a rolling window and labeled suggestion reuse. Preserved the hosted budgets. A local repeat exposed a reset model preference on reload. Added regression coverage and reran the ten journeys.
 - Promoted 98453ef after staged checks. [Ten public journeys](endgame.md) completed with nine initial live responses and one balanced fallback. Two additional fresh analyses in the last session succeeded. Captured the same application build locally with live inference. The private 224.1 s film passed full decode, loudness, picture and 27 subtitle comparisons. Owner review, film hosting and formal submission remain separate.
+
+## December 28 · Submission documentation freeze
+
+- Recorded Pranav Pokkula's role as creator, project lead and sole human participant, along with the ChatGPT and Codex development credits. Clarified attribution in the result reports while preserving the frozen protocols, inputs and results.
+- Updated the private Devpost draft, closing film credits and owner-review materials for Endgame. Earlier walkthroughs and reports remain labeled as historical. Application build 98453ef and its verification evidence remain the deployed release.
